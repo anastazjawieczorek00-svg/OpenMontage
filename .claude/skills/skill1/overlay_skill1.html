@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- overlay_skill1.html - renderer komponentow PROMPTO/skill1 na kanwie 1080x1920.
+     LADUJE components.js z tego samego folderu. Paleta z window.PLAN.palette (ana|patrycja).
+     window.PLAN = {palette, header:{text,font}, components:[...], captions:[...], duration, insta_sticker}
+     window.renderAt(t) ustawia klatke dla czasu t (sekundy). -->
+<style>
+@font-face { font-family:'Bristol'; src:url('../../fonts/Bristol.otf') format('opentype'),
+             url('/workspaces/OpenMontage/fonts/Bristol.otf') format('opentype'); font-weight:normal; }
+@font-face { font-family:'SloopScript'; src:url('../../fonts/SloopScript.ttf') format('truetype'),
+             url('/workspaces/OpenMontage/fonts/SloopScript.ttf') format('truetype'); font-weight:normal; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#root{position:absolute;inset:0}
+.cap{font-family:'Montserrat',sans-serif;font-weight:700;white-space:nowrap;border-radius:14px;padding:12px 22px 14px;line-height:1.1;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+</style></head><body><div id="root"></div>
+<script src="components.js"></script>
+<script>
+const PLAN=window.PLAN||{}; const DUR=window.DUR||PLAN.duration||10;
+const P=(COMPONENTS.palettes[PLAN.palette]||COMPONENTS.palettes.ana);
+const cl=COMPONENTS.clamp, eo=COMPONENTS.easeOut;
+const inT=(t,o)=>t>=o.t0&&t<o.t1;
+const A=(o)=>Object.assign({palette:PLAN.palette||'ana'},o);
+function header(t){
+  const h=PLAN.header; if(!h)return '';
+  const enter=cl(t/0.6);
+  const font=h.font==='Bristol'?"'Bristol',serif":P.bodyFont;
+  return `<div style="position:absolute;left:0;top:240px;width:1080px;text-align:center;opacity:${enter};
+    transform:translateY(${(1-eo(enter))*20}px);font:400 ${h.size||96}px/1 ${font};color:${h.color||'#ffffff'};
+    text-transform:uppercase;letter-spacing:.02em;text-shadow:0 4px 18px rgba(0,0,0,.35);white-space:nowrap">${COMPONENTS.esc(h.text||'')}</div>`;
+}
+function captions(t){
+  const caps=PLAN.captions; if(!caps||!caps.length)return '';
+  const c=caps.find(o=>inT(t,o)); if(!c)return '';
+  return `<div style="position:absolute;left:0;top:${PLAN.caption_y||1360}px;width:1080px;text-align:center">
+    <span class="cap" style="font-size:${PLAN.caption_size||48}px;display:inline-block;background:${PLAN.caption_bg||'rgba(26,15,0,.55)'};color:#fff">${COMPONENTS.esc(c.text)}</span></div>`;
+}
+function insta(t){
+  if(!PLAN.insta_sticker||!DUR||t<DUR-1.3)return '';
+  const k=eo((t-(DUR-1.3))/.25);
+  return `<div style="position:absolute;left:700px;top:1210px;opacity:${cl((t-(DUR-1.3))/.15)};transform:scale(${.8+.2*k})">
+    <img src="${PLAN.insta_sticker}" style="width:210px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,.25);border:3px solid #fffbef;"></div>`;
+}
+function renderAt(t){
+  const ALIAS={'behind-head':'behindHead','label-plate':'labelPlate','duo-cards':'duoCards','duo_cards':'duoCards','behind_head':'behindHead','label_plate':'labelPlate'};
+  const CTA={'obserwuj':1,'follow':1,'komentarz':1,'comment':1,'wyslij':1,'wyślij':1,'send':1,'link_w_bio':1,'link':1,'bio':1,'zapisz':1,'save':1};
+  let h=header(t)+captions(t)+insta(t);
+  (PLAN.components||[]).forEach(o=>{
+    if(!inT(t,o))return;
+    const dur=Math.max(.3,o.anim||.55);
+    const progress=cl((t-o.t0)/dur);
+    let fn, opts=Object.assign({palette:PLAN.palette||'ana'},o,{progress});
+    delete opts.t0; delete opts.t1;
+    if(o.type==='cta'){ fn=COMPONENTS.cta; opts.type=o.cta||o.kind||'obserwuj'; }
+    else if(CTA[o.type]){ fn=COMPONENTS.cta; opts.type=o.type; }
+    else { fn=COMPONENTS[ALIAS[o.type]||o.type]; delete opts.type; }
+    if(typeof fn!=='function')return;
+    h+=fn(opts);
+  });
+  document.getElementById('root').innerHTML=h;
+}
+window.render=renderAt;
+window.REPORT=()=>({ok:true});
+</script></body></html>

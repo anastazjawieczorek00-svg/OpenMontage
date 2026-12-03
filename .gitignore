@@ -52,6 +52,14 @@ service_account*.json
 # Stray media downloads (test/scratch clips left in repo root)
 pexels_video_*.mp4
 
+# Large raw media — never commit source footage, renders, or scratch clips
+*.mov
+*.MOV
+*.mp4
+*.MP4
+*.m4v
+*.M4V
+
 # Scratch/debug scripts
 scratch/
 

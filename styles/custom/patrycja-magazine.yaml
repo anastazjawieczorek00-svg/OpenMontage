@@ -1,0 +1,105 @@
+identity:
+  name: "Patrycja Kuzmiuk - Magazine"
+  category: custom
+  mood: editorial, elegant, confident, warm, quiet luxury
+  pace: fast
+  best_for: "Instagram Reels 9:16 - talking-head financial advisor (life insurance, pension, IKZE/IKE), Polish, styled as a living finance magazine cover"
+
+taste_profile:
+  design_read: "Living magazine cover and spread: cream paper, cover masthead with one Sloop Script word, the speaker's footage as editorial photography in changing grids, big pull quotes. Elegant but dynamic - the page layout changes every ~2 s."
+  visual_variance: 6
+  motion_intensity: 6
+  information_density: 4
+  palette_discipline: "Only cream #fffbef, paper #f7f3e8, caption brown #896a55, header brown #735945, wine #6e0000."
+  layout_variation: "Rotate cover / frame / grid / split layouts on cuts every ~2 s; zoom of the main tile changes every ~0.9 s."
+  reference_strategy: "Follow skills/creative/patrycja-reels.md exactly - it overrides generic talking-head defaults."
+  anti_patterns:
+    - "Impact or any font other than Montserrat and Sloop Script"
+    - "requiring sloop_*.png files from Canva - SloopScript is rendered from fonts/ via @font-face"
+    - "background music"
+    - "white text, orange accents, neon, glassmorphism"
+    - "pauses longer than 0.15 s"
+    - "anything covering the speaker's face"
+    - "colour grading beyond Exposure -2, Contrast +2, Blacks -2"
+    - "cutting sticker backgrounds with rembg - stickers are full rounded cards (24px, cream 3px border)"
+  quality_gates:
+    - "scripts/patrycja/qc.py reports zero FAIL"
+    - "Every spoken word is on screen"
+    - "Instagram account sticker + follow SFX in the last 1.3 s"
+    - "Exactly one of the 5 animated CTAs (obserwuj / komentarz / wyslij / link_w_bio / zapisz)"
+
+visual_language:
+  color_palette:
+    primary: ["#735945", "#896a55"]
+    accent: ["#6e0000"]
+    background: "#f7f3e8"
+    text: "#735945"
+    muted: "#fffbef"
+  composition: "9:16 1080x1920; masthead at the top (issue line + headline + Sloop word); footage as cover / framed photo / 3-tile grid / top half split with pull quote below; Instagram safe zone x 113-972, y 218-1538"
+  texture: "matte cream magazine paper with fine grain, thin cream frames, thin wine rules, soft shadows under photos"
+
+typography:
+  headings:
+    font: "Montserrat"
+    weight: 800
+    tracking: "0.04em"
+  body:
+    font: "Montserrat"
+    weight: 700
+    line_height: 1.1
+  stat_card:
+    font: "Montserrat"
+    weight: 800
+    size_multiplier: 2.5
+  weight_matrix:
+    title: 800
+    heading: 800
+    body: 700
+    caption: 700
+
+motion:
+  transitions: [cut]
+  animation_style: "hard cuts between magazine layouts on speech cuts; zoom change every ~0.9 s; typewriter masthead; quotes and numbers rise 26 px with a 0.25 s fade"
+  pacing_rules:
+    min_scene_hold_seconds: 0.5
+    max_scene_hold_seconds: 3.5
+    text_card_hold_seconds: 1.5
+    stat_card_hold_seconds: 1.6
+    transition_duration_seconds: 0.1
+  entrance: "typewriter (masthead, CTA); rise + fade (quotes, numbers, stickers)"
+  exit: "0.1 s fade"
+
+audio:
+  voice_style: "speaker's original voice only, normalized to -14 LUFS"
+  music_mood: "none - no music"
+  music_volume: 0
+  sfx_style: "quiet keyboard on masthead/CTA (0.18), soft pop on quotes (0.25) and stickers (0.15), quiet cash register on amounts (0.09), whoosh/swish on send/link CTA, follow chime (0.25) on the Instagram sticker and observe CTA"
+  ducking_threshold_db: 0
+
+asset_generation:
+  image_prompt_prefix: "do not generate images - use only full stickers supplied by the user, "
+  image_negative_prompt: "AI-generated, cartoon, clipart, neon, glossy"
+  consistency_anchors:
+    - "Montserrat + Sloop Script (local font, no PNG) only"
+    - "Cream paper, browns and wine only"
+    - "Masthead on top for the whole reel"
+    - "Stickers are full rounded cards - never cut the background"
+    - "No music; colour only Exposure -2 / Contrast +2 / Blacks -2"
+
+overlays:
+  stat_card:
+    bg: "#fffbef"
+    border: "#6e0000"
+    text: "#6e0000"
+  key_term:
+    bg: "#6e0000"
+    text: "#fffbef"
+    radius: 14
+
+quality_rules:
+  - "Render with scripts/patrycja (prep -> cut.py --no-zoom -> render_patrycja.py -> compose_patrycja.py -> qc.py), not the generic Remotion talking-head composition"
+  - "Speed 1.1x, 30 fps, 1080x1920, H.264, end 0.3 s after the last word"
+  - "No pause longer than 0.15 s; never clip the end of a word; the recording never jumps back after a cut"
+  - "Captions: every spoken word, 1-2 words, Montserrat 700 #896a55 on #fffbef box; Ty/Twoje capitalized"
+  - "Quotes + highlights max 4; stickers 4-6; nothing on the face; everything inside the safe zone"
+  - "Layout changes on average at least every 3.5 s"

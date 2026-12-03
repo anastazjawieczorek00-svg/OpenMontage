@@ -1,0 +1,198 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- STYL "MAGAZINE" - rolki Patrycji Kuzmiuk.
+     Uklady kadru (layouts.py) zmieniaja sie co ~2 s: cover / frame / grid / split.
+     LAYER='page' : strona magazynu (statyczna, pod nagraniem)
+     LAYER='back' : masthead (naglowek + SloopScript HTML), ramki kafelkow, gradient pod mastheadem
+     LAYER='front': napisy, wyroznienia, cytaty (pull quotes), kwoty, naklejki, przypis, CTA
+     Fonty: Montserrat + SloopScript (z folderu fonts/ przez @font-face). BRAK plikow sloop_*.png z Canvy.
+     Naklejki: pelne obrazki w zaokraglonych kartach 24px, bez wycinania tla (bez rembg). -->
+<style>
+@font-face {
+  font-family: 'SloopScript';
+  src: url('../../fonts/SloopScript.ttf') format('truetype'),
+       url('/workspaces/OpenMontage/fonts/SloopScript.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Bristol';
+  src: url('../../fonts/Bristol.otf') format('opentype'),
+       url('/workspaces/OpenMontage/fonts/Bristol.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+.a{position:absolute}
+.hd{font-family:Montserrat, sans-serif;font-weight:800;text-transform:uppercase;white-space:nowrap;letter-spacing:.04em;line-height:1}
+.sloop-text{font-family:'SloopScript', cursive, sans-serif;font-weight:normal;text-transform:lowercase;color:#6e0000;white-space:nowrap;display:inline-block;line-height:1;vertical-align:middle}
+.cap{font-family:Montserrat, sans-serif;font-weight:700;white-space:nowrap;border-radius:14px;padding:12px 22px 14px;line-height:1.1}
+.cta-w{display:inline-flex;align-items:center;gap:14px;background:#fffbefF2;border:2px solid #6e0000;border-radius:18px;padding:16px 28px;box-shadow:0 14px 30px rgba(80,55,40,.25);font-family:Montserrat,sans-serif;font-weight:800;color:#6e0000;letter-spacing:.06em}
+</style></head><body><div id="root"></div>
+<script>
+const C={cream:'#fffbef',capText:'#896a55',head:'#735945',wine:'#6e0000',paper:'#f7f3e8'};
+const SAFE={x0:113,x1:972,y0:218,y1:1538,yNotch:1190,xNotch:923};
+const PL=window.PLAN,WD=window.WORDS,FRI=window.FR||[],LAYER=window.LAYER,DUR=window.DUR;
+const WARN=new Set(),SFX=[],CAPS=[];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const inT=(t,o)=>t>=o.t0&&t<o.t1;
+const fadeOut=(t,o,d=.1)=>cl((o.t1-t)/d);
+const rise=(t,o,d=.25)=>{const k=eo((t-o.t0)/d);return {op:cl((t-o.t0)/d)*fadeOut(t,o),tf:`translateY(${(1-k)*26}px)`}};
+const fi=t=>FRI[Math.min(FRI.length-1,Math.max(0,Math.round(t*30)))]||['frame',[340,620,400,480]];
+const LAYOUT=t=>fi(t)[0];
+const faceU=(a,b)=>{let x=1e9,y=1e9,r=-1e9,bb=-1e9;for(let i=Math.round(a*30);i<=Math.round(b*30);i++){const f=fi(i/30)[1];x=Math.min(x,f[0]);y=Math.min(y,f[1]);r=Math.max(r,f[0]+f[2]);bb=Math.max(bb,f[1]+f[3])}return{x,y,r,b:bb}};
+const onFootageTop=l=>l==='cover'||l==='split';      // gorna czesc kadru to nagranie -> jasny tekst
+// ===== SLOOP: lokalny font zamiast PNG z Canvy =====
+// "sloop" moze byc slowem ("masz") albo stara nazwa pliku ("sloop_masz.png") - zawsze renderujemy tekst.
+function sloopWord(o){
+  let s=(o.sloop_text||o.sloop||''); if(typeof s!=='string')return '';
+  s=s.trim();
+  if(/\.(png|jpe?g|webp)$/i.test(s)) s=s.replace(/^.*\//,'').replace(/\.(png|jpe?g|webp)$/i,'').replace(/^sloop[_-]?/i,'');
+  return s.toLowerCase();
+}
+// ===== NAPISY =====
+const fixTy=s=>s.replace(/^(ty|tobie|ciebie|cię|twój|twoja|twoje|twojego|twojej|twoim|twoich|twoimi|twoją)([.,?!]*)$/i,(m,w,p)=>w[0].toUpperCase()+w.slice(1).toLowerCase()+p);
+const BIGS=()=>(PL.quotes||[]).concat(PL.amounts||[]);
+function buildCaps(){
+  if((PL.bigwords||[]).length)WARN.add('plan.json ma "bigwords" - duze slowa Impact sa usuniete; uzyj "quotes"');
+  if(PL.captions&&PL.captions.length){PL.captions.forEach(c=>CAPS.push(c));return}
+  const ws=WD.map(w=>({t0:w[0],t1:w[1],w:fixTy(w[2].trim())})).filter(w=>w.w);
+  const norm=s=>s.toLowerCase().replace(/[.,?!„”"]/g,'');
+  const bigOf=w=>BIGS().find(b=>(b.words||[]).length&&b.t0<=w.t0+.02&&b.t1>=w.t1-.02&&b.words.map(norm).includes(norm(w.w)));
+  let i=0,lastEnd=0;
+  while(i<ws.length){const b=bigOf(ws[i]);
+    if(b){if(CAPS.length&&b.t0-CAPS[CAPS.length-1].t1<.6)CAPS[CAPS.length-1].t1=b.t0;lastEnd=Math.max(lastEnd,b.t1);i++;continue}
+    let ch=[ws[i]];
+    if(i+1<ws.length&&!bigOf(ws[i+1])&&(ws[i].w+' '+ws[i+1].w).length<=14&&ws[i+1].t0-ws[i].t1<.12&&!/[.?!,]$/.test(ws[i].w))ch.push(ws[i+1]);
+    let t0=ch[0].t0;if(lastEnd>0&&t0-lastEnd<.6&&t0>lastEnd)t0=lastEnd;
+    CAPS.push({t0,t1:ch[ch.length-1].t1,text:ch.map(x=>x.w).join(' ')});lastEnd=ch[ch.length-1].t1;i+=ch.length}
+  for(let k=0;k<CAPS.length-1;k++){const g=CAPS[k+1].t0-CAPS[k].t1;if(g>0&&g<.6)CAPS[k].t1=CAPS[k+1].t0}
+  if(CAPS.length)CAPS[CAPS.length-1].t1=Math.min(DUR,CAPS[CAPS.length-1].t1+.3)}
+function clampEl(el,name){const r=el.getBoundingClientRect();
+  if(r.width>SAFE.x1-SAFE.x0+2)WARN.add('ZA SZEROKIE (skroc tekst): '+name);
+  let dx=0,dy=0;if(r.left<SAFE.x0)dx=SAFE.x0-r.left;else if(r.right>SAFE.x1)dx=SAFE.x1-r.right;
+  if(r.top<SAFE.y0)dy=SAFE.y0-r.top;else if(r.bottom>SAFE.y1)dy=SAFE.y1-r.bottom;
+  if(r.bottom+dy>SAFE.yNotch&&r.right+dx>SAFE.xNotch)dx=Math.min(dx,SAFE.xNotch-r.right);
+  const p=el.closest('.box')||el;
+  if(dx||dy){p.style.left=(parseFloat(p.style.left)||0)+dx+'px';p.style.top=(parseFloat(p.style.top)||0)+dy+'px'}}
+const TILES={frame:[[90,400,900,1250]],grid:[[60,380,960,840],[60,1240,470,470],[550,1240,470,470]],split:[[0,0,1080,1060]],cover:[]};
+// ===== PAGE: papier magazynu =====
+function page(){
+  const grain=`<svg class="a" width="1080" height="1920" style="left:0;top:0;opacity:.16;mix-blend-mode:multiply"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .28  0 0 0 .5 0"/></filter><rect width="1080" height="1920" filter="url(#g)"/></svg>`;
+  document.getElementById('root').innerHTML=`<div class="a" style="left:0;top:0;width:1080px;height:1920px;background:${C.paper}"></div>
+   <div class="a" style="left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#fffdf6 0%,${C.paper} 60%,#efe7da 100%)"></div>${grain}`}
+// ===== BACK: masthead + ramki =====
+function back(t){const L=LAYOUT(t);let h='';
+  if(onFootageTop(L))h+=`<div class="a" style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(180deg,rgba(60,42,32,.55),rgba(60,42,32,0))"></div>`;
+  if(L==='cover')h+=`<div class="a" style="left:36px;top:36px;width:1008px;height:1848px;border:2px solid ${C.cream}AA"></div>`;
+  (TILES[L]||[]).forEach(([x,y,w,hh],k)=>{if(L==='split')return;h+=`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border:2px solid ${C.cream}"></div>`;
+    if(L==='grid'&&k>0)h+=`<div class="a" style="left:${x+18}px;top:${y+16}px;font:700 18px Montserrat;letter-spacing:.3em;color:${C.cream};text-shadow:0 1px 6px rgba(0,0,0,.35)">0${k}</div>`});
+  if(L==='split')h+=`<div class="a" style="left:90px;top:1092px;width:900px;height:3px;background:${C.wine}"></div>`;
+  const band=onFootageTop(L);   // na nagraniu masthead stoi na kremowym pasku (jak na okladce)
+  if(band)h+=`<div class="a" style="left:0;top:${SAFE.y0+40}px;width:1080px;height:150px;background:${C.cream}EB;border-top:2px solid ${C.wine};border-bottom:2px solid ${C.wine}"></div>`;
+  const light=false,col=C.head,sh='';
+  h+=`<div class="a" style="left:0;width:1080px;top:${SAFE.y0+6}px;text-align:center;font:600 20px Montserrat;letter-spacing:.34em;color:${band?C.cream:C.head};${band?'text-shadow:0 2px 10px rgba(40,25,18,.5);':''}">${(PL.issue||'EDUKACJA FINANSOWA').toUpperCase()}</div>`;
+  if(L==='frame'||L==='split')h+=`<div class="a" style="left:90px;width:900px;top:1676px;display:flex;align-items:center;gap:18px"><div style="flex:1;height:2px;background:${C.head};opacity:.4"></div><div style="font:600 20px Montserrat;letter-spacing:.32em;color:${C.head}">${(PL.kicker||'KUŹMIUK FINANSE').toUpperCase()}</div><div style="flex:1;height:2px;background:${C.head};opacity:.4"></div></div>`;
+  const hd=(PL.headers||[]).find(o=>inT(t,o));
+  if(hd&&!(PL.cta&&inT(t,PL.cta))){const o=hd,fs=o.size||(L==='cover'?70:60),cps=o.cps||26;
+    const typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*cps))),tDone=o.t0+o.text.length/cps,sk=cl((t-tDone)/.3),shh=o.sloop_h||Math.round(fs*1.8);
+    const sw=sloopWord(o);
+    h+=`<div class="a hdw" style="left:0;width:1080px;top:${o.y||(band?265:262)}px;display:flex;justify-content:center;align-items:center;gap:${o.gap??18}px;opacity:${fadeOut(t,o)}">
+      <span class="hd" style="font-size:${fs}px;color:${o.color&&!light?o.color:col};${sh}">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span>
+      ${sw?`<span class="sloop-text" style="font-size:${shh}px;opacity:${sk};color:#6e0000;">${sw}</span>`:''}
+      ${o.after?`<span class="hd" style="font-size:${fs}px;color:${col};opacity:${sk};${sh}">${o.after}</span>`:''}</div>`}
+  document.getElementById('root').innerHTML=h;
+  document.querySelectorAll('.hdw').forEach(e=>{const k=[...e.children];const Lx=Math.min(...k.map(c=>c.getBoundingClientRect().left)),R=Math.max(...k.map(c=>c.getBoundingClientRect().right));
+    if(R-Lx>SAFE.x1-SAFE.x0)WARN.add('NAGLOWEK ZA DLUGI (skroc, nie zmniejszaj Sloop): '+e.textContent.trim().slice(0,40))})}
+// ===== 5 ANIMOWANYCH CTA (kolory marki Patrycji) =====
+function ctaWidget(t,o){
+  const type=String(o.type||'').toLowerCase().replace(/[\s-]+/g,'_');
+  if(!type)return '';
+  const p=cl((t-o.t0)/Math.max(.3,(o.anim||.55)));           // 0..1 wejscie
+  const scale=.86+.14*eo(p);
+  const wrap=`transform:scale(${scale});opacity:${cl(p*1.6)}`;
+  const A=C.wine, K=C.cream;
+  if(type==='obserwuj'||type==='follow'){
+    const done=p>.62;
+    return `<div class="cta-w" style="${wrap}">${done?'OBSERWUJESZ <span style="font-size:1.15em">✓</span>':'OBSERWUJ'}</div>`;
+  }
+  if(type==='komentarz'||type==='comment'){
+    const kw=String(o.keyword||o.text||'SŁOWO').toUpperCase();
+    const n=Math.floor(cl((t-o.t0-.18)/.7)*kw.length);
+    return `<div class="cta-w" style="${wrap};border-radius:26px 26px 26px 6px"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z" fill="none" stroke="${A}" stroke-width="2.2"/></svg> <span>${kw.slice(0,n)}<span style="visibility:hidden">${kw.slice(n)}</span></span></div>`;
+  }
+  if(type==='wyslij'||type==='send'){
+    const fly=cl((t-o.t0-.35)/.55);
+    return `<div class="cta-w" style="${wrap}"><svg width="38" height="38" viewBox="0 0 24 24" style="transform:translate(${fly*12}px,${-fly*8}px) rotate(${-fly*14}deg)"><path d="M3 11l18-8-8 18-2-7-8-3z" fill="${A}"/></svg> WYŚLIJ</div>`;
+  }
+  if(type==='link_w_bio'||type==='link'||type==='bio'){
+    const slide=cl((t-o.t0)/.7);
+    return `<div class="cta-w" style="${wrap};min-width:430px;justify-content:space-between">LINK W BIO <span style="display:inline-block;transform:translateX(${slide*16}px);font-size:1.2em">→</span></div>`;
+  }
+  if(type==='zapisz'||type==='save'){
+    const fill=cl((t-o.t0)/.85);
+    return `<div class="cta-w" style="${wrap}"><svg width="30" height="36" viewBox="0 0 24 28"><rect x="3" y="2" width="18" height="24" rx="3" fill="none" stroke="${A}" stroke-width="2.4"/><rect x="5.2" y="${26-21*fill}" width="13.6" height="${21*fill}" rx="1.5" fill="${A}"/></svg> ZAPISZ</div>`;
+  }
+  return '';
+}
+// ===== FRONT =====
+function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&&o.hide_caption!==false);
+  if(PL.cta&&inT(t,PL.cta)){const o=PL.cta,typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*(o.cps||14))));
+    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.y||(onFootageTop(L)?272:262)}px"><span class="hd fx" data-n="CTA" style="display:inline-block;font-size:${o.size||88}px;color:${C.wine};letter-spacing:.08em">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span></div>`;
+    const wg=ctaWidget(t,o);
+    if(wg)h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${(o.y||(onFootageTop(L)?272:262))+(o.size||88)+26}px"><div class="fx" data-n="CTA-widget" style="display:inline-block">${wg}</div></div>`}
+  const hl=(PL.highlights||[]).find(o=>inT(t,o)),cap=hl||(!busy&&CAPS.find(o=>inT(t,o)));
+  if(cap){const f=faceU(cap.t0,cap.t1);
+    const y=L==='split'?1130:L==='grid'?Math.min(1460,Math.max(1120,f.b+24)):Math.min(1460,Math.max(PL.caption_y||1390,f.b+30));
+    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${y}px"><span class="cap fx" data-n="napis" style="font-size:${PL.caption_size||44}px;display:inline-block;background:${hl?C.wine:C.cream};color:${hl?C.cream:C.capText};box-shadow:0 6px 18px rgba(80,55,40,.2)">${cap.text}</span></div>`}
+  (PL.quotes||[]).forEach(o=>{if(!inT(t,o))return;const {op,tf}=rise(t,o);
+    if(L==='split'){ // wielki cytat na stronie pod nagraniem
+      h+=`<div class="a box" style="left:110px;top:${o.y||1125}px;width:860px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat">
+        <div style="font:800 150px/.62 Montserrat;color:${C.wine};height:70px">“</div>
+        <div style="font:800 ${o.size||62}px/1.05 Montserrat;color:${C.head};text-transform:uppercase">${o.text}</div>
+        ${o.by?`<div style="margin-top:16px;font:600 20px Montserrat;letter-spacing:.3em;color:${C.capText}">— ${o.by.toUpperCase()}</div>`:''}</div></div>`}
+    else{const side=o.side||'left',w=o.w||600,f=faceU(o.t0,o.t1),x=side==='right'?1080-60-w:side==='center'?(1080-w)/2:60,y=o.y||Math.min(1180,Math.max(f.b+20,900));
+      h+=`<div class="a box" style="left:${x}px;top:${y}px;width:${w}px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.cream}F2;padding:24px 32px 28px;border-top:3px solid ${C.wine};border-bottom:3px solid ${C.wine};box-shadow:0 18px 40px rgba(80,55,40,.25)">
+        <div style="font:800 96px/.6 Montserrat;color:${C.wine};height:44px">“</div><div style="font:800 ${o.size||48}px/1.08 Montserrat;color:${C.head};text-transform:uppercase">${o.text}</div></div></div>`}});
+  (PL.amounts||[]).forEach(o=>{if(!inT(t,o))return;const {op,tf}=rise(t,o,.22);
+    const fa=faceU(o.t0,o.t1),y=o.y||(L==='split'?1160:Math.min(1300,Math.max(fa.b+30,900)));
+    h+=`<div class="a box" style="left:0;width:1080px;top:${y}px;text-align:center;opacity:${op};transform:${tf}"><div class="fx" data-n="kwota ${o.text}" style="display:inline-block;background:${C.cream}F2;padding:22px 44px 26px;border-top:3px solid ${C.wine};border-bottom:3px solid ${C.wine};box-shadow:0 18px 40px rgba(80,55,40,.25)">
+      ${o.label?`<div style="font:600 22px Montserrat;letter-spacing:.3em;color:${C.capText};margin-bottom:8px">${o.label.toUpperCase()}</div>`:''}
+      <div style="font:800 ${o.size||112}px/1 Montserrat;color:${C.wine};white-space:nowrap">${o.text}</div></div></div>`;
+    if(PL.footnote&&/\*/.test(o.text))h+=`<div class="a" style="left:0;width:1080px;text-align:center;top:1500px;font:600 22px Montserrat;color:${L==='frame'?C.head:C.cream};text-shadow:${L==='frame'?'none':'0 1px 8px rgba(0,0,0,.5)'}">${PL.footnote}</div>`});
+  // NAKLEJKI: pelne obrazki, zaokraglone rogi 24px, cien, kremowa ramka - BEZ wycinania tla
+  (PL.stickers||[]).forEach((o,i)=>{if(!inT(t,o))return;const k=eo((t-o.t0)/.25),rot=o.rot??(i%2?5:-4);
+    const inner=o.emoji?`<div style="font-size:${o.w||180}px;line-height:1">${o.emoji}</div>`:`<img src="${o.file}" style="width:${o.w||280}px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
+    h+=`<div class="a box" style="left:${o.x}px;top:${o.y}px;opacity:${cl((t-o.t0)/.15)*fadeOut(t,o)};transform:rotate(${rot}deg) scale(${.8+.2*k})"><div class="fx" data-n="naklejka ${i+1}">${inner}</div></div>`});
+  // STALA NAKLEJKA KONTA IG w ostatnich 1.3 s (bezpieczna strefa, nigdy na twarzy)
+  if (DUR && t >= DUR - 1.3) {
+    const t0 = DUR - 1.3, k = eo((t - t0) / 0.25);
+    const instaImg = PL.insta_sticker || 'assets/insta_patrycja.png';
+    const inner = `<img src="${instaImg}" style="width:180px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
+    h += `<div class="a box" style="left:730px;top:1320px;opacity:${cl((t - t0) / 0.15)};transform:scale(${0.8 + 0.2 * k})"><div class="fx" data-n="insta_sticker">${inner}</div></div>`;
+  }
+  document.getElementById('root').innerHTML=h;
+  document.querySelectorAll('.fx').forEach(e=>clampEl(e,e.dataset.n));
+  const f=fi(t)[1];document.querySelectorAll('.fx').forEach(e=>{if(e.dataset.n==='CTA'||e.dataset.n==='CTA-widget'||e.dataset.n==='insta_sticker')return;const r=e.getBoundingClientRect();
+    const ov=Math.max(0,Math.min(r.right,f[0]+f[2])-Math.max(r.left,f[0]))*Math.max(0,Math.min(r.bottom,f[1]+f[3]*.85)-Math.max(r.top,f[1]+f[3]*.1));
+    if(ov>f[2]*f[3]*.08)WARN.add('ZASLANIA TWARZ @'+t.toFixed(2)+'s: '+e.dataset.n)})}
+function buildSfx(){
+  (PL.headers||[]).forEach(o=>{const n=o.text.length,c=o.cps||26;for(let i=0;i<n;i+=2)SFX.push([o.t0+i/c,'key',.18])});
+  if(PL.cta){const o=PL.cta,n=o.text.length,c=o.cps||14;for(let i=0;i<n;i++)SFX.push([o.t0+i/c,'key',.18]);
+    const type=String(o.type||'').toLowerCase();const mid=o.t0+Math.min(.7,(o.t1-o.t0)*.5);
+    if(type.includes('obserw')||type.includes('follow'))SFX.push([mid,'follow',.22]);
+    else if(type.includes('wyslij')||type.includes('send')||type.includes('link')||type.includes('bio'))SFX.push([o.t0,'whoosh',.18]);
+    else if(type.includes('koment')||type.includes('comment')||type.includes('zapis')||type.includes('save'))SFX.push([mid,'pop',.2]);
+  }
+  (PL.quotes||[]).forEach(o=>SFX.push([o.t0,'pop',.25]));
+  (PL.amounts||[]).forEach(o=>SFX.push([o.t0,'cash',.09]));
+  (PL.stickers||[]).forEach(o=>SFX.push([o.t0,'pop',.15]));
+  if (DUR && DUR > 1.3) SFX.push([DUR - 1.3, 'follow', 0.25]);
+  (PL.extra_sfx||[]).forEach(e=>SFX.push(e));
+  const ded=[];SFX.sort((a,b)=>a[0]-b[0]).forEach(e=>{const p=ded[ded.length-1];
+    if(p&&p[1]===e[1]&&Math.abs(p[0]-e[0])<.12){if(e[2]>p[2])p[2]=e[2]}else ded.push(e.slice())});
+  SFX.length=0;ded.forEach(e=>SFX.push(e))}
+buildCaps();buildSfx();
+window.render=t=>{LAYER==='page'?page():LAYER==='back'?back(t):front(t)};
+window.REPORT=()=>({captions:CAPS,sfx:SFX,warnings:[...WARN]});
+</script></body></html>

@@ -1,0 +1,882 @@
+{
+  "marka": "ana",
+  "opis": "Skatalogowana baza naklejek (pełne obrazki, bez wycinania tła; render jako karta 24px z cieniem).",
+  "liczba": 73,
+  "stickers": [
+    {
+      "file": "strzalka_dol.jpg",
+      "opis": "Strzałka w dół",
+      "slowa": [
+        "strzałka",
+        "w dół",
+        "niżej",
+        "spadek"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "arrow down.jpg"
+    },
+    {
+      "file": "strzalka_gora.jpg",
+      "opis": "Strzałka w górę",
+      "slowa": [
+        "strzałka",
+        "w górę",
+        "wyżej",
+        "wzrost"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "arrow up.jpg"
+    },
+    {
+      "file": "torba_z_akcesoriami.jpg",
+      "opis": "Torba z codziennymi akcesoriami",
+      "slowa": [
+        "torba",
+        "akcesoria",
+        "codzienność"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "bag with essentials.jpg"
+    },
+    {
+      "file": "ksiazka.jpg",
+      "opis": "Książka",
+      "slowa": [
+        "książka",
+        "wiedza",
+        "czytać",
+        "edukacja"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "book.jpg"
+    },
+    {
+      "file": "ksiazka2.jpg",
+      "opis": "Książka (2)",
+      "slowa": [
+        "książka",
+        "wiedza",
+        "czytać",
+        "nauka"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "book2.jpg"
+    },
+    {
+      "file": "zakupy.jpg",
+      "opis": "Zakupy",
+      "slowa": [
+        "zakupy",
+        "kupować",
+        "sklep",
+        "wydatki"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "boying:shop.jpg"
+    },
+    {
+      "file": "zlamana_noga.jpg",
+      "opis": "Złamana noga",
+      "slowa": [
+        "złamana noga",
+        "uraz",
+        "choroba",
+        "nieszczęście"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "broken leg.jpg"
+    },
+    {
+      "file": "podarty_papier.jpg",
+      "opis": "Podarty papier",
+      "slowa": [
+        "papier",
+        "umowa",
+        "dokument",
+        "zerwać"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "broken paper.jpg"
+    },
+    {
+      "file": "kalkulator.jpg",
+      "opis": "Kalkulator",
+      "slowa": [
+        "kalkulator",
+        "liczyć",
+        "koszt",
+        "wyliczyć",
+        "kwota"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "calculator.jpg"
+    },
+    {
+      "file": "kalendarz.jpg",
+      "opis": "Kalendarz",
+      "slowa": [
+        "kalendarz",
+        "termin",
+        "data",
+        "rok"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "calendar.jpg"
+    },
+    {
+      "file": "kalendarz2.jpg",
+      "opis": "Kalendarz (2)",
+      "slowa": [
+        "kalendarz",
+        "termin",
+        "data",
+        "plan"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "calendar2.jpg"
+    },
+    {
+      "file": "auto_z_akcesoriami.jpg",
+      "opis": "Auto z akcesoriami",
+      "slowa": [
+        "auto",
+        "samochód",
+        "akcesoria",
+        "podróż"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "car inside with essentials.jpg"
+    },
+    {
+      "file": "wnetrze_auta.jpg",
+      "opis": "Wnętrze samochodu",
+      "slowa": [
+        "auto",
+        "samochód",
+        "wnętrze",
+        "jazda"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "car inside.jpg"
+    },
+    {
+      "file": "auto.jpg",
+      "opis": "Samochód",
+      "slowa": [
+        "auto",
+        "samochód",
+        "samochody",
+        "jazda"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "car.jpg"
+    },
+    {
+      "file": "czeki.jpg",
+      "opis": "Czeki",
+      "slowa": [
+        "czek",
+        "czeki",
+        "pieniądze",
+        "wypłata"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "checks.jpg"
+    },
+    {
+      "file": "klepsydra.jpg",
+      "opis": "Klepsydra",
+      "slowa": [
+        "klepsydra",
+        "czas",
+        "czekać",
+        "minuty"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "clepsydra.jpg"
+    },
+    {
+      "file": "zegar.jpg",
+      "opis": "Zegar",
+      "slowa": [
+        "zegar",
+        "czas",
+        "godzina",
+        "termin"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "clock.jpg"
+    },
+    {
+      "file": "kawa2.jpg",
+      "opis": "Kawa (2)",
+      "slowa": [
+        "kawa",
+        "filżanka",
+        "przerwa",
+        "ciepło"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "coffe2.jpg"
+    },
+    {
+      "file": "kawa.jpg",
+      "opis": "Kawa",
+      "slowa": [
+        "kawa",
+        "rano",
+        "przerwa",
+        "spokój"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "coffee1.jpg"
+    },
+    {
+      "file": "monety.jpg",
+      "opis": "Monety",
+      "slowa": [
+        "monety",
+        "pieniądze",
+        "oszczędności",
+        "grosze"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "coins.jpg"
+    },
+    {
+      "file": "tablica_korkowa.jpg",
+      "opis": "Tablica korkowa",
+      "slowa": [
+        "tablica",
+        "plan",
+        "notatki",
+        "pomysły"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "corkboard.jpg"
+    },
+    {
+      "file": "leczenie1.jpg",
+      "opis": "Leczenie (1)",
+      "slowa": [
+        "leczenie",
+        "choroba",
+        "zdrowie",
+        "terapia"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "cure1.jpg"
+    },
+    {
+      "file": "leczenie2.jpg",
+      "opis": "Leczenie (2)",
+      "slowa": [
+        "leczenie",
+        "choroba",
+        "zdrowie",
+        "opieka"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "cure2.jpg"
+    },
+    {
+      "file": "leczenie3.jpg",
+      "opis": "Leczenie (3)",
+      "slowa": [
+        "leczenie",
+        "choroba",
+        "zdrowie",
+        "szpital"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "cure3.jpg"
+    },
+    {
+      "file": "rodzina1.jpg",
+      "opis": "Rodzina (1)",
+      "slowa": [
+        "rodzina",
+        "dzieci",
+        "bliscy",
+        "dom"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "damily1.jpg"
+    },
+    {
+      "file": "ochrona.jpg",
+      "opis": "Ochrona",
+      "slowa": [
+        "ochrona",
+        "bezpieczeństwo",
+        "ubezpieczenie",
+        "osłona"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "defence.jpg"
+    },
+    {
+      "file": "dokumenty.jpg",
+      "opis": "Dokumenty",
+      "slowa": [
+        "dokumenty",
+        "papiery",
+        "umowa",
+        "formalności"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "docs.jpg"
+    },
+    {
+      "file": "lekarz.jpg",
+      "opis": "Lekarz",
+      "slowa": [
+        "lekarz",
+        "zdrowie",
+        "wizyta",
+        "opieka"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "doctor.jpg"
+    },
+    {
+      "file": "napoj_i_laptop.jpg",
+      "opis": "Napój i laptop",
+      "slowa": [
+        "kawa",
+        "laptop",
+        "praca",
+        "biuro"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "drink laptop.jpg"
+    },
+    {
+      "file": "winda.jpg",
+      "opis": "Winda",
+      "slowa": [
+        "winda",
+        "w górę",
+        "piętro",
+        "wzrost"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "elevator.jpg"
+    },
+    {
+      "file": "winda2.jpg",
+      "opis": "Winda (2)",
+      "slowa": [
+        "winda",
+        "w górę",
+        "piętro",
+        "kariera"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "elevator2.jpg"
+    },
+    {
+      "file": "codzienne_akcesoria.jpg",
+      "opis": "Codzienne akcesoria",
+      "slowa": [
+        "akcesoria",
+        "codzienność",
+        "drobiazgi"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "everyday esssentials.jpg"
+    },
+    {
+      "file": "rodzina2.jpg",
+      "opis": "Rodzina (2)",
+      "slowa": [
+        "rodzina",
+        "dzieci",
+        "bliscy",
+        "wsparcie"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "family2.jpg"
+    },
+    {
+      "file": "teczka.jpg",
+      "opis": "Teczka",
+      "slowa": [
+        "teczka",
+        "dokumenty",
+        "biuro",
+        "papiery"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "folder.jpg"
+    },
+    {
+      "file": "futro_i_bizuteria.jpg",
+      "opis": "Futro i biżuteria",
+      "slowa": [
+        "futro",
+        "biżuteria",
+        "luksus",
+        "bogactwo"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "fur and jewellery.jpg"
+    },
+    {
+      "file": "okulary2.jpg",
+      "opis": "Okulary (2)",
+      "slowa": [
+        "okulary",
+        "patrzeć",
+        "wzrok",
+        "spojrzenie"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "glasses 2.jpg"
+    },
+    {
+      "file": "okulary.jpg",
+      "opis": "Okulary",
+      "slowa": [
+        "okulary",
+        "patrzeć",
+        "wzrok",
+        "widzieć"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "glasses1.jpg"
+    },
+    {
+      "file": "sztabki_zlota.jpg",
+      "opis": "Sztabki złota",
+      "slowa": [
+        "złoto",
+        "sztabki",
+        "bogactwo",
+        "oszczędności"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "gold bars.jpg"
+    },
+    {
+      "file": "sluchawki.jpg",
+      "opis": "Słuchawki",
+      "slowa": [
+        "słuchawki",
+        "słuchać",
+        "muzyka",
+        "spokój"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "headphones.jpg"
+    },
+    {
+      "file": "szpital.jpg",
+      "opis": "Szpital",
+      "slowa": [
+        "szpital",
+        "choroba",
+        "leczenie",
+        "zdrowie"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "hospital.jpg"
+    },
+    {
+      "file": "szpital2.jpg",
+      "opis": "Szpital (2)",
+      "slowa": [
+        "szpital",
+        "choroba",
+        "leczenie",
+        "opieka"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "hospital2.jpg"
+    },
+    {
+      "file": "dom.jpg",
+      "opis": "Dom",
+      "slowa": [
+        "dom",
+        "mieszkanie",
+        "kredyt",
+        "rodzina"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "house.jpg"
+    },
+    {
+      "file": "klucze.jpg",
+      "opis": "Klucze",
+      "slowa": [
+        "klucze",
+        "dom",
+        "własność",
+        "otwierać"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "keys1.jpg"
+    },
+    {
+      "file": "klucze2.jpg",
+      "opis": "Klucze (2)",
+      "slowa": [
+        "klucze",
+        "dom",
+        "własność",
+        "przeprowadzka"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "keys2.jpg"
+    },
+    {
+      "file": "laptop_do_pracy.jpg",
+      "opis": "Laptop do pracy",
+      "slowa": [
+        "laptop",
+        "praca",
+        "biuro",
+        "zarabiać"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "laptop work.jpg"
+    },
+    {
+      "file": "laptop.jpg",
+      "opis": "Laptop",
+      "slowa": [
+        "laptop",
+        "praca",
+        "komputer",
+        "biuro"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "laptop.jpg"
+    },
+    {
+      "file": "list_polisa.jpg",
+      "opis": "List / polisa",
+      "slowa": [
+        "list",
+        "polisa",
+        "ubezpieczenie",
+        "dokument"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "letter:policy.jpg"
+    },
+    {
+      "file": "lupa.jpg",
+      "opis": "Lupa",
+      "slowa": [
+        "lupa",
+        "sprawdzać",
+        "szczegóły",
+        "patrzeć"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "lupa.jpg"
+    },
+    {
+      "file": "balagan.jpg",
+      "opis": "Bałagan",
+      "slowa": [
+        "bałagan",
+        "chaos",
+        "porządek",
+        "nerwy"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "mess.jpg"
+    },
+    {
+      "file": "sejf.jpg",
+      "opis": "Sejf",
+      "slowa": [
+        "sejf",
+        "pieniądze",
+        "bezpieczeństwo",
+        "oszczędności"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "money safe.jpg"
+    },
+    {
+      "file": "pieniadze.jpg",
+      "opis": "Pieniądze",
+      "slowa": [
+        "pieniądze",
+        "gotówka",
+        "oszczędności",
+        "budżet"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "money1.jpg"
+    },
+    {
+      "file": "pieniadze2.jpg",
+      "opis": "Pieniądze (2)",
+      "slowa": [
+        "pieniądze",
+        "gotówka",
+        "oszczędności",
+        "wydatki"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "money2.jpg"
+    },
+    {
+      "file": "gazeta.jpg",
+      "opis": "Gazeta",
+      "slowa": [
+        "gazeta",
+        "news",
+        "informacje",
+        "czytać"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "newspaper1.jpg"
+    },
+    {
+      "file": "notatki.jpg",
+      "opis": "Notatki",
+      "slowa": [
+        "notatki",
+        "zapisać",
+        "plan",
+        "lista"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "notes.jpg"
+    },
+    {
+      "file": "notatki2.jpg",
+      "opis": "Notatki (2)",
+      "slowa": [
+        "notatki",
+        "zapisać",
+        "plan",
+        "pamięć"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "notes2.jpg"
+    },
+    {
+      "file": "notatki3.jpg",
+      "opis": "Notatki (3)",
+      "slowa": [
+        "notatki",
+        "zapisać",
+        "lista",
+        "porządek"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "notes3.jpg"
+    },
+    {
+      "file": "akcesoria_biurowe2.jpg",
+      "opis": "Akcesoria biurowe (2)",
+      "slowa": [
+        "biuro",
+        "akcesoria",
+        "praca",
+        "organizacja"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "office essentials 2.jpg"
+    },
+    {
+      "file": "akcesoria_biurowe.jpg",
+      "opis": "Akcesoria biurowe",
+      "slowa": [
+        "biuro",
+        "akcesoria",
+        "praca",
+        "biurko"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "office essentials.jpg"
+    },
+    {
+      "file": "biuro.jpg",
+      "opis": "Biuro",
+      "slowa": [
+        "biuro",
+        "praca",
+        "biurko",
+        "kariera"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "office.jpg"
+    },
+    {
+      "file": "stare_dlonie.jpg",
+      "opis": "Stare dłonie",
+      "slowa": [
+        "dłonie",
+        "starość",
+        "emerytura",
+        "czas"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "old hands.jpg"
+    },
+    {
+      "file": "papier_na_lnie.jpg",
+      "opis": "Papier na lnie",
+      "slowa": [
+        "papier",
+        "dokument",
+        "tekst",
+        "podpisać"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "paper on linen.jpg"
+    },
+    {
+      "file": "papiery.jpg",
+      "opis": "Papiery",
+      "slowa": [
+        "papiery",
+        "dokumenty",
+        "umowa",
+        "formalności"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "papers.jpg"
+    },
+    {
+      "file": "dlugopisy.jpg",
+      "opis": "Długopisy",
+      "slowa": [
+        "długopis",
+        "pisać",
+        "podpisać",
+        "biuro"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "pens.jpg"
+    },
+    {
+      "file": "telefon.jpg",
+      "opis": "Telefon",
+      "slowa": [
+        "telefon",
+        "dzwonić",
+        "kontakt",
+        "komórka"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "phone.jpg"
+    },
+    {
+      "file": "leki.jpg",
+      "opis": "Leki",
+      "slowa": [
+        "leki",
+        "zdrowie",
+        "apteka",
+        "leczenie"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "pills.jpg"
+    },
+    {
+      "file": "paragony.jpg",
+      "opis": "Paragony",
+      "slowa": [
+        "paragony",
+        "wydatki",
+        "zakupy",
+        "rachunki"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "receipts.jpg"
+    },
+    {
+      "file": "gielda.jpg",
+      "opis": "Wykres giełdowy",
+      "slowa": [
+        "giełda",
+        "wykres",
+        "inwestycje",
+        "wzrost"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "stock.jpg"
+    },
+    {
+      "file": "herbata.jpg",
+      "opis": "Herbata",
+      "slowa": [
+        "herbata",
+        "spokój",
+        "ciepło",
+        "przerwa"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "tea.jpg"
+    },
+    {
+      "file": "parasol.jpg",
+      "opis": "Parasol",
+      "slowa": [
+        "parasol",
+        "ochrona",
+        "deszcz",
+        "bezpieczeństwo"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "umbrella.jpg"
+    },
+    {
+      "file": "zegarek.jpg",
+      "opis": "Zegarek",
+      "slowa": [
+        "zegarek",
+        "czas",
+        "godzina",
+        "punktualność"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "watch.jpg"
+    },
+    {
+      "file": "biuro_praca.jpg",
+      "opis": "Biuro / praca",
+      "slowa": [
+        "biuro",
+        "praca",
+        "biurko",
+        "kariera"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "work office.jpg"
+    },
+    {
+      "file": "praca.jpg",
+      "opis": "Praca",
+      "slowa": [
+        "praca",
+        "zarabiać",
+        "kariera",
+        "biuro"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "work.jpg"
+    },
+    {
+      "file": "praca2.jpg",
+      "opis": "Praca (2)",
+      "slowa": [
+        "praca",
+        "zarabiać",
+        "kariera",
+        "obowiązki"
+      ],
+      "klimat": "quiet luxury / minimalist / warm beige & brown",
+      "oryginalna_nazwa": "work2.jpg"
+    }
+  ]
+}
