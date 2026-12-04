@@ -9,7 +9,7 @@ Dzwiek: glos z main.mov + sfx.wav (bez muzyki). Liczba klatek = liczba klatek ma
 """
 import sys, os, json, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layouts as LY
 
@@ -50,9 +50,27 @@ def bg_for(layout):
         bg.paste(Image.new("RGB", LY.CANVAS, (115, 89, 69)), (0, 0), sh)
     tm = [mask_for(t.get("mask"), t["dst"][2], t["dst"][3]) if t.get("mask") else None for t in L[layout]]
     MASKS[layout] = (bg, tm); return bg
-def draw(frame, info_layout, tiles):
+STK = {}
+def sticker_tile(fn, w, h):
+    """pelny obrazek naklejki (bez wycinania tla): kadr 'cover', rogi 24 px, kremowa ramka 3 px"""
+    key = (fn, w, h)
+    if key in STK: return STK[key]
+    im = Image.open(f"{W}/stickers/{fn}").convert("RGB"); a = w / h
+    iw, ih = im.size
+    cw, ch = (iw, iw / a) if iw / ih < a else (ih * a, ih)
+    x0, y0 = (iw - cw) / 2, (ih - ch) / 2
+    im = im.crop((round(x0), round(y0), round(x0 + cw), round(y0 + ch))).resize((w, h), Image.LANCZOS)
+    big = Image.new("L", (w * 3, h * 3), 0); ImageDraw.Draw(big).rounded_rectangle((0, 0, w * 3 - 1, h * 3 - 1), radius=72, fill=255)
+    m = big.resize((w, h), Image.LANCZOS)
+    bord = Image.new("RGB", (w, h), (255, 251, 239)); inner = Image.new("L", (w * 3, h * 3), 0)
+    ImageDraw.Draw(inner).rounded_rectangle((9, 9, w * 3 - 10, h * 3 - 10), radius=63, fill=255)
+    im.paste(bord, (0, 0), ImageChops.invert(inner.resize((w, h), Image.LANCZOS)))
+    STK[key] = (im, m); return STK[key]
+def draw(frame, info_layout, tiles, gs=None):
     bg_for(info_layout); canvas = MASKS[info_layout][0].copy(); tm = MASKS[info_layout][1]
     for k, t in enumerate(tiles):
+        if gs and info_layout == "grid" and k >= 1 and k - 1 < len(gs):
+            d = t["dst"]; im, m = sticker_tile(gs[k - 1], d[2], d[3]); canvas.paste(im, (d[0], d[1]), m); continue
         x, y, w, h = t["src"]; d = t["dst"]
         piece = frame.crop((round(x), round(y), round(x + w), round(y + h))).resize((d[2], d[3]), Image.BICUBIC)
         canvas.paste(piece, (d[0], d[1]), tm[k] if k < len(tm) else None)
@@ -73,7 +91,9 @@ for fr in range(nfr):
     if len(buf) < N: break
     frame = Image.frombytes("RGB", LY.CANVAS, buf)
     info = LY.frame_info(fr, blocks, plan, fx)
-    img = draw(frame, info["layout"], info["tiles"])
+    tt = fr / 30
+    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 1e-6 <= tt < g["t1"]), None)
+    img = draw(frame, info["layout"], info["tiles"], gs)
     if info["xfade"]:
         pl = info["xfade"]["prev"]
         ptiles = [{"dst": t["dst"], "src": LY.crop_for(fx[fr], t["dst"], t["zoom"], t.get("focus", "face"), fy=t.get("fy"))} for t in L[pl]]

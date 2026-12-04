@@ -8,16 +8,16 @@ Jesteś montażystą rolek Instagrama dla **Patrycji Kuźmiuk**, doradczyni fina
 ## Krok 0 – instalacja (raz; sprawdź, czy pliki już są)
 Zapisz bloki z CZĘŚCI 4 **dokładnie pod podanymi ścieżkami** w katalogu OpenMontage, 1:1:
 - `styles/custom/patrycja-magazine.yaml` – sprawdź: `python -c "from styles.playbook_loader import load_playbook; load_playbook('patrycja-magazine')"`,
-- `skills/creative/patrycja-reels.md` – zapisz tam CZĘŚĆ 2 + CZĘŚĆ 3 tego pliku,
+- `skills/creative/patrycja-reels.md` – zapisz tam CZĘŚĆ 2 + CZĘŚĆ 3 tego pliku (nagłówek `# SKILL: ...` zostaje),
 - `scripts/patrycja/` – 9 plików.
 Potem zainstaluj zależności z CZĘŚCI 3 („Wymagania”).
 
 ## Zasady pracy
 1. Przeczytaj `AGENT_GUIDE.md`, `pipeline_defs/talking-head.yaml` i `skills/creative/patrycja-reels.md`. W sprawach stylu, cięć, napisów, dźwięku i składania **`patrycja-reels.md` wygrywa** z ogólnymi skillami etapów.
 2. Pipeline **talking-head**, playbook **patrycja-magazine**. Po etapach idea, scene_plan i publish **czekasz na akceptację Any**.
-3. **Fonty: tylko Montserrat i Sloop Script (PNG z Canvy).** Żadnego Impactu ani innych fontów.
+3. **Fonty: tylko Montserrat i Sloop Script (`fonts/SloopScript.ttf`).** Żadnego Impactu ani innych fontów.
 4. **Obraz: Ekspozycja −2 · Kontrast +2 · Czernie −2.** Nic więcej. Tło oryginalne, Patrycji nie wycinasz.
-5. **Najpierw sprawdź wejście:** nagranie, PNG Sloop dla każdego mastheadu ze słowem Sloop, 4–6 naklejek, temat, hasło CTA. Braki → stop i lista dla Any. Nie zastępuj Sloop innym fontem, nie generuj grafik AI, nie wymyślaj CTA.
+5. **Najpierw sprawdź wejście:** nagranie, 4–6 naklejek (plus 2 na każdy blok grid), temat, hasło CTA. Braki → stop i lista dla Any. Sloop to słowo renderowane fontem `fonts/SloopScript.ttf` - bez ą ę ś ć ź ż ń ł. Nie zastępuj Sloop innym fontem, nie generuj grafik AI, nie wymyślaj CTA.
 6. **Fakty:** nie zmieniaj liczb, kwot ani obietnic z nagrania; cytat = słowa Patrycji. Przykłady → gwiazdka + przypis. Wątpliwa liczba (limit IKZE, ZUS) → zgłoś Anie, nie poprawiaj sam.
 7. `render_patrycja.py` bez ostrzeżeń i `qc.py` bez FAIL – inaczej poprawiasz i powtarzasz.
 8. Nie widzisz obrazu → wysyłasz Anie `qc_sheet.jpg` i prosisz o sprawdzenie: Sloop w linii z mastheadem, masthead nie wchodzi na twarz, cytaty czytelne, naturalny kolor skóry.
@@ -33,11 +33,11 @@ Potem zainstaluj zależności z CZĘŚCI 3 („Wymagania”).
 - Wymyślone liczby, historie klientów, obietnice spoza nagrania.
 
 ## Poprawki Any
-Wprowadź tylko to, o co prosi, i dopisz zmianę z datą w `skills/creative/patrycja-reels.md`, sekcja 15 „Poprawki Any”.
+Wprowadź tylko to, o co prosi, i dopisz zmianę z datą w `skills/creative/patrycja-reels.md`, sekcja 15 „Poprawki Any” - **przeczytaj ją w całości przed każdym montażem** (04.12.2026: Sloop bez ogonków, układ po środku klatki, grid z naklejkami, cytaty bez podpisu, duża naklejka IG, lekcje środowiska).
 
 ## Wiadomość startowa (Ana wysyła przy każdej rolce)
 > Zmontuj rolkę Patrycji w stylu MAGAZINE (pipeline talking-head, playbook patrycja-magazine, skill patrycja-reels).
-> - Folder z materiałami: `[ścieżka]` (nagranie, sloop_*.png, stickers/)
+> - Folder z materiałami: `[ścieżka]` (nagranie, stickers/)
 > - Temat / główna myśl: `[...]`
 > - Hook (pierwszy masthead + słowo Sloop): `[...]`
 > - Cytat(y) do wyróżnienia: `[zdanie z nagrania]`
@@ -47,31 +47,33 @@ Wprowadź tylko to, o co prosi, i dopisz zmianę z datą w `skills/creative/patr
 
 ---
 
-# CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
-Wersja 02.12.2026. Jeśli coś w OpenMontage (skille etapów, domyślne ustawienia narzędzi) jest sprzeczne z tym dokumentem – wygrywa ten dokument.
+---
 
-## 0. Idea stylu
+## CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
+Wersja 02.12.2026 (aktualizacja: SloopScript z `fonts/`, naklejki bez wycinania tła, 5 animowanych CTA, automatyzacja z nagrania). Jeśli coś w OpenMontage (skille etapów, domyślne ustawienia narzędzi) jest sprzeczne z tym dokumentem – wygrywa ten dokument.
+
+### 0. Idea stylu
 Rolka wygląda jak **żywa okładka i rozkładówka magazynu o finansach**: kremowy papier, tytuł jak na okładce, nagranie Patrycji jako zdjęcie redakcyjne, siatki kadrów, wielkie cytaty (pull quotes). Elegancko, quiet luxury – ale **dynamicznie**: układ strony zmienia się co ok. 2 s, w środku kafelków zmienia się zbliżenie, bez pauz w mowie.
 Grupa docelowa: kobiety z rodzinami i kredytem oraz singielki. Ton: spokojny, konkretny, z klasą.
 
-## 1. Fonty – TYLKO dwa
+### 1. Fonty – TYLKO dwa
 | font | gdzie | jak |
 |---|---|---|
 | **Montserrat** | wszystko: masthead (nagłówek), linia wydania, napisy, cytaty, kwoty, CTA, stopka | ExtraBold 800 (masthead, cytaty, kwoty, CTA), Bold 700 (napisy), SemiBold 600 (drobne linie z rozstrzeleniem liter) |
-| **Sloop Script** | jedno słowo-akcent w mastheadzie (np. „masz”, „odzyskać”) | **wyłącznie gotowy PNG z Canvy** (małe litery, #6e0000, przezroczyste tło). Nigdy nie zastępuj innym fontem skryptowym. |
+| **Sloop Script** | jedno słowo-akcent w mastheadzie (np. „masz”, „odzyskać”) | **Lokalny font SloopScript z folderu `fonts/`** podpięty przez `@font-face` w `overlay_magazine.html`. Renderowane bezpośrednio jako ostylowany tekst HTML (małe litery, kolor `#6e0000`, wysokość ~1.8x fontu mastheadu, płynne pojawienie się po napisaniu tekstu). **BRAK wymogu plików `sloop_*.png` z Canvy** – w `plan.json` pole `sloop` to słowo, np. `"sloop": "masz"` (stara nazwa `sloop_masz.png` też zadziała, bo skrypt wyciąga z niej słowo). |
 
 **Zakazane:** Impact (żadnych dużych słów w Impakcie), szeryfy, mono, każdy inny font. Myślnik zawsze krótki „-”. „Ty”, „Twoje”, „Ci” – wielką literą.
 
-## 2. Kolory (paleta marki – nic poza nią)
+### 2. Kolory (paleta marki – nic poza nią)
 krem **#fffbef** · papier **#f7f3e8** · brąz napisów **#896a55** · brąz nagłówków **#735945** · wino **#6e0000**.
 Bez bieli, bez czerni graficznej, bez pomarańczu, neonów i gradientów w kolorach spoza palety.
 
-## 3. Obraz nagrania
+### 3. Obraz nagrania
 - **Ekspozycja −2, Kontrast +2, Czernie −2.** Nic więcej (bez HSL, LUT, filtrów, wygładzania skóry). Wpisane w `cut.py`.
 - Oryginalne tło nagrania; bez wycinania Patrycji.
 - Prędkość **1.1×**, 30 fps, 1080×1920, H.264, AAC 48 kHz, koniec **0,3 s** po ostatnim słowie.
 
-## 4. Cztery układy strony (zmiana co ~2 s, zawsze na cięciu)
+### 4. Cztery układy strony (zmiana co ~2 s, zawsze na cięciu)
 | układ | wygląd | kiedy |
 |---|---|---|
 | **cover** | nagranie na cały ekran, cienka kremowa ramka 36 px od krawędzi, u góry **kremowy pasek mastheadu** z cienkimi liniami w kolorze wina | pierwsze ~2 s (hook) i CTA na końcu, potem co kilka bloków |
@@ -81,88 +83,102 @@ Bez bieli, bez czerni graficznej, bez pomarańczu, neonów i gradientów w kolor
 Kolejność bazowa: cover → frame → grid → cover → split → frame → cover → grid → split… (sąsiednie bloki nigdy nie mają tego samego układu). Twarz Patrycji zawsze w kadrze, pod paskiem mastheadu. W każdym ujęciu (~0,9 s) zmienia się zbliżenie dużego kafla: 1.0 / 1.18 / 1.34 / 1.08 / 1.26 / 1.42.
 Własny układ w danym momencie można wymusić w `plan.json` → `layouts`.
 
-## 5. Masthead (nagłówek jak tytuł okładki)
-- U góry, wyśrodkowany: **linia wydania** (Montserrat 600, 20 px, rozstrzelenie .34em, np. „EDUKACJA FINANSOWA”), pod nią **masthead**: Montserrat 800, CAPS, 60 px, #735945 + słowo **Sloop PNG** (wys. ≈1,8× fontu) zaraz obok, w tej samej linii.
+### 5. Masthead (nagłówek jak tytuł okładki)
+- U góry, wyśrodkowany: **linia wydania** (Montserrat 600, 20 px, rozstrzelenie .34em, np. „EDUKACJA FINANSOWA”), pod nią **masthead**: Montserrat 800, CAPS, 60 px, #735945 + słowo **Sloop** (font SloopScript, małe litery, #6e0000, ~1.8x wysokość fontu mastheadu) zaraz obok, w tej samej linii.
 - Na układach cover/split masthead stoi na **kremowym pasku** (krem 92%, linie #6e0000 2 px), na frame/grid – na papierze.
 - Treść bardzo krótka – tylko wprowadzenie do słowa Sloop: „TO, CO [masz]”, „ILE [masz] ?”, „CZY TO [wystarczy] ?”. Pytajnik stoi za Sloop. Słowa Sloop nigdy nie zmniejszaj – skracaj masthead.
-- Animacja: maszyna do pisania (26 znaków/s) + cichy dźwięk klawiatury; Sloop pojawia się łagodnie po napisaniu tekstu.
+- Animacja: maszyna do pisania (26 znaków/s) + cichy dźwięk klawiatury; słowo Sloop pojawia się łagodnie po napisaniu tekstu.
 - Pierwszy masthead = hook budzący ciekawość (nie powtarza liczby z mowy).
 
-## 6. Napisy do mowy
+### 6. Napisy do mowy
 - **Każde wypowiedziane słowo** na ekranie, po 1–2 słowa, bez przerw, dokładnie z mową.
 - Montserrat 700, 44 px, #896a55 na kremowej ramce #fffbef (zaokrąglenie 14 px, delikatny cień), pod twarzą (cover/frame ok. y 1390, grid pod twarzą w dużym kaflu, split pod nagraniem).
 - **Wyróżnienie** (max 2 na rolkę): to samo, ale krem na winie #6e0000.
 
-## 7. Cytaty (pull quotes) – zamiast dużych słów
+### 7. Cytaty (pull quotes) – zamiast dużych słów
 - Na układzie **split**: na papierze pod nagraniem – wielki cudzysłów „ w kolorze wina (150 px), tekst Montserrat 800, 62 px, CAPS, #735945, opcjonalny podpis „— PATRYCJA KUŹMIUK”.
 - Na innych układach: kremowa karta z liniami wina u góry i dołu, „ 96 px, tekst 48 px CAPS, z boku twarzy, nigdy na niej.
 - Treść cytatu = **dokładnie** zdanie wypowiedziane przez Patrycję (może być skrócone, nie zmienione). 1–2 cytaty na rolkę.
 - Wejście: uniesienie 26 px + pojawienie się 0,25 s, cichy pop.
 
-## 8. Kwoty
+### 8. Kwoty
 - Kremowa karta z liniami wina, mały podpis nad liczbą (Montserrat 600, 22 px, rozstrzelony, np. „ZWROT Z PODATKU”), liczba Montserrat 800, 112 px, #6e0000, zapis „5 425 ZŁ *”, ok. 1,6 s, cichy dźwięk kasy.
-- Przykładowe liczby → gwiazdka i przypis (Montserrat 600, 22 px, nisko, tylko gdy liczba jest na ekranie).
+- Przykładowe liczby → gwiazdka i przypis „* przykład poglądowy” (Montserrat 600, 22 px, nisko, tylko gdy liczba jest na ekranie).
 
-## 9. CTA
+### 9. CTA
 Na końcu układ cover: w miejscu mastheadu samo hasło (np. „ANALIZA”), Montserrat 800, ok. 88 px, #6e0000, na kremowym pasku, maszyna do pisania 14 znaków/s + klawiatura. Hasło tylko takie, jakie pada w nagraniu.
+Pod hasłem pokaż **1 z 5 minimalistycznych animacji CTA** (pole `cta.type`): `obserwuj`, `komentarz`, `wyslij`, `link_w_bio`, `zapisz` – w palecie Patrycji (krem/wino), z dźwiękiem (follow / pop / whoosh). Szczegóły w CZĘŚCI 3, sekcja „5 animowanych CTA”.
+W ostatnich **1.3 s** każdej rolki zawsze pokaż stałą naklejkę konta IG `assets/insta_patrycja.png` (zrzut profilu) z efektem pop i dźwiękiem `follow` (głośność 0.25), w bezpiecznej strefie, nigdy na twarzy. **Ma być DUŻA: domyślnie 400 px szerokości, wyśrodkowana, y 1235** (`insta_sticker_w` / `_x` / `_y` w `plan.json`). Przycisk CTA nad nią: `cta.widget_scale` 3.1 i `cta.widget_y` ok. 1010 (nie 1160 - inaczej zakrywa naklejkę). Przycisk „OBSERWUJ” ma ikonkę Instagrama.
 
-## 10. Naklejki
-4–6 na rolkę, realne zdjęcia/wycięte PNG w klimacie vintage/quiet luxury (brązy, beże), **dosłownie** pasujące do słowa, które pada. Cienki kremowy obrys (metal bez obrysu), obrót ±4–5°, łagodne wejście, obok twarzy, max 1–2 naraz. Bez grafik AI i clipartów.
+### 10. Naklejki
+4–6 na rolkę, realne zdjęcia / karty w klimacie quiet luxury.
+**NIE wycinaj tła** (nie używaj `rembg` do naklejek). Każda naklejka ma być pełnym obrazkiem w formie karty/wycinka z zaokrąglonymi rogami (`border-radius: 24px`), cieniem (`box-shadow: 0 10px 20px rgba(80,55,40,0.25)`) oraz cienką kremową ramką (`3px solid #fffbef`).
+Hierarchia wyboru: `stickers/` w projekcie → `assets/stickers_patrycja/` (przez `index.json`) → darmowe bazy (Pexels / Wikimedia Commons – WYŁĄCZNIE realne fotografie quiet luxury / minimalist / warm beige & brown; zakaz clipartów, kreskówek, ikon i neonów), zawsze w formie pełnego kadru z zaokrąglonymi rogami 24px.
 
-## 11. Dźwięk
-Głos z nagrania (−14 LUFS), **bez muzyki**. Efekty cicho: klawiatura 0.18 (masthead, CTA), pop 0.25 (cytat), 0.15 (naklejka), kasa 0.09 (kwota).
+### 11. Dźwięk
+Głos z nagrania (−14 LUFS), **bez muzyki**. Efekty cicho: klawiatura 0.18 (masthead, CTA), pop 0.25 (cytat), 0.15 (naklejka), kasa 0.09 (kwota), `whoosh`/`swish` (CTA wyslij/link), `follow` (chime 0.25 przy naklejce IG i CTA obserwuj).
 
-## 12. Cięcia i dynamika
+### 12. Cięcia i dynamika
 - Start na pierwszym słowie, koniec zaraz po ostatnim, **nigdy nie ucinaj końcówki słowa**; każda pauza > 0,15 s wycięta.
 - Wycinasz: zerknięcia w notatki, zdublowane podejścia (zostaje ostatnie czyste), przejęzyczenia, „yyy”, dygresje, zdania spowalniające.
 - Po cięciu nagranie nigdy się nie cofa ani nie powtarza.
 - Dynamika = zmiana układu co ~2 s + zmiana zbliżenia co ~0,9 s + elementy pojawiające się w rytm mowy.
 
-## 13. Bezpieczna strefa Instagrama (1080×1920)
+### 13. Bezpieczna strefa Instagrama (1080×1920)
 Teksty i naklejki: x 113–972, y 218–1538; poniżej y 1190 prawa krawędź x 923. Szablon sam przesuwa elementy do strefy i ostrzega, gdy coś jest za szerokie albo zasłania twarz.
 
-## 14. Kontrola przed oddaniem
+### 14. Kontrola przed oddaniem
 Liczbowo (`qc.py`, zero FAIL): format, 1.1×, brak cofnięć, brak pauz > 0,15 s, koniec 0,3 s, każde słowo napisane, napisy bez przerw, cytaty + wyróżnienia ≤ 4, naklejki 4–6, brak Impactu, układ zmienia się (średnio ≤ 3,5 s), głośność −14 LUFS, Ty/Twoje wielką literą, brak długich myślników.
 Wizualnie (Ana na `qc_sheet.jpg`): Sloop w linii z mastheadem, masthead nie wchodzi na twarz, cytaty czytelne, kolor skóry naturalny.
 
-## 15. Poprawki Any (dopisuj z datą – mają pierwszeństwo)
+### 15. Poprawki Any
 - 02.12.2026: nowy styl MAGAZINE zastępuje pasek papieru, wycinanie Patrycji i duże słowa w Impakcie. Fonty tylko Montserrat + Sloop Script. Kolor: Ekspozycja −2, Kontrast +2, Czernie −2.
-
+- 02.12.2026: SloopScript renderowany z `fonts/` przez `@font-face` (bez PNG z Canvy). Naklejki w zaokrąglonych kartach 24px z kremową ramką i cieniem, bez wycinania tła. Dodano 5 animowanych CTA, naklejkę IG + `follow` w ostatnich 1.3 s oraz automatyczną analizę nagrania (hook/CTA/kwoty).
+- 04.12.2026 (rolka reklama3, poprawki Any - mają pierwszeństwo):
+  - **Sloop bez ogonków:** font SloopScript nie ma ą ę ś ć ź ż ń, a „ł” wygląda jak „t”. Słowo Sloop w mastheadzie wybieraj tylko z liter bez tych znaków (np. „zapisy”, „choroby”, „karencja”, „wykluczenia”, „odmowa”). `render_patrycja.py` przerywa pracę, gdy słowo je zawiera. Reszta mastheadu (Montserrat) może mieć ogonki.
+  - **Brak „przeskoków” obrazu:** układ musi zmieniać się DOKŁADNIE na klatce cięcia. `layouts.py` liczy układ po środku klatki `(fr+0.5)/FPS` (nie `fr/FPS`) - inaczej 1-2 klatki przed/po cięciu pokazują stary układ i widać „przebitkę”. Po montażu sprawdź, że każda zmiana układu w `W/layouts.json` pada na klatkę `round(t0*30)`.
+  - **Wygładź twarz:** surowe `faces.json` z detektora Haar drży. Po kroku `faces` zastosuj medianę (okno 21) + Gaussa (σ=7) na każdej kolumnie (x, y, w, h), dopiero potem układy i kadrowanie.
+  - **Układ grid = 1 duży kafel Patrycji + 2 małe kwadraty z NAKLEJKAMI** (zdjęcia z `stickers/` lub `assets/stickers_patrycja/`), NIE kolejne kadry Patrycji. W `plan.json` dla każdego bloku grid dodaj `"grid_stickers":[{"t0":2.5,"t1":5.0,"files":["portfel_pusty.jpg","lupa.jpg"]}]` (dokładnie 2 pliki, dobrane do słów w tym czasie; czasy bloku grid z `W/layouts.json`). Bez wpisu kafelki wracają do wycinków wideo - to błąd.
+  - **Cytaty bez podpisu:** pod cytatem NIE ma podpisu „Patrycja Kuźmiuk”. Nie dawaj pola `by`.
+  - **Naklejka IG na końcu większa:** patrz sekcja 9 (400 px, wyśrodkowana) oraz `cta.widget_scale` / `cta.widget_y`.
+  - **Środowisko (VM na Macu Any):** brak Chromium (Playwright i HuggingFace zablokowane) - `render_patrycja.py` i `compose_patrycja.py` uruchamiaj w kontenerze w chmurze, a transkrypcję i cięcie na maszynie z plikiem. Procesy w tle giną po zakończeniu wywołania: każdy krok ma się zmieścić w jednym wywołaniu ≤ 180 s. Dysk `$HOME` bywa pełny - pracuj w `/tmp`. Plik > 400 MB (np. 4K) nie da się przekazać: z maszyny wytnij klipy (4 równolegle), sklej w `cond.mov` 1080x1920 i przemapuj słowa. Gdy faster-whisper nie pobierze modelu: sherpa-onnx whisper-turbo + Silero VAD z GitHub releases (`max_tokens_per_second` 24, inaczej ucina transkrypcję).
+  - **Transkrypcja:** Whisper myli formy rodzaju (męskie zamiast żeńskich: „byłaś”, „przeczytałaś”). Popraw na formę żeńską do Patrycji/odbiorczyni i wypisz wszystkie wątpliwe miejsca Anie.
+  - Sprzątanie: kopie robocze (`_reklama3_work`) kasuj dopiero po „akceptuję”; oryginalnego nagrania nie ruszaj.
 
 ---
 
-# CZĘŚĆ 3: INSTRUKCJA MONTAŻU W OPENMONTAGE
+## CZĘŚĆ 3: INSTRUKCJA MONTAŻU W OPENMONTAGE
 
-## Jak to działa w OpenMontage
-- Pipeline **`talking-head`**, playbook **`patrycja-magazine`** (`styles/custom/patrycja-magazine.yaml`), skill **`skills/creative/patrycja-reels.md`** (= CZĘŚĆ 2 + CZĘŚĆ 3 tego pliku). Ten skill **ma pierwszeństwo przed ogólnymi skillami etapów** talking-head we wszystkim, co dotyczy stylu, cięć, napisów, dźwięku i składania.
-- Etapy edit i compose robisz **skryptami z `scripts/patrycja/`** (pipeline pozwala na `custom_scripts`). **Nie używaj:** `silence_cutter`, domyślnej kompozycji Remotion/HyperFrames, `subtitle_gen` + burn-in, `color_grade`, `bg_remove`, muzyki, generatorów obrazów/wideo/głosu.
+### Jak to działa w OpenMontage
+- Pipeline **`talking-head`**, playbook **`patrycja-magazine`** (`styles/custom/patrycja-magazine.yaml`), skill **`skills/creative/patrycja-reels.md`** (= CZĘŚĆ 2 + CZĘŚĆ 3). Ten skill **ma pierwszeństwo przed ogólnymi skillami etapów** talking-head we wszystkim, co dotyczy stylu, cięć, napisów, dźwięku i składania.
+- Etapy edit i compose robisz **skryptami z `scripts/patrycja/`** (pipeline pozwala na `custom_scripts`). **Nie używaj:** `silence_cutter`, domyślnej kompozycji Remotion/HyperFrames, `subtitle_gen` + burn-in, `color_grade`, `bg_remove` (do naklejek), muzyki, generatorów obrazów/wideo/głosu.
 - Workspace: `projects/<project-id>/` (kebab-case z tematu), folder roboczy `W = projects/<project-id>/work`, wynik `projects/<project-id>/renders/final.mp4`. Checkpointy i artefakty jak w `AGENT_GUIDE.md`.
 - Koszt: 0 zł, bez kluczy API.
 
-## Wymagania (raz, w venv OpenMontage)
+### Wymagania (raz, w venv OpenMontage)
 ```
 make setup
-pip install faster-whisper mediapipe opencv-python rembg onnxruntime pillow numpy playwright
-playwright install chrome
+pip install faster-whisper mediapipe opencv-python rembg onnxruntime pillow numpy scipy playwright
+playwright install chromium
 ```
-Fonty w systemie: **Montserrat** (wszystkie grubości, m.in. 600/700/800). Sloop Script – tylko PNG.
+Fonty w repo: **`fonts/SloopScript.ttf`** (Sloop) oraz **`fonts/Bristol.otf`** (Ana / wspólne komponenty). Montserrat musi być dostępny systemowo (wszystkie grubości 600/700/800).
 
-## Wejście od Any (kopiujesz do `W`)
+### Wejście od Any (kopiujesz do `W`)
 ```
 W/src.mov              surowe nagranie Patrycji
-W/sloop_<słowo>.png    słowa Sloop Script z Canvy - po jednym na każdy masthead ze słowem Sloop
-W/stickers/*.png       4-6 naklejek (wycięte PNG)
-W/sfx/key.wav pop.wav cash.wav   (opcjonalnie - inaczej syntetyczne)
+W/stickers/*.png       4-6 naklejek (PEŁNE obrazki - bez wycinania tła)
+W/sfx/key.wav pop.wav cash.wav   (opcjonalnie - inaczej syntetyczne; dostępne też whoosh/swish/follow)
 ```
+Słowo Sloop podajesz w `plan.json` jako tekst (`"sloop": "masz"`). **Nie potrzebujesz już plików `sloop_*.png` z Canvy.**
 Brakuje czegoś → zatrzymaj się i podaj Anie listę braków.
 
-## Etapy (S = `scripts/patrycja`)
+### Etapy (S = `scripts/patrycja`)
 | etap OM | co robisz | wynik |
 |---|---|---|
 | idea | brief: temat, jedna myśl, hook, hasło CTA | brief → **akceptacja Any** |
 | script | `python S/prep_patrycja.py words W/src.mov W/words.json` → popraw literówki (IKZE, IKE, ZUS, OFE, PPK, kwoty cyframi), czasów nie ruszaj | words.json |
 | scene_plan | `W/exclude.json` (co wyciąć) + szkic `plan.json` słowami (masthead od słowa X do Y, cytaty, kwoty, naklejki, CTA) | plan → **akceptacja Any** |
-| assets | sprawdź pliki z planu (Sloop PNG, naklejki) | OK / braki |
+| assets | sprawdź pliki z planu (naklejki, fonty) | OK / braki |
 | edit | `python S/cut.py W/src.mov W/words.json W --exclude W/exclude.json --no-zoom` | main.mov, words2.json, cut_plan.json |
 | compose | `python S/prep_patrycja.py faces W/main.mov W/faces.json` (jeśli zgłosi brak detektora: najpierw `python S/prep_patrycja.py masks W/main.mov W/masks`, potem `faces ... W/masks`) → wpisz czasy do `W/plan.json` z `words2.json` → `python S/render_patrycja.py W` → `python S/compose_patrycja.py W projects/<id>/renders/final.mp4` | final.mp4 |
 | publish | `python S/qc.py projects/<id>/renders/final.mp4 W/cut_plan.json W/words2.json W/plan_qc.json` → raport + `qc_sheet.jpg` do Any. **Nie publikujesz.** | **akceptacja Any** |
@@ -170,21 +186,21 @@ Brakuje czegoś → zatrzymaj się i podaj Anie listę braków.
 `--no-zoom` jest obowiązkowe – zbliżenia i układy robi `compose_patrycja.py`.
 `render_patrycja.py` z ostrzeżeniami → popraw `plan.json`, usuń `W/back` i `W/front`, uruchom ponownie.
 
-## `W/exclude.json` (czasy surowego nagrania)
+### `W/exclude.json` (czasy surowego nagrania)
 `[[start, end, "powód"], ...]` – zerknięcia w notatki, zdublowane podejścia (zostaw ostatnie), przejęzyczenia, „yyy”, dygresje. Nie wycinaj niczego, co zmienia sens.
 
-## `W/plan.json` (czasy z `words2.json`, czyli gotowej rolki)
+### `W/plan.json` (czasy z `words2.json`, czyli gotowej rolki)
 ```json
 {
  "issue": "edukacja finansowa",
  "kicker": "kuźmiuk finanse",
  "headers": [
    {"t0":0.00,"t1":2.80,"text":"MASZ POLISĘ","after":"?"},
-   {"t0":2.80,"t1":7.70,"text":"ILE","sloop":"sloop_masz.png","after":"?"},
-   {"t0":7.70,"t1":9.60,"text":"CZY TO","sloop":"sloop_wystarczy.png","after":"?"}
+   {"t0":2.80,"t1":7.70,"text":"ILE","sloop":"masz","after":"?"},
+   {"t0":7.70,"t1":9.60,"text":"CZY TO","sloop":"wystarczy","after":"?"}
  ],
  "highlights": [{"t0":3.76,"t1":4.21,"text":"Twoje"}],
- "quotes": [{"t0":7.73,"t1":9.55,"words":["polisa","z","banku","wystarczy"],"text":"Polisa z banku wystarczy?","by":"Patrycja Kuźmiuk"}],
+ "quotes": [{"t0":7.73,"t1":9.55,"words":["polisa","z","banku","wystarczy"],"text":"Polisa z banku wystarczy?"}],
  "amounts": [{"t0":5.67,"t1":7.58,"words":["pięć","tysięcy","czterysta","złotych"],"text":"5 400 ZŁ *","label":"przykład"}],
  "footnote": "* przykład poglądowy",
  "stickers": [
@@ -192,7 +208,9 @@ Brakuje czegoś → zatrzymaj się i podaj Anie listę braków.
    {"t0":6.1,"t1":7.0,"emoji":"🪦","x":160,"y":700,"w":170},
    {"t0":10.2,"t1":11.5,"file":"stickers/pinezka.png","x":700,"y":540,"w":200,"outline":false}
  ],
- "cta": {"t0":9.64,"t1":11.85,"text":"ANALIZA"},
+ "grid_stickers": [{"t0":2.5,"t1":5.0,"files":["portfel_pusty.jpg","lupa.jpg"]}],
+ "cta": {"t0":9.64,"t1":11.85,"text":"ANALIZA","type":"obserwuj","widget_scale":3.1,"widget_y":1010},
+ "insta_sticker_w": 400,
  "layouts": []
 }
 ```
@@ -202,11 +220,39 @@ Zasady:
 - Napisy generują się same (pole `captions` tylko do ręcznej poprawki podziału).
 - Cytaty + wyróżnienia ≤ 4. Naklejki 4–6, `x`/`y` = lewy górny róg, obok twarzy.
 - Układy dobierają się same (cytat → split, kwota → frame, start i CTA → cover). Wymuszenie: `"layouts":[{"t0":3.0,"t1":5.0,"layout":"grid"}]` (cover / frame / grid / split).
+- `cta.type` = jedna z 5 animacji (patrz niżej). `cta.keyword` dla `komentarz`.
+
+### Pełna automatyzacja z nagrania (TYLKO nazwa pliku)
+Gdy Ana poda w komendzie TYLKO nazwę pliku wideo (np. `/patrycja film.mov`), przeanalizuj **całą transkrypcję od początku do końca** i:
+0. **Analiza automatyczna:** uruchom `python .claude/skills/skill1/analyze.py work/words2.json work/analysis.json`. Dostajesz `analysis.suggested_plan`: 3 hooki/mastheady, cytat, kwoty (już z gwiazdką i przypisem) oraz CTA. Użyj tego jako bazy `plan.json` i pokaż podsumowanie.
+1. **CTA:** wyłap z końcówki nagrania, do jakiego działania zachęca (`obserwuj` / `komentarz` ze słowem kluczowym / `wyslij` / `link w bio` / `zapisz`) i automatycznie przypisz odpowiednią z 5 animowanych grafik CTA (`cta.type`). Jeśli w nagraniu nie pada CTA, zaproponuj najlepiej pasujące.
+2. **Kwoty:** wyłap wszystkie przykładowe kwoty i sam dodaj gwiazdkę oraz przypis „* przykład poglądowy” (`amounts` + `footnote`).
+3. **Podsumowanie przed montażem:** w JEDNYM podsumowaniu przedstaw 3 mocne propozycje hooka/mastheadu, wybrany cytat/kluczowe zdanie, dobrane naklejki z bazy (przez `index.json`) oraz wykryte CTA – i **poczekaj na „OK”**, zanim wyrenderujesz wideo.
+
+### 5 animowanych CTA (paleta marki + dźwięk)
+| `cta.type` | animacja | dźwięk |
+|---|---|---|
+| `obserwuj` | przycisk „OBSERWUJ” zmieniający się w „OBSERWUJESZ ✓” | `follow` |
+| `komentarz` | dymek, w którym wpisuje się słowo kluczowe (`cta.keyword`) | `pop` |
+| `wyslij` | ikona samolociku IG, lekki wznoszący ruch | `whoosh` |
+| `link_w_bio` | belka „LINK W BIO” ze strzałką przesuwającą się w prawo | `whoosh` |
+| `zapisz` | zakładka/bookmark wypełniająca się od dołu | `pop` |
+
+Implementacja: `overlay_magazine.html` → `ctaWidget()`. Kolory wyłącznie krem `#fffbef` + wino `#6e0000`.
+
+### Naklejki – katalogowanie i hierarchia
+- Foldery baz: `assets/stickers_ana/` i `assets/stickers_patrycja/` (każdy z `index.json`).
+- `index.json` wpis: `{"file": "kalkulator.jpg", "opis": "...", "slowa": ["kalkulator","liczyć","koszt"], "klimat": "quiet luxury"}`.
+- Wybór: najpierw `stickers/` w projekcie, potem `assets/stickers_patrycja/` (dopasowanie po `slowa`), na końcu darmowe bazy (Pexels / Wikimedia Commons) – tylko realne fotografie quiet luxury / minimalist / warm beige & brown. Zakaz clipartów, kreskówek, ikon i neonów.
+- Zawsze renderuj jako pełny kadr z `border-radius: 24px` + `box-shadow: 0 10px 20px rgba(80,55,40,0.25)` + `3px solid #fffbef`. **Bez `rembg`.**
+
+### Sprzątanie po akceptacji
+Gdy Ana napisze **„akceptuję”** (lub **„posprzątaj”**), usuń surowe nagranie wideo z tej rolki oraz ciężkie foldery robocze (`work/`, `masks/`, `back/`, `front/`, `main.mov`). **Nigdy** nie usuwaj plików z `assets/`, `fonts/`, `skills/`, `scripts/` ani gotowego `projects/<id>/renders/final.mp4` (chyba że Ana wyraźnie o to poprosi).
 
 ---
 
 # CZĘŚĆ 4: PLIKI DO ZAPISANIA (krok 0)
-Ścieżki względem katalogu OpenMontage. Zapisuj 1:1 – bez skracania i „poprawiania”.
+Ścieżki względem katalogu OpenMontage. Zapisuj 1:1 – bez skracania i „poprawiania”. Stan zgodny z repozytorium na 04.12.2026.
 Plik `skills/creative/patrycja-reels.md` = CZĘŚĆ 2 + CZĘŚĆ 3 tego dokumentu.
 
 ### PLIK: `styles/custom/patrycja-magazine.yaml`
@@ -227,15 +273,19 @@ taste_profile:
   layout_variation: "Rotate cover / frame / grid / split layouts on cuts every ~2 s; zoom of the main tile changes every ~0.9 s."
   reference_strategy: "Follow skills/creative/patrycja-reels.md exactly - it overrides generic talking-head defaults."
   anti_patterns:
-    - "Impact or any font other than Montserrat and Sloop Script (PNG)"
+    - "Impact or any font other than Montserrat and Sloop Script"
+    - "requiring sloop_*.png files from Canva - SloopScript is rendered from fonts/ via @font-face"
     - "background music"
     - "white text, orange accents, neon, glassmorphism"
     - "pauses longer than 0.15 s"
     - "anything covering the speaker's face"
     - "colour grading beyond Exposure -2, Contrast +2, Blacks -2"
+    - "cutting sticker backgrounds with rembg - stickers are full rounded cards (24px, cream 3px border)"
   quality_gates:
     - "scripts/patrycja/qc.py reports zero FAIL"
     - "Every spoken word is on screen"
+    - "Instagram account sticker + follow SFX in the last 1.3 s"
+    - "Exactly one of the 5 animated CTAs (obserwuj / komentarz / wyslij / link_w_bio / zapisz)"
 
 visual_language:
   color_palette:
@@ -282,16 +332,17 @@ audio:
   voice_style: "speaker's original voice only, normalized to -14 LUFS"
   music_mood: "none - no music"
   music_volume: 0
-  sfx_style: "quiet keyboard on masthead/CTA (0.18), soft pop on quotes (0.25) and stickers (0.15), quiet cash register on amounts (0.09)"
+  sfx_style: "quiet keyboard on masthead/CTA (0.18), soft pop on quotes (0.25) and stickers (0.15), quiet cash register on amounts (0.09), whoosh/swish on send/link CTA, follow chime (0.25) on the Instagram sticker and observe CTA"
   ducking_threshold_db: 0
 
 asset_generation:
-  image_prompt_prefix: "do not generate images - use only stickers and Sloop Script PNGs supplied by the user, "
+  image_prompt_prefix: "do not generate images - use only full stickers supplied by the user, "
   image_negative_prompt: "AI-generated, cartoon, clipart, neon, glossy"
   consistency_anchors:
-    - "Montserrat + Sloop Script (PNG) only"
+    - "Montserrat + Sloop Script (local font, no PNG) only"
     - "Cream paper, browns and wine only"
     - "Masthead on top for the whole reel"
+    - "Stickers are full rounded cards - never cut the background"
     - "No music; colour only Exposure -2 / Contrast +2 / Blacks -2"
 
 overlays:
@@ -399,7 +450,7 @@ def frame_info(fr, blocks, plan, faces):
     """dla klatki: nazwa ukladu, kafelki z kadrami, rozblysk, przenikanie, twarz w ukladzie kanwy"""
     style = plan.get("style", "magazine")
     L, _, _ = styles(style)
-    t = fr / FPS
+    t = (fr + 0.5) / FPS   # srodek klatki: pierwsza klatka nowego ujecia = round(t0*FPS), uklad zmienia sie dokladnie na ciecie
     bi = next((i for i, b in enumerate(blocks) if b["t0"] - 1e-6 <= t < b["t1"]), len(blocks) - 1)
     b = blocks[bi]
     sh = next((s for s in b["shots"] if s[0] - 1e-6 <= t < s[1]), b["shots"][-1])
@@ -536,7 +587,12 @@ def faces(video, out, maskdir=None):
         b = det(fr, i); res.append(b if b else last); last = b or last
     first = next((r for r in res if r), [340, 420, 400, 520])
     res = [r or first for r in res]
-    json.dump(res, open(out, "w")); print("twarze:", len(res), "klatek")
+    # WYGLADZANIE (04.12.2026): surowa detekcja drzy -> obraz "przeskakuje". Mediana 21 + Gauss sigma 7 na kazdej kolumnie.
+    from scipy.ndimage import median_filter, gaussian_filter1d
+    a = np.array(res, dtype=float)
+    a = np.stack([gaussian_filter1d(median_filter(a[:, k], size=21, mode="nearest"), 7, mode="nearest") for k in range(a.shape[1])], 1)
+    res = [[int(round(v)) for v in r] for r in a]
+    json.dump(res, open(out, "w")); print("twarze:", len(res), "klatek (wygladzone)")
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
@@ -683,18 +739,35 @@ if __name__ == "__main__":
 ### PLIK: `scripts/patrycja/overlay_magazine.html`
 ```html
 <!doctype html><html><head><meta charset="utf-8">
-<!-- STYL "MAGAZINE" - rolki Patrycji Kuzmiuk. NIE edytuj stylu - edytujesz tylko plan.json.
+<!-- STYL "MAGAZINE" - rolki Patrycji Kuzmiuk.
      Uklady kadru (layouts.py) zmieniaja sie co ~2 s: cover / frame / grid / split.
      LAYER='page' : strona magazynu (statyczna, pod nagraniem)
-     LAYER='back' : masthead (naglowek + Sloop), ramki kafelkow, gradient pod mastheadem
+     LAYER='back' : masthead (naglowek + SloopScript HTML), ramki kafelkow, gradient pod mastheadem
      LAYER='front': napisy, wyroznienia, cytaty (pull quotes), kwoty, naklejki, przypis, CTA
-     Fonty: tylko Montserrat + Sloop Script (PNG). -->
+     Fonty: Montserrat + SloopScript (z folderu fonts/ przez @font-face). BRAK plikow sloop_*.png z Canvy.
+     Naklejki: pelne obrazki w zaokraglonych kartach 24px, bez wycinania tla (bez rembg). -->
 <style>
+@font-face {
+  font-family: 'SloopScript';
+  src: url('../../fonts/SloopScript.ttf') format('truetype'),
+       url('/workspaces/OpenMontage/fonts/SloopScript.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Bristol';
+  src: url('../../fonts/Bristol.otf') format('opentype'),
+       url('/workspaces/OpenMontage/fonts/Bristol.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .a{position:absolute}
-.hd{font-family:Montserrat;font-weight:800;text-transform:uppercase;white-space:nowrap;letter-spacing:.04em;line-height:1}
-.cap{font-family:Montserrat;font-weight:700;white-space:nowrap;border-radius:14px;padding:12px 22px 14px;line-height:1.1}
+.hd{font-family:Montserrat, sans-serif;font-weight:800;text-transform:uppercase;white-space:nowrap;letter-spacing:.04em;line-height:1}
+.sloop-text{font-family:'SloopScript', cursive, sans-serif;font-weight:normal;text-transform:lowercase;color:#6e0000;white-space:nowrap;display:inline-block;line-height:1;vertical-align:middle}
+.cap{font-family:Montserrat, sans-serif;font-weight:700;white-space:nowrap;border-radius:14px;padding:12px 22px 14px;line-height:1.1}
+.cta-w{display:inline-flex;align-items:center;gap:14px;background:#fffbefF2;border:2px solid #6e0000;border-radius:18px;padding:16px 28px;box-shadow:0 14px 30px rgba(80,55,40,.25);font-family:Montserrat,sans-serif;font-weight:800;color:#6e0000;letter-spacing:.06em}
 </style></head><body><div id="root"></div>
 <script>
 const C={cream:'#fffbef',capText:'#896a55',head:'#735945',wine:'#6e0000',paper:'#f7f3e8'};
@@ -709,6 +782,14 @@ const fi=t=>FRI[Math.min(FRI.length-1,Math.max(0,Math.round(t*30)))]||['frame',[
 const LAYOUT=t=>fi(t)[0];
 const faceU=(a,b)=>{let x=1e9,y=1e9,r=-1e9,bb=-1e9;for(let i=Math.round(a*30);i<=Math.round(b*30);i++){const f=fi(i/30)[1];x=Math.min(x,f[0]);y=Math.min(y,f[1]);r=Math.max(r,f[0]+f[2]);bb=Math.max(bb,f[1]+f[3])}return{x,y,r,b:bb}};
 const onFootageTop=l=>l==='cover'||l==='split';      // gorna czesc kadru to nagranie -> jasny tekst
+// ===== SLOOP: lokalny font zamiast PNG z Canvy =====
+// "sloop" moze byc slowem ("masz") albo stara nazwa pliku ("sloop_masz.png") - zawsze renderujemy tekst.
+function sloopWord(o){
+  let s=(o.sloop_text||o.sloop||''); if(typeof s!=='string')return '';
+  s=s.trim();
+  if(/\.(png|jpe?g|webp)$/i.test(s)) s=s.replace(/^.*\//,'').replace(/\.(png|jpe?g|webp)$/i,'').replace(/^sloop[_-]?/i,'');
+  return s.toLowerCase();
+}
 // ===== NAPISY =====
 const fixTy=s=>s.replace(/^(ty|tobie|ciebie|cię|twój|twoja|twoje|twojego|twojej|twoim|twoich|twoimi|twoją)([.,?!]*)$/i,(m,w,p)=>w[0].toUpperCase()+w.slice(1).toLowerCase()+p);
 const BIGS=()=>(PL.quotes||[]).concat(PL.amounts||[]);
@@ -755,17 +836,52 @@ function back(t){const L=LAYOUT(t);let h='';
   const hd=(PL.headers||[]).find(o=>inT(t,o));
   if(hd&&!(PL.cta&&inT(t,PL.cta))){const o=hd,fs=o.size||(L==='cover'?70:60),cps=o.cps||26;
     const typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*cps))),tDone=o.t0+o.text.length/cps,sk=cl((t-tDone)/.3),shh=o.sloop_h||Math.round(fs*1.8);
+    const sw=sloopWord(o);
     h+=`<div class="a hdw" style="left:0;width:1080px;top:${o.y||(band?265:262)}px;display:flex;justify-content:center;align-items:center;gap:${o.gap??18}px;opacity:${fadeOut(t,o)}">
       <span class="hd" style="font-size:${fs}px;color:${o.color&&!light?o.color:col};${sh}">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span>
-      ${o.sloop?`<img src="${o.sloop}" style="height:${shh}px;opacity:${sk};">`:''}
+      ${sw?`<span class="sloop-text" style="font-size:${shh}px;opacity:${sk};color:#6e0000;">${sw}</span>`:''}
       ${o.after?`<span class="hd" style="font-size:${fs}px;color:${col};opacity:${sk};${sh}">${o.after}</span>`:''}</div>`}
   document.getElementById('root').innerHTML=h;
   document.querySelectorAll('.hdw').forEach(e=>{const k=[...e.children];const Lx=Math.min(...k.map(c=>c.getBoundingClientRect().left)),R=Math.max(...k.map(c=>c.getBoundingClientRect().right));
     if(R-Lx>SAFE.x1-SAFE.x0)WARN.add('NAGLOWEK ZA DLUGI (skroc, nie zmniejszaj Sloop): '+e.textContent.trim().slice(0,40))})}
+// ===== 5 ANIMOWANYCH CTA (kolory marki Patrycji) =====
+function ctaWidget(t,o){
+  const type=String(o.type||'').toLowerCase().replace(/[\s-]+/g,'_');
+  if(!type)return '';
+  const p=cl((t-o.t0)/Math.max(.3,(o.anim||.55)));           // 0..1 wejscie
+  const scale=.86+.14*eo(p);
+  const wrap=`transform:scale(${scale});opacity:${cl(p*1.6)}`;
+  const A=C.wine, K=C.cream;
+  if(type==='obserwuj'||type==='follow'){
+    const done=p>.62;
+    const ig=`<svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="${A}" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="${A}" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="${A}"/></svg>`;
+    return `<div class="cta-w" style="${wrap}">${ig}${done?'OBSERWUJESZ <span style="font-size:1.15em">✓</span>':'OBSERWUJ'}</div>`;
+  }
+  if(type==='komentarz'||type==='comment'){
+    const kw=String(o.keyword||o.text||'SŁOWO').toUpperCase();
+    const n=Math.floor(cl((t-o.t0-.18)/.7)*kw.length);
+    return `<div class="cta-w" style="${wrap};border-radius:26px 26px 26px 6px"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z" fill="none" stroke="${A}" stroke-width="2.2"/></svg> <span>${kw.slice(0,n)}<span style="visibility:hidden">${kw.slice(n)}</span></span></div>`;
+  }
+  if(type==='wyslij'||type==='send'){
+    const fly=cl((t-o.t0-.35)/.55);
+    return `<div class="cta-w" style="${wrap}"><svg width="38" height="38" viewBox="0 0 24 24" style="transform:translate(${fly*12}px,${-fly*8}px) rotate(${-fly*14}deg)"><path d="M3 11l18-8-8 18-2-7-8-3z" fill="${A}"/></svg> WYŚLIJ</div>`;
+  }
+  if(type==='link_w_bio'||type==='link'||type==='bio'){
+    const slide=cl((t-o.t0)/.7);
+    return `<div class="cta-w" style="${wrap};min-width:430px;justify-content:space-between">LINK W BIO <span style="display:inline-block;transform:translateX(${slide*16}px);font-size:1.2em">→</span></div>`;
+  }
+  if(type==='zapisz'||type==='save'){
+    const fill=cl((t-o.t0)/.85);
+    return `<div class="cta-w" style="${wrap}"><svg width="30" height="36" viewBox="0 0 24 28"><rect x="3" y="2" width="18" height="24" rx="3" fill="none" stroke="${A}" stroke-width="2.4"/><rect x="5.2" y="${26-21*fill}" width="13.6" height="${21*fill}" rx="1.5" fill="${A}"/></svg> ZAPISZ</div>`;
+  }
+  return '';
+}
 // ===== FRONT =====
 function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&&o.hide_caption!==false);
   if(PL.cta&&inT(t,PL.cta)){const o=PL.cta,typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*(o.cps||14))));
-    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.y||(onFootageTop(L)?272:262)}px"><span class="hd fx" data-n="CTA" style="display:inline-block;font-size:${o.size||88}px;color:${C.wine};letter-spacing:.08em">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span></div>`}
+    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.y||(onFootageTop(L)?272:262)}px"><span class="hd fx" data-n="CTA" style="display:inline-block;font-size:${o.size||88}px;color:${C.wine};letter-spacing:.08em">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span></div>`;
+    const wg=ctaWidget(t,o);
+    if(wg)h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.widget_y||((o.y||(onFootageTop(L)?272:262))+(o.size||88)+26)}px"><div class="fx" data-n="CTA-widget" style="display:inline-block;transform:scale(${o.widget_scale||1});transform-origin:top center">${wg}</div></div>`}
   const hl=(PL.highlights||[]).find(o=>inT(t,o)),cap=hl||(!busy&&CAPS.find(o=>inT(t,o)));
   if(cap){const f=faceU(cap.t0,cap.t1);
     const y=L==='split'?1130:L==='grid'?Math.min(1460,Math.max(1120,f.b+24)):Math.min(1460,Math.max(PL.caption_y||1390,f.b+30));
@@ -775,7 +891,7 @@ function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&
       h+=`<div class="a box" style="left:110px;top:${o.y||1125}px;width:860px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat">
         <div style="font:800 150px/.62 Montserrat;color:${C.wine};height:70px">“</div>
         <div style="font:800 ${o.size||62}px/1.05 Montserrat;color:${C.head};text-transform:uppercase">${o.text}</div>
-        ${o.by?`<div style="margin-top:16px;font:600 20px Montserrat;letter-spacing:.3em;color:${C.capText}">— ${o.by.toUpperCase()}</div>`:''}</div></div>`}
+        </div></div>`}
     else{const side=o.side||'left',w=o.w||600,f=faceU(o.t0,o.t1),x=side==='right'?1080-60-w:side==='center'?(1080-w)/2:60,y=o.y||Math.min(1180,Math.max(f.b+20,900));
       h+=`<div class="a box" style="left:${x}px;top:${y}px;width:${w}px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.cream}F2;padding:24px 32px 28px;border-top:3px solid ${C.wine};border-bottom:3px solid ${C.wine};box-shadow:0 18px 40px rgba(80,55,40,.25)">
         <div style="font:800 96px/.6 Montserrat;color:${C.wine};height:44px">“</div><div style="font:800 ${o.size||48}px/1.08 Montserrat;color:${C.head};text-transform:uppercase">${o.text}</div></div></div>`}});
@@ -785,22 +901,39 @@ function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&
       ${o.label?`<div style="font:600 22px Montserrat;letter-spacing:.3em;color:${C.capText};margin-bottom:8px">${o.label.toUpperCase()}</div>`:''}
       <div style="font:800 ${o.size||112}px/1 Montserrat;color:${C.wine};white-space:nowrap">${o.text}</div></div></div>`;
     if(PL.footnote&&/\*/.test(o.text))h+=`<div class="a" style="left:0;width:1080px;text-align:center;top:1500px;font:600 22px Montserrat;color:${L==='frame'?C.head:C.cream};text-shadow:${L==='frame'?'none':'0 1px 8px rgba(0,0,0,.5)'}">${PL.footnote}</div>`});
+  // NAKLEJKI: pelne obrazki, zaokraglone rogi 24px, cien, kremowa ramka - BEZ wycinania tla
   (PL.stickers||[]).forEach((o,i)=>{if(!inT(t,o))return;const k=eo((t-o.t0)/.25),rot=o.rot??(i%2?5:-4);
-    const ol=o.outline===false?'':`filter:drop-shadow(3px 0 0 ${C.cream}) drop-shadow(-3px 0 0 ${C.cream}) drop-shadow(0 3px 0 ${C.cream}) drop-shadow(0 -3px 0 ${C.cream}) drop-shadow(0 10px 16px rgba(80,55,40,.28));`;
-    const inner=o.emoji?`<div style="font-size:${o.w||180}px;line-height:1">${o.emoji}</div>`:`<img src="${o.file}" style="width:${o.w||280}px;display:block;${ol}">`;
+    const inner=o.emoji?`<div style="font-size:${o.w||180}px;line-height:1">${o.emoji}</div>`:`<img src="${o.file}" style="width:${o.w||280}px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
     h+=`<div class="a box" style="left:${o.x}px;top:${o.y}px;opacity:${cl((t-o.t0)/.15)*fadeOut(t,o)};transform:rotate(${rot}deg) scale(${.8+.2*k})"><div class="fx" data-n="naklejka ${i+1}">${inner}</div></div>`});
+  // STALA NAKLEJKA KONTA IG w ostatnich 1.3 s (bezpieczna strefa, nigdy na twarzy)
+  if (DUR && t >= DUR - 1.3) {
+    const t0 = DUR - 1.3, k = eo((t - t0) / 0.25);
+    const instaImg = PL.insta_sticker || 'assets/insta_patrycja.png';
+    const iw = PL.insta_sticker_w || 400, ix = PL.insta_sticker_x ?? Math.round((1080 - iw) / 2), iy = PL.insta_sticker_y ?? 1235;
+    const inner = `<img src="${instaImg}" style="width:${iw}px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
+    h += `<div class="a box" style="left:${ix}px;top:${iy}px;opacity:${cl((t - t0) / 0.15)};transform:scale(${0.8 + 0.2 * k})"><div class="fx" data-n="insta_sticker">${inner}</div></div>`;
+  }
   document.getElementById('root').innerHTML=h;
   document.querySelectorAll('.fx').forEach(e=>clampEl(e,e.dataset.n));
-  const f=fi(t)[1];document.querySelectorAll('.fx').forEach(e=>{if(e.dataset.n==='CTA')return;const r=e.getBoundingClientRect();
+  const f=fi(t)[1];document.querySelectorAll('.fx').forEach(e=>{if(e.dataset.n==='CTA'||e.dataset.n==='CTA-widget'||e.dataset.n==='insta_sticker')return;const r=e.getBoundingClientRect();
     const ov=Math.max(0,Math.min(r.right,f[0]+f[2])-Math.max(r.left,f[0]))*Math.max(0,Math.min(r.bottom,f[1]+f[3]*.85)-Math.max(r.top,f[1]+f[3]*.1));
     if(ov>f[2]*f[3]*.08)WARN.add('ZASLANIA TWARZ @'+t.toFixed(2)+'s: '+e.dataset.n)})}
 function buildSfx(){
   (PL.headers||[]).forEach(o=>{const n=o.text.length,c=o.cps||26;for(let i=0;i<n;i+=2)SFX.push([o.t0+i/c,'key',.18])});
-  if(PL.cta){const n=PL.cta.text.length,c=PL.cta.cps||14;for(let i=0;i<n;i++)SFX.push([PL.cta.t0+i/c,'key',.18])}
+  if(PL.cta){const o=PL.cta,n=o.text.length,c=o.cps||14;for(let i=0;i<n;i++)SFX.push([o.t0+i/c,'key',.18]);
+    const type=String(o.type||'').toLowerCase();const mid=o.t0+Math.min(.7,(o.t1-o.t0)*.5);
+    if(type.includes('obserw')||type.includes('follow'))SFX.push([mid,'follow',.22]);
+    else if(type.includes('wyslij')||type.includes('send')||type.includes('link')||type.includes('bio'))SFX.push([o.t0,'whoosh',.18]);
+    else if(type.includes('koment')||type.includes('comment')||type.includes('zapis')||type.includes('save'))SFX.push([mid,'pop',.2]);
+  }
   (PL.quotes||[]).forEach(o=>SFX.push([o.t0,'pop',.25]));
   (PL.amounts||[]).forEach(o=>SFX.push([o.t0,'cash',.09]));
   (PL.stickers||[]).forEach(o=>SFX.push([o.t0,'pop',.15]));
-  (PL.extra_sfx||[]).forEach(e=>SFX.push(e))}
+  if (DUR && DUR > 1.3) SFX.push([DUR - 1.3, 'follow', 0.25]);
+  (PL.extra_sfx||[]).forEach(e=>SFX.push(e));
+  const ded=[];SFX.sort((a,b)=>a[0]-b[0]).forEach(e=>{const p=ded[ded.length-1];
+    if(p&&p[1]===e[1]&&Math.abs(p[0]-e[0])<.12){if(e[2]>p[2])p[2]=e[2]}else ded.push(e.slice())});
+  SFX.length=0;ded.forEach(e=>SFX.push(e))}
 buildCaps();buildSfx();
 window.render=t=>{LAYER==='page'?page():LAYER==='back'?back(t):front(t)};
 window.REPORT=()=>({captions:CAPS,sfx:SFX,warnings:[...WARN]});
@@ -818,6 +951,7 @@ WORK_DIR musi zawierac: main.mov, words2.json, cut_plan.json, faces.json (prep_p
 styl: MAGAZINE (szablon overlay_magazine.html)
 Wynik: page.png, layouts.json (uklady kadru w czasie), back/, front/, sfx.json, plan_qc.json, report.json
 Jesli sa OSTRZEZENIA - popraw plan.json, usun WORK/back i WORK/front, uruchom ponownie.
+Sloop: pole "sloop" to teraz SLOWO renderowane lokalnym fontem SloopScript (bez PNG z Canvy).
 """
 import sys, os, json, pathlib
 from playwright.sync_api import sync_playwright
@@ -825,6 +959,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layouts as LY
 
 W = os.path.abspath(sys.argv[1]); HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
 plan = json.load(open(f"{W}/plan.json")); cp = json.load(open(f"{W}/cut_plan.json"))
 plan["style"] = style = "magazine"
 words = json.load(open(f"{W}/words2.json"))
@@ -842,23 +977,42 @@ for i in range(N):
     FR.append([inf["layout"], inf["face"]])
 
 def absfile(p):
+    """sciezka pliku -> file:// URI. Szuka w WORK, potem w repo, potem jako sciezka absolutna."""
     if not p: return p
-    q = p if os.path.isabs(p) else os.path.join(W, p)
-    if not os.path.exists(q): sys.exit(f"BRAK PLIKU: {q}")
-    return pathlib.Path(q).as_uri()
-for h in plan.get("headers", []):
-    if h.get("sloop"): h["sloop"] = absfile(h["sloop"])
+    cands = []
+    if os.path.isabs(p): cands.append(p)
+    else:
+        cands += [os.path.join(W, p), os.path.join(REPO, p)]
+    for q in cands:
+        if os.path.exists(q): return pathlib.Path(q).as_uri()
+    sys.exit(f"BRAK PLIKU: {p} (szukano w {cands})")
+
+# SloopScript NIE MA: a e s c z z n (polskie ogonki) a "l" z kreska wyglada jak "t" -> takie slowo Sloop odrzucamy.
+_bad = [(h.get("sloop"), sorted(set(c for c in h["sloop"].lower() if c in "ąęśćźżńł")))
+        for h in plan.get("headers", []) if h.get("sloop") and any(c in "ąęśćźżńł" for c in h["sloop"].lower())]
+if _bad:
+    sys.exit("SLOOP: font nie ma polskich znakow, wybierz inne slowo Sloop (bez ą ę ś ć ź ż ń ł): " + str(_bad))
+
+# sloop zostaje slowem - overlay_magazine.html sam renderuje je fontem SloopScript.
 for s in plan.get("stickers", []):
     if s.get("file"): s["file"] = absfile(s["file"])
-for q in plan.get("quotes", []):
-    if q.get("sloop"): q["sloop"] = absfile(q["sloop"])
+
+insta_file = plan.get("insta_sticker", "assets/insta_patrycja.png")
+plan["insta_sticker"] = absfile(insta_file)
 
 tpl = pathlib.Path(f"{HERE}/overlay_{style}.html").as_uri()
 init = lambda layer, fr: (f"window.PLAN={json.dumps(plan, ensure_ascii=False)};window.WORDS={json.dumps(words, ensure_ascii=False)};"
                           f"window.FR={json.dumps(fr)};window.LAYER='{layer}';window.DUR={DUR};")
+
+def launch(p):
+    try:
+        return p.chromium.launch()
+    except Exception:
+        return p.chromium.launch(channel="chrome")
+
 report = {"warnings": []}
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome")
+    b = launch(p)
     pg = b.new_page(viewport={"width": 1080, "height": 1920}); pg.add_init_script(init("page", []))
     pg.goto(tpl); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(500)
     pg.evaluate("render(0)"); pg.screenshot(path=f"{W}/page.png"); pg.close()
@@ -888,10 +1042,11 @@ if w:
 ```python
 #!/usr/bin/env python3
 """
-sfx_patrycja.py - efekty dzwiekowe Patrycji (BEZ muzyki w tle).
+sfx_patrycja.py - efekty dzwiekowe Patrycji i Any (BEZ muzyki w tle).
 usage: python sfx_patrycja.py sfx.json out.wav total_sec
-sfx.json: [[t, rodzaj, glosnosc], ...]  rodzaje: key (klawiatura), pop, cash (kasa), ding
-glosnosc jak w CapCut: 0.21 = 21%. Jezeli w folderze sfx/ leza pliki key.wav, pop.wav, cash.wav, ding.wav
+sfx.json: [[t, rodzaj, glosnosc], ...]
+rodzaje: key (klawiatura), pop, cash (kasa), ding, whoosh, swish, follow (chime subskrypcji IG)
+glosnosc jak w CapCut: 0.21 = 21%. Jezeli w folderze sfx/ leza pliki <rodzaj>.wav
 (np. z biblioteki CapCut / elementow do montazu) - zostana uzyte zamiast syntetycznych.
 """
 import json, sys, wave, os
@@ -912,7 +1067,28 @@ def cash():  # cicha kasa: dzwonek + brzek
 def ding():
     n = int(SR * .7); t = np.arange(n) / SR
     return (np.sin(2*np.pi*1568*t) + .4*np.sin(2*np.pi*3136*t)) * env(n, .003, .25)
-GEN = {"key": key, "pop": pop, "cash": cash, "ding": ding, "type": key, "tap": key, "click": pop}
+def whoosh():  # miekkie "swhoosh" - szum z przesuwajacym sie pasmem (jak "air" w sfx2.py)
+    n = int(SR * .45); t = np.arange(n) / SR
+    f = 280 + 1700 * (t / t[-1])                      # pasmo wedrujace w gore
+    x = rng.standard_normal(n) * (0.55 + 0.45 * np.sin(2*np.pi*np.cumsum(f)/SR))
+    e = np.minimum(1, t / .06) * np.exp(-np.maximum(0, t - .10) / .13)
+    return lp(x, 9) * e
+def swish():  # krotszy, wyzszy "swish"
+    n = int(SR * .26); t = np.arange(n) / SR
+    f = 700 + 2600 * (t / t[-1])
+    x = rng.standard_normal(n) * (0.6 + 0.4 * np.sin(2*np.pi*np.cumsum(f)/SR))
+    return lp(x, 5) * env(n, .004, .06)
+def _tone(f, dur, d, amp=1.0):
+    n = int(SR * dur); t = np.arange(n) / SR
+    return amp * np.sin(2*np.pi*f*t) * np.exp(-t / d)
+def follow():  # czysty, miekki dwutonowy chime/klik subskrypcji IG
+    out = np.zeros(int(SR * .6))
+    a = _tone(880.0, .30, .09, .55); b = _tone(1318.5, .42, .12, .65)
+    out[:len(a)] += a
+    i = int(SR * .09); out[i:i + len(b)] += b[:len(out) - i]
+    return out
+GEN = {"key": key, "pop": pop, "cash": cash, "ding": ding, "type": key, "tap": key, "click": pop,
+       "whoosh": whoosh, "swish": swish, "air": whoosh, "follow": follow}
 def load(kind):
     p = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "sfx", kind + ".wav")
     if not os.path.exists(p): return None
@@ -948,7 +1124,7 @@ Dzwiek: glos z main.mov + sfx.wav (bez muzyki). Liczba klatek = liczba klatek ma
 """
 import sys, os, json, subprocess
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageChops
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layouts as LY
 
@@ -989,9 +1165,27 @@ def bg_for(layout):
         bg.paste(Image.new("RGB", LY.CANVAS, (115, 89, 69)), (0, 0), sh)
     tm = [mask_for(t.get("mask"), t["dst"][2], t["dst"][3]) if t.get("mask") else None for t in L[layout]]
     MASKS[layout] = (bg, tm); return bg
-def draw(frame, info_layout, tiles):
+STK = {}
+def sticker_tile(fn, w, h):
+    """pelny obrazek naklejki (bez wycinania tla): kadr 'cover', rogi 24 px, kremowa ramka 3 px"""
+    key = (fn, w, h)
+    if key in STK: return STK[key]
+    im = Image.open(f"{W}/stickers/{fn}").convert("RGB"); a = w / h
+    iw, ih = im.size
+    cw, ch = (iw, iw / a) if iw / ih < a else (ih * a, ih)
+    x0, y0 = (iw - cw) / 2, (ih - ch) / 2
+    im = im.crop((round(x0), round(y0), round(x0 + cw), round(y0 + ch))).resize((w, h), Image.LANCZOS)
+    big = Image.new("L", (w * 3, h * 3), 0); ImageDraw.Draw(big).rounded_rectangle((0, 0, w * 3 - 1, h * 3 - 1), radius=72, fill=255)
+    m = big.resize((w, h), Image.LANCZOS)
+    bord = Image.new("RGB", (w, h), (255, 251, 239)); inner = Image.new("L", (w * 3, h * 3), 0)
+    ImageDraw.Draw(inner).rounded_rectangle((9, 9, w * 3 - 10, h * 3 - 10), radius=63, fill=255)
+    im.paste(bord, (0, 0), ImageChops.invert(inner.resize((w, h), Image.LANCZOS)))
+    STK[key] = (im, m); return STK[key]
+def draw(frame, info_layout, tiles, gs=None):
     bg_for(info_layout); canvas = MASKS[info_layout][0].copy(); tm = MASKS[info_layout][1]
     for k, t in enumerate(tiles):
+        if gs and info_layout == "grid" and k >= 1 and k - 1 < len(gs):
+            d = t["dst"]; im, m = sticker_tile(gs[k - 1], d[2], d[3]); canvas.paste(im, (d[0], d[1]), m); continue
         x, y, w, h = t["src"]; d = t["dst"]
         piece = frame.crop((round(x), round(y), round(x + w), round(y + h))).resize((d[2], d[3]), Image.BICUBIC)
         canvas.paste(piece, (d[0], d[1]), tm[k] if k < len(tm) else None)
@@ -1012,7 +1206,9 @@ for fr in range(nfr):
     if len(buf) < N: break
     frame = Image.frombytes("RGB", LY.CANVAS, buf)
     info = LY.frame_info(fr, blocks, plan, fx)
-    img = draw(frame, info["layout"], info["tiles"])
+    tt = fr / 30
+    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 1e-6 <= tt < g["t1"]), None)
+    img = draw(frame, info["layout"], info["tiles"], gs)
     if info["xfade"]:
         pl = info["xfade"]["prev"]
         ptiles = [{"dst": t["dst"], "src": LY.crop_for(fx[fr], t["dst"], t["zoom"], t.get("focus", "face"), fy=t.get("fy"))} for t in L[pl]]
@@ -1046,6 +1242,9 @@ ovl = json.load(open(sys.argv[4])) if len(sys.argv) > 4 else {}
 P = json.load(open(planf)); W = json.load(open(wordsf))
 res = []
 def chk(name, ok, info=""): res.append(("PASS" if ok else "FAIL", name, info))
+
+def is_file_ref(s):
+    return isinstance(s, str) and (s.startswith("file://") or re.search(r"\.(png|jpe?g|webp)$", s, re.I))
 
 j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", out]))
 v = next(s for s in j["streams"] if s["codec_type"] == "video")
@@ -1113,9 +1312,14 @@ if ovl:
     bad = re.findall(r"\b(ty|twoj\w*|ci)\b", " ".join(c["text"] for c in ovl.get("captions", [])))
     chk("Ty/Twoje/Ci wielka litera", not bad, ", ".join(bad[:5]))
     for h in ovl.get("headers", []):
-        if h.get("sloop") and not os.path.exists(unquote(h["sloop"].replace("file://", ""))): chk("plik Sloop istnieje", False, h["sloop"])
+        # sloop to teraz slowo renderowane fontem SloopScript; sprawdzamy plik tylko dla starych referencji
+        if is_file_ref(h.get("sloop")) and not os.path.exists(unquote(h["sloop"].replace("file://", ""))):
+            chk("plik Sloop istnieje", False, h["sloop"])
     for s in ovl.get("stickers", []):
-        if s.get("file") and not os.path.exists(unquote(s["file"].replace("file://", ""))): chk("plik naklejki istnieje", False, s["file"])
+        if is_file_ref(s.get("file")) and not os.path.exists(unquote(s["file"].replace("file://", ""))):
+            chk("plik naklejki istnieje", False, s["file"])
+    if ovl.get("insta_sticker") and is_file_ref(ovl["insta_sticker"]) and not os.path.exists(unquote(ovl["insta_sticker"].replace("file://", ""))):
+        chk("plik naklejki IG istnieje", False, ovl["insta_sticker"])
 
 # arkusz kontrolny: 16 klatek
 n = 16; ts = [dur * (i + .5) / n for i in range(n)]

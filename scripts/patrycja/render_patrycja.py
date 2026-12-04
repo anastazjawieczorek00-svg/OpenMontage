@@ -43,6 +43,12 @@ def absfile(p):
         if os.path.exists(q): return pathlib.Path(q).as_uri()
     sys.exit(f"BRAK PLIKU: {p} (szukano w {cands})")
 
+# SloopScript NIE MA: a e s c z z n (polskie ogonki) a "l" z kreska wyglada jak "t" -> takie slowo Sloop odrzucamy.
+_bad = [(h.get("sloop"), sorted(set(c for c in h["sloop"].lower() if c in "ąęśćźżńł")))
+        for h in plan.get("headers", []) if h.get("sloop") and any(c in "ąęśćźżńł" for c in h["sloop"].lower())]
+if _bad:
+    sys.exit("SLOOP: font nie ma polskich znakow, wybierz inne slowo Sloop (bez ą ę ś ć ź ż ń ł): " + str(_bad))
+
 # sloop zostaje slowem - overlay_magazine.html sam renderuje je fontem SloopScript.
 for s in plan.get("stickers", []):
     if s.get("file"): s["file"] = absfile(s["file"])
