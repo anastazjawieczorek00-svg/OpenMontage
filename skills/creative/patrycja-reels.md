@@ -59,7 +59,7 @@ Własny układ w danym momencie można wymusić w `plan.json` → `layouts`.
 ### 9. CTA
 Na końcu układ cover: w miejscu mastheadu samo hasło (np. „ANALIZA”), Montserrat 800, ok. 88 px, #6e0000, na kremowym pasku, maszyna do pisania 14 znaków/s + klawiatura. Hasło tylko takie, jakie pada w nagraniu.
 Pod hasłem pokaż **1 z 5 minimalistycznych animacji CTA** (pole `cta.type`): `obserwuj`, `komentarz`, `wyslij`, `link_w_bio`, `zapisz` – w palecie Patrycji (krem/wino), z dźwiękiem (follow / pop / whoosh). Szczegóły w CZĘŚCI 3, sekcja „5 animowanych CTA”.
-W ostatnich **1.3 s** każdej rolki zawsze pokaż stałą naklejkę konta IG `assets/insta_patrycja.png` z efektem pop i dźwiękiem `follow` (głośność 0.25), w bezpiecznej strefie, nigdy na twarzy.
+W ostatnich **1.3 s** każdej rolki zawsze pokaż stałą naklejkę konta IG `assets/insta_patrycja.png` (zrzut profilu) z efektem pop i dźwiękiem `follow` (głośność 0.25), w bezpiecznej strefie, nigdy na twarzy. **Ma być DUŻA: domyślnie 400 px szerokości, wyśrodkowana, y 1235** (`insta_sticker_w` / `_x` / `_y` w `plan.json`). Przycisk CTA nad nią: `cta.widget_scale` 3.1 i `cta.widget_y` ok. 1010 (nie 1160 - inaczej zakrywa naklejkę). Przycisk „OBSERWUJ” ma ikonkę Instagrama.
 
 ### 10. Naklejki
 4–6 na rolkę, realne zdjęcia / karty w klimacie quiet luxury.
@@ -85,6 +85,16 @@ Wizualnie (Ana na `qc_sheet.jpg`): Sloop w linii z mastheadem, masthead nie wcho
 ### 15. Poprawki Any
 - 02.12.2026: nowy styl MAGAZINE zastępuje pasek papieru, wycinanie Patrycji i duże słowa w Impakcie. Fonty tylko Montserrat + Sloop Script. Kolor: Ekspozycja −2, Kontrast +2, Czernie −2.
 - 02.12.2026: SloopScript renderowany z `fonts/` przez `@font-face` (bez PNG z Canvy). Naklejki w zaokrąglonych kartach 24px z kremową ramką i cieniem, bez wycinania tła. Dodano 5 animowanych CTA, naklejkę IG + `follow` w ostatnich 1.3 s oraz automatyczną analizę nagrania (hook/CTA/kwoty).
+- 04.12.2026 (rolka reklama3, poprawki Any - mają pierwszeństwo):
+  - **Sloop bez ogonków:** font SloopScript nie ma ą ę ś ć ź ż ń, a „ł” wygląda jak „t”. Słowo Sloop w mastheadzie wybieraj tylko z liter bez tych znaków (np. „zapisy”, „choroby”, „karencja”, „wykluczenia”, „odmowa”). `render_patrycja.py` przerywa pracę, gdy słowo je zawiera. Reszta mastheadu (Montserrat) może mieć ogonki.
+  - **Brak „przeskoków” obrazu:** układ musi zmieniać się DOKŁADNIE na klatce cięcia. `layouts.py` liczy układ po środku klatki `(fr+0.5)/FPS` (nie `fr/FPS`) - inaczej 1-2 klatki przed/po cięciu pokazują stary układ i widać „przebitkę”. Po montażu sprawdź, że każda zmiana układu w `W/layouts.json` pada na klatkę `round(t0*30)`.
+  - **Wygładź twarz:** surowe `faces.json` z detektora Haar drży. Po kroku `faces` zastosuj medianę (okno 21) + Gaussa (σ=7) na każdej kolumnie (x, y, w, h), dopiero potem układy i kadrowanie.
+  - **Układ grid = 1 duży kafel Patrycji + 2 małe kwadraty z NAKLEJKAMI** (zdjęcia z `stickers/` lub `assets/stickers_patrycja/`), NIE kolejne kadry Patrycji. W `plan.json` dla każdego bloku grid dodaj `"grid_stickers":[{"t0":2.5,"t1":5.0,"files":["portfel_pusty.jpg","lupa.jpg"]}]` (dokładnie 2 pliki, dobrane do słów w tym czasie; czasy bloku grid z `W/layouts.json`). Bez wpisu kafelki wracają do wycinków wideo - to błąd.
+  - **Cytaty bez podpisu:** pod cytatem NIE ma podpisu „Patrycja Kuźmiuk”. Nie dawaj pola `by`.
+  - **Naklejka IG na końcu większa:** patrz sekcja 9 (400 px, wyśrodkowana) oraz `cta.widget_scale` / `cta.widget_y`.
+  - **Środowisko (VM na Macu Any):** brak Chromium (Playwright i HuggingFace zablokowane) - `render_patrycja.py` i `compose_patrycja.py` uruchamiaj w kontenerze w chmurze, a transkrypcję i cięcie na maszynie z plikiem. Procesy w tle giną po zakończeniu wywołania: każdy krok ma się zmieścić w jednym wywołaniu ≤ 180 s. Dysk `$HOME` bywa pełny - pracuj w `/tmp`. Plik > 400 MB (np. 4K) nie da się przekazać: z maszyny wytnij klipy (4 równolegle), sklej w `cond.mov` 1080x1920 i przemapuj słowa. Gdy faster-whisper nie pobierze modelu: sherpa-onnx whisper-turbo + Silero VAD z GitHub releases (`max_tokens_per_second` 24, inaczej ucina transkrypcję).
+  - **Transkrypcja:** Whisper myli formy rodzaju (męskie zamiast żeńskich: „byłaś”, „przeczytałaś”). Popraw na formę żeńską do Patrycji/odbiorczyni i wypisz wszystkie wątpliwe miejsca Anie.
+  - Sprzątanie: kopie robocze (`_reklama3_work`) kasuj dopiero po „akceptuję”; oryginalnego nagrania nie ruszaj.
 
 ---
 
@@ -99,7 +109,7 @@ Wizualnie (Ana na `qc_sheet.jpg`): Sloop w linii z mastheadem, masthead nie wcho
 ### Wymagania (raz, w venv OpenMontage)
 ```
 make setup
-pip install faster-whisper mediapipe opencv-python rembg onnxruntime pillow numpy playwright
+pip install faster-whisper mediapipe opencv-python rembg onnxruntime pillow numpy scipy playwright
 playwright install chromium
 ```
 Fonty w repo: **`fonts/SloopScript.ttf`** (Sloop) oraz **`fonts/Bristol.otf`** (Ana / wspólne komponenty). Montserrat musi być dostępny systemowo (wszystkie grubości 600/700/800).
@@ -141,7 +151,7 @@ Brakuje czegoś → zatrzymaj się i podaj Anie listę braków.
    {"t0":7.70,"t1":9.60,"text":"CZY TO","sloop":"wystarczy","after":"?"}
  ],
  "highlights": [{"t0":3.76,"t1":4.21,"text":"Twoje"}],
- "quotes": [{"t0":7.73,"t1":9.55,"words":["polisa","z","banku","wystarczy"],"text":"Polisa z banku wystarczy?","by":"Patrycja Kuźmiuk"}],
+ "quotes": [{"t0":7.73,"t1":9.55,"words":["polisa","z","banku","wystarczy"],"text":"Polisa z banku wystarczy?"}],
  "amounts": [{"t0":5.67,"t1":7.58,"words":["pięć","tysięcy","czterysta","złotych"],"text":"5 400 ZŁ *","label":"przykład"}],
  "footnote": "* przykład poglądowy",
  "stickers": [
@@ -149,7 +159,9 @@ Brakuje czegoś → zatrzymaj się i podaj Anie listę braków.
    {"t0":6.1,"t1":7.0,"emoji":"🪦","x":160,"y":700,"w":170},
    {"t0":10.2,"t1":11.5,"file":"stickers/pinezka.png","x":700,"y":540,"w":200,"outline":false}
  ],
- "cta": {"t0":9.64,"t1":11.85,"text":"ANALIZA","type":"obserwuj"},
+ "grid_stickers": [{"t0":2.5,"t1":5.0,"files":["portfel_pusty.jpg","lupa.jpg"]}],
+ "cta": {"t0":9.64,"t1":11.85,"text":"ANALIZA","type":"obserwuj","widget_scale":3.1,"widget_y":1010},
+ "insta_sticker_w": 400,
  "layouts": []
 }
 ```

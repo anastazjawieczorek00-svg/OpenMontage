@@ -82,7 +82,7 @@ def frame_info(fr, blocks, plan, faces):
     """dla klatki: nazwa ukladu, kafelki z kadrami, rozblysk, przenikanie, twarz w ukladzie kanwy"""
     style = plan.get("style", "magazine")
     L, _, _ = styles(style)
-    t = fr / FPS
+    t = (fr + 0.5) / FPS   # srodek klatki: pierwsza klatka nowego ujecia = round(t0*FPS), uklad zmienia sie dokladnie na ciecie
     bi = next((i for i, b in enumerate(blocks) if b["t0"] - 1e-6 <= t < b["t1"]), len(blocks) - 1)
     b = blocks[bi]
     sh = next((s for s in b["shots"] if s[0] - 1e-6 <= t < s[1]), b["shots"][-1])

@@ -115,7 +115,12 @@ def faces(video, out, maskdir=None):
         b = det(fr, i); res.append(b if b else last); last = b or last
     first = next((r for r in res if r), [340, 420, 400, 520])
     res = [r or first for r in res]
-    json.dump(res, open(out, "w")); print("twarze:", len(res), "klatek")
+    # WYGLADZANIE (04.12.2026): surowa detekcja drzy -> obraz "przeskakuje". Mediana 21 + Gauss sigma 7 na kazdej kolumnie.
+    from scipy.ndimage import median_filter, gaussian_filter1d
+    a = np.array(res, dtype=float)
+    a = np.stack([gaussian_filter1d(median_filter(a[:, k], size=21, mode="nearest"), 7, mode="nearest") for k in range(a.shape[1])], 1)
+    res = [[int(round(v)) for v in r] for r in a]
+    json.dump(res, open(out, "w")); print("twarze:", len(res), "klatek (wygladzone)")
 
 if __name__ == "__main__":
     cmd = sys.argv[1]
