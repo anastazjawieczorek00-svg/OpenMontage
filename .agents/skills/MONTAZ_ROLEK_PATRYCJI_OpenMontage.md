@@ -49,7 +49,7 @@ Wprowadź tylko to, o co prosi, i dopisz zmianę z datą w `skills/creative/patr
 
 ---
 
-## CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
+### CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
 Wersja 02.12.2026 (aktualizacja: SloopScript z `fonts/`, naklejki bez wycinania tła, 5 animowanych CTA, automatyzacja z nagrania). Jeśli coś w OpenMontage (skille etapów, domyślne ustawienia narzędzi) jest sprzeczne z tym dokumentem – wygrywa ten dokument.
 
 ### 0. Idea stylu
@@ -108,7 +108,7 @@ Własny układ w danym momencie można wymusić w `plan.json` → `layouts`.
 ### 9. CTA
 Na końcu układ cover: w miejscu mastheadu samo hasło (np. „ANALIZA”), Montserrat 800, ok. 88 px, #6e0000, na kremowym pasku, maszyna do pisania 14 znaków/s + klawiatura. Hasło tylko takie, jakie pada w nagraniu.
 Pod hasłem pokaż **1 z 5 minimalistycznych animacji CTA** (pole `cta.type`): `obserwuj`, `komentarz`, `wyslij`, `link_w_bio`, `zapisz` – w palecie Patrycji (krem/wino), z dźwiękiem (follow / pop / whoosh). Szczegóły w CZĘŚCI 3, sekcja „5 animowanych CTA”.
-W ostatnich **1.3 s** każdej rolki zawsze pokaż stałą naklejkę konta IG `assets/insta_patrycja.png` (zrzut profilu) z efektem pop i dźwiękiem `follow` (głośność 0.25), w bezpiecznej strefie, nigdy na twarzy. **Ma być DUŻA: domyślnie 400 px szerokości, wyśrodkowana, y 1235** (`insta_sticker_w` / `_x` / `_y` w `plan.json`). Przycisk CTA nad nią: `cta.widget_scale` 3.1 i `cta.widget_y` ok. 1010 (nie 1160 - inaczej zakrywa naklejkę). Przycisk „OBSERWUJ” ma ikonkę Instagrama.
+W ostatnich **1.3 s** każdej rolki zawsze pokaż stałą naklejkę konta IG `assets/insta_patrycja.png` (zrzut profilu) z efektem pop i dźwiękiem `follow` (głośność 0.25), w bezpiecznej strefie, nigdy na twarzy. **Duża, ale NAD napisami: domyślnie 300 px szerokości, wyśrodkowana, y 1090** (`insta_sticker_w` / `_x` / `_y` w `plan.json`). Przycisk CTA nad nią: `cta.widget_scale` 2.2 i `cta.widget_y` 930. Przycisk „OBSERWUJ” ma ikonkę Instagrama.
 
 ### 10. Naklejki
 4–6 na rolkę, realne zdjęcia / karty w klimacie quiet luxury.
@@ -139,6 +139,9 @@ Wizualnie (Ana na `qc_sheet.jpg`): Sloop w linii z mastheadem, masthead nie wcho
   - **Brak „przeskoków” obrazu:** układ musi zmieniać się DOKŁADNIE na klatce cięcia. `layouts.py` liczy układ po środku klatki `(fr+0.5)/FPS` (nie `fr/FPS`) - inaczej 1-2 klatki przed/po cięciu pokazują stary układ i widać „przebitkę”. Po montażu sprawdź, że każda zmiana układu w `W/layouts.json` pada na klatkę `round(t0*30)`.
   - **Wygładź twarz:** surowe `faces.json` z detektora Haar drży. Po kroku `faces` zastosuj medianę (okno 21) + Gaussa (σ=7) na każdej kolumnie (x, y, w, h), dopiero potem układy i kadrowanie.
   - **Układ grid = 1 duży kafel Patrycji + 2 małe kwadraty z NAKLEJKAMI** (zdjęcia z `stickers/` lub `assets/stickers_patrycja/`), NIE kolejne kadry Patrycji. W `plan.json` dla każdego bloku grid dodaj `"grid_stickers":[{"t0":2.5,"t1":5.0,"files":["portfel_pusty.jpg","lupa.jpg"]}]` (dokładnie 2 pliki, dobrane do słów w tym czasie; czasy bloku grid z `W/layouts.json`). Bez wpisu kafelki wracają do wycinków wideo - to błąd.
+  - **Okna `grid_stickers` muszą pokrywać cały blok grid** (compose ma margines 0,35 s, ale i tak wpisuj t0/t1 = granice bloku z `W/layouts.json`). Okno kończące się wcześniej dawało 2-klatkowy błysk wycinków wideo (np. ok. 39,8 s).
+  - **Koniec rolki, bez zasłaniania napisów:** napisy stoją ok. y 1390-1450, więc przycisk CTA i naklejka IG muszą być NAD nimi: `cta.widget_scale` 2.2, `cta.widget_y` 930, `insta_sticker_w` 300, `insta_sticker_y` 1090 (wyśrodkowana). Wersja 400 px / y 1235 zasłaniała napisy.
+  - Kontrola błysków: policz różnice kolejnych klatek (ffmpeg, skala 270x480); skoki > 7 muszą wypadać na granicach układów lub ujęć z `layouts.json`, inne to błąd.
   - **Cytaty bez podpisu:** pod cytatem NIE ma podpisu „Patrycja Kuźmiuk”. Nie dawaj pola `by`.
   - **Naklejka IG na końcu większa:** patrz sekcja 9 (400 px, wyśrodkowana) oraz `cta.widget_scale` / `cta.widget_y`.
   - **Środowisko (VM na Macu Any):** brak Chromium (Playwright i HuggingFace zablokowane) - `render_patrycja.py` i `compose_patrycja.py` uruchamiaj w kontenerze w chmurze, a transkrypcję i cięcie na maszynie z plikiem. Procesy w tle giną po zakończeniu wywołania: każdy krok ma się zmieścić w jednym wywołaniu ≤ 180 s. Dysk `$HOME` bywa pełny - pracuj w `/tmp`. Plik > 400 MB (np. 4K) nie da się przekazać: z maszyny wytnij klipy (4 równolegle), sklej w `cond.mov` 1080x1920 i przemapuj słowa. Gdy faster-whisper nie pobierze modelu: sherpa-onnx whisper-turbo + Silero VAD z GitHub releases (`max_tokens_per_second` 24, inaczej ucina transkrypcję).
@@ -909,7 +912,7 @@ function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&
   if (DUR && t >= DUR - 1.3) {
     const t0 = DUR - 1.3, k = eo((t - t0) / 0.25);
     const instaImg = PL.insta_sticker || 'assets/insta_patrycja.png';
-    const iw = PL.insta_sticker_w || 400, ix = PL.insta_sticker_x ?? Math.round((1080 - iw) / 2), iy = PL.insta_sticker_y ?? 1235;
+    const iw = PL.insta_sticker_w || 300, ix = PL.insta_sticker_x ?? Math.round((1080 - iw) / 2), iy = PL.insta_sticker_y ?? 1090;
     const inner = `<img src="${instaImg}" style="width:${iw}px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
     h += `<div class="a box" style="left:${ix}px;top:${iy}px;opacity:${cl((t - t0) / 0.15)};transform:scale(${0.8 + 0.2 * k})"><div class="fx" data-n="insta_sticker">${inner}</div></div>`;
   }
@@ -1207,7 +1210,7 @@ for fr in range(nfr):
     frame = Image.frombytes("RGB", LY.CANVAS, buf)
     info = LY.frame_info(fr, blocks, plan, fx)
     tt = fr / 30
-    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 1e-6 <= tt < g["t1"]), None)
+    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 0.35 <= tt < g["t1"] + 0.35), None)  # margines: okno naklejek nie moze sie konczyc przed blokiem grid (blysk wycinkow wideo)
     img = draw(frame, info["layout"], info["tiles"], gs)
     if info["xfade"]:
         pl = info["xfade"]["prev"]

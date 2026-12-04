@@ -92,7 +92,7 @@ for fr in range(nfr):
     frame = Image.frombytes("RGB", LY.CANVAS, buf)
     info = LY.frame_info(fr, blocks, plan, fx)
     tt = fr / 30
-    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 1e-6 <= tt < g["t1"]), None)
+    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 0.35 <= tt < g["t1"] + 0.35), None)  # margines: okno naklejek nie moze sie konczyc przed blokiem grid (blysk wycinkow wideo)
     img = draw(frame, info["layout"], info["tiles"], gs)
     if info["xfade"]:
         pl = info["xfade"]["prev"]
