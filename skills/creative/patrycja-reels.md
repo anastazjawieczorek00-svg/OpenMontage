@@ -199,3 +199,11 @@ Implementacja: `overlay_magazine.html` → `ctaWidget()`. Kolory wyłącznie kre
 
 ### Sprzątanie po akceptacji
 Gdy Ana napisze **„akceptuję”** (lub **„posprzątaj”**), usuń surowe nagranie wideo z tej rolki oraz ciężkie foldery robocze (`work/`, `masks/`, `back/`, `front/`, `main.mov`). **Nigdy** nie usuwaj plików z `assets/`, `fonts/`, `skills/`, `scripts/` ani gotowego `projects/<id>/renders/final.mp4` (chyba że Ana wyraźnie o to poprosi).
+
+## Poprawki Any z 06.12.2026 (rolka IKZE) - stosuj domyslnie
+- Powtorzone fragmenty z dubla tnij (np. "Mowie o IKZE" raz).
+- Kwoty i dwa zdjecia na dole (grid) pojawiaja sie ~0,12 s PRZED slowem, nigdy pozniej.
+- plan.json: `no_split: true` (split tylko przy cytacie i w `keep_split`), `grid_only_stickers: true` (grid tylko w zakresach `grid_stickers`), `cut_at: [t,...]` (dodatkowe ciecia ukladu), `transitions: [{t,dur,prev,flash}]` (przenikanie + cieply rozblysk, do tego whoosh w `extra_sfx`) np. przed "Dziala to tak".
+- Napisy zgodne z mowa i dokladnie w momencie wypowiedzi: `align_words.py` rozklada slowa wg sylab i przyciaga granice do minimow energii.
+- Montaz przy malej pamieci: `cut_lowmem.py` zamiast etapu ffmpeg w cut.py.
+- Wiecej bordo: naglowki, ramki 6-7 px, kwoty/cytaty na bordowych kartach, mocne slowa jako podpis na bordowym pudelku.

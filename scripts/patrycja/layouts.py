@@ -34,6 +34,9 @@ def timeline(cut_plan, plan):
     style = plan.get("style", "magazine")
     L, cycle, zooms = styles(style)
     shots = [(s["out"][0], s["out"][1]) for s in cut_plan["shots"]]
+    # plan["cut_at"]: dodatkowe ciecia ukladu (np. zdjecia 0.12 s przed slowem) - dzieli ujecia, nagranie bez zmian
+    for ct in sorted(plan.get("cut_at", [])):
+        shots = [x for a, b in shots for x in ([(a, ct), (ct, b)] if a + 0.04 < ct < b - 0.04 else [(a, b)])]
     dur = cut_plan["duration"]
     target = 2.2
     forced = list(plan.get("layouts", []))
@@ -62,6 +65,47 @@ def timeline(cut_plan, plan):
         cur["shots"].append([a, b, zooms[i % len(zooms)]])
     blocks.append(cur)
     for x in blocks: x.pop("forced", None)
+    # plan["no_split"]: true -> automatyczne uklady 'split' (poza cytatami) zamieniane na frame/cover (Ana 06.12.2026)
+    if plan.get("no_split"):
+        qs = list(plan.get("quotes", [])) + [{"t0": a, "t1": b} for a, b in plan.get("keep_split", [])]
+        for i, x in enumerate(blocks):
+            if x["layout"] != "split": continue
+            if any(q["t0"] < x["t1"] - 0.05 and q["t1"] > x["t0"] + 0.05 for q in qs): continue
+            prev = blocks[i - 1]["layout"] if i else None
+            nxt = blocks[i + 1]["layout"] if i + 1 < len(blocks) else None
+            opts = [o for o in ("frame", "cover") if o != prev] or ["frame"]
+            x["layout"] = next((o for o in opts if o != nxt), opts[0])
+    # plan["grid_only_stickers"]: grid tylko tam, gdzie sa zdjecia (plan["grid_stickers"]); reszta -> frame/cover
+    if plan.get("grid_only_stickers"):
+        gs = plan.get("grid_stickers", [])
+        for i, x in enumerate(blocks):
+            if x["layout"] != "grid": continue
+            if any(g["t0"] < x["t1"] - 0.05 and g["t1"] > x["t0"] + 0.05 for g in gs): continue
+            prev = blocks[i - 1]["layout"] if i else None
+            nxt = blocks[i + 1]["layout"] if i + 1 < len(blocks) else None
+            opts = [o for o in ("frame", "cover") if o != prev] or ["frame"]
+            x["layout"] = next((o for o in opts if o != nxt), opts[0])
+    # doprecyzowanie na poziomie ujec: grid/split tylko w wyznaczonych zakresach (po scaleniu sasiednich blokow tego samego ukladu)
+    if plan.get("grid_only_stickers") or plan.get("no_split"):
+        ok = {"grid": [(g["t0"], g["t1"]) for g in plan.get("grid_stickers", [])] if plan.get("grid_only_stickers") else None,
+              "split": ([(q["t0"], q["t1"]) for q in plan.get("quotes", [])] + [tuple(k) for k in plan.get("keep_split", [])]) if plan.get("no_split") else None}
+        flat = [(sh, b["layout"]) for b in blocks for sh in b["shots"]]
+        out, prev = [], None
+        for k, (sh, lay) in enumerate(flat):
+            rng = ok.get(lay)
+            if rng is not None:
+                mid = (sh[0] + sh[1]) / 2
+                if not any(a0 - 1e-6 <= mid <= b0 + 1e-6 for a0, b0 in rng):
+                    nl = flat[k + 1][1] if k + 1 < len(flat) else None
+                    opts = [o for o in ("frame", "cover") if o != prev] or ["frame"]
+                    lay = next((o for o in opts if o != nl), opts[0])
+            out.append((sh, lay)); prev = lay
+        blocks = []
+        for sh, lay in out:
+            if blocks and blocks[-1]["layout"] == lay and not any(abs(sh[0] - c) < 1e-6 for c in plan.get("cut_at", [])):
+                blocks[-1]["t1"] = sh[1]; blocks[-1]["shots"].append(list(sh))
+            else:
+                blocks.append({"t0": sh[0], "t1": sh[1], "layout": lay, "shots": [list(sh)]})
     return blocks
 
 def crop_for(face, dst, zoom, focus="face", W=1080, H=1920, fy=None):
@@ -93,6 +137,12 @@ def frame_info(fr, blocks, plan, faces):
         z = tl["zoom"] * (sh[2] if k == 0 else 1.0)
         tiles.append({"dst": tl["dst"], "src": crop_for(face, tl["dst"], z, tl.get("focus", "face"), fy=tl.get("fy")), "mask": tl.get("mask")})
     flash = 0.0; xfade = None
+    for tr in plan.get("transitions", []):   # przejscie: przenikanie poprzedniego ukladu + cieply rozblysk na ciecie
+        d = tr.get("dur", 0.28)
+        if tr["t"] - 1e-6 <= t < tr["t"] + d:
+            al = 1 - (t - tr["t"]) / d
+            xfade = {"prev": tr.get("prev", "grid"), "alpha": max(0.0, min(1.0, al))}
+            flash = tr.get("flash", 0.35) * al
     # twarz w ukladzie kanwy (pierwszy kafel)
     s, d = tiles[0]["src"], tiles[0]["dst"]
     sx, sy = d[2] / s[2], d[3] / s[3]
