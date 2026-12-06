@@ -230,3 +230,17 @@ Gdy Ana napisze **„akceptuję”** (lub **„posprzątaj”**), usuń surowe n
 - Nie kładziesz niczego na twarz ani poza bezpieczną strefą.
 - Nie wycinasz tła z naklejek (`rembg`) — naklejki to pełne karty 24px.
 - Nie oddajesz „wersji roboczej” bez naklejek, efektów i nagłówka — pierwsza wersja jest od razu pełna.
+
+---
+
+## CZĘŚĆ 13 — ZASADY Z RICHUAL #3 (spis majątku) — mają pierwszeństwo przed częściami 4, 6, 8
+
+1. **Intro Richual jest OBOWIĄZKOWE w każdej rolce z cyklu Richual.** Nigdy go nie pomijaj. Kolejność: zdanie-hook → intro (nagranie głosowe Any, np. `richual.m4a`: „Cześć, jestem Ana… kolejna rolka z cyklu Richual… Zaobserwuj, żeby nie przegapić kolejnej.”) → właściwa treść. Tło intro: rozmyty, przyciemniony obraz z nagrania + żółty (#FFF0A4) napis Bristol `RICHUAL #N`.
+2. **Cięcia co do słowa.** Pauzy między słowami do minimum (próg energii ok. −50 dB, 10 ms ramki, pady ok. 40–55 ms; miękkie początki słów jak „Dziś” wymagają większego lead-padu). Zostaje jedna, najlepsza wersja powtórzonych zdań; pomijane zdania wycinaj całe.
+3. **Napisy = dokładnie to, co Ana mówi, i dokładnie w chwili, gdy mówi.** Czas wewnątrz frazy dzielony proporcjonalnie do sylab, przyciągany do granic klipów / lokalnych spadków energii. Słowa kluczowe żółte (#FFF0A4). Interpunkcja doklejona do poprzedniego słowa. Transkrypcję zawsze porównaj z mową (Whisper gubi słowa typu „tak”, „coś takiego”, „stało,”).
+4. **Telefon z nagraniem ekranu:** ekran wpisany w otwór ramki (alpha PNG), razem z logo „finansowy / wieczorek” (jasne litery, bez tła, „wieczorek” ok. 78% szerokości „finansowy”) pod telefonem. Napisy NIGDY nie nachodzą na telefon (gdy telefon widać, napisy niżej, y≈1365). Co 5. fragment bez telefonu (twarz).
+5. **Dynamika od pierwszej sekundy:** zoomy z śledzeniem głowy (Haar/OpenCV), kierunki NAPRZEMIENNE (przybliż / oddal), nigdy ciągle w jedną stronę.
+6. **Dostarczanie:** plik lekki (~20 MB: H.264 CRF 25, faststart) — 90 MB się nie ładuje. Finały wysyłaj Anie w czacie; nie zapisuj ich na jej dysku, sama je zapisze.
+7. **Czego Ana dostarcza sama:** naklejki i grafiki (nie szukaj ich). Intro `RICHUAL #N` wygenerowane przez agenta to tylko zastępnik.
+
+Skrypty referencyjne: `scripts/ana/richual3/` (transkrypcja `tr.py`/`fine.py`, wykrywanie fraz `runs.py`, plan `plan5.py`, ramka telefonu `phone3.py`).
