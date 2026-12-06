@@ -76,7 +76,7 @@ def draw(frame, info_layout, tiles, gs=None):
         canvas.paste(piece, (d[0], d[1]), tm[k] if k < len(tm) else None)
     return canvas
 
-dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f"{W}/main.mov", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f"{W}/main.mov"] + (["-vf", f"colortemperature=temperature={plan['temperature']}"] if plan.get("temperature") else []) + ["-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-",
                         "-i", f"{W}/main.mov", "-i", f"{W}/sfx.wav",
                         "-filter_complex", "[1:a][2:a]amix=inputs=2:duration=first:normalize=0:weights='1 1',alimiter=limit=0.89[a]",
