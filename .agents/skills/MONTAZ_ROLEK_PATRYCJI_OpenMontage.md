@@ -49,7 +49,7 @@ Wprowadź tylko to, o co prosi, i dopisz zmianę z datą w `skills/creative/patr
 
 ---
 
-#### CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
+##### CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
 Wersja 02.12.2026 (aktualizacja: SloopScript z `fonts/`, naklejki bez wycinania tła, 5 animowanych CTA, automatyzacja z nagrania). Jeśli coś w OpenMontage (skille etapów, domyślne ustawienia narzędzi) jest sprzeczne z tym dokumentem – wygrywa ten dokument.
 
 ### 0. Idea stylu
@@ -148,6 +148,8 @@ Wizualnie (Ana na `qc_sheet.jpg`): Sloop w linii z mastheadem, masthead nie wcho
   - **Komponenty skill1 (lista, oś czasu, animowane CTA) w rolkach Patrycji domyślnie NIE** - Ana odrzuciła je w reklama3. Dodawaj tylko na wyraźną prośbę.
   - **Przypadki słów:** formy rodzaju z transkrypcji (np. „przeczytałeś”) zostają tak, jak mówi Patrycja, jeśli Ana tak zdecyduje; o każdej wątpliwej formie zapytaj.
   - **Obrazek ilustrujący moment (np. kule do „Złamiesz nogę”):** gdy przy opisie jest puste miejsce, wstaw pasującą naklejkę, przyciętą poziomo, duże (ok. 340 px), wyśrodkowaną pod napisem.
+  - **Przepis reklama3 v12 (07.12.2026, zaakceptowany przez Anę - tak montować domyślnie):** bordowe ramki/linie, słowa kluczowe w bordowych boksach (`plan.strong_words`), kwoty na bordowym tle, `plan.temperature` 7300, brak naklejki IG na końcu (`no_insta_sticker`), kafelki grid = Patrycja + 2 naklejki, pasująca naklejka w pustych miejscach.
+  - **Weryfikacja napisów przed renderem:** uruchom `python3 scripts/patrycja/transcribe_sherpa.py main.mov` (druga, niezależna transkrypcja, działa też w chmurze) i porównaj z `words2.json`. Patrycja zwraca się do widza formami MĘSKIMI („przeczytałeś”, „byłeś”, „chorowałeś”, „będziesz dzwonił”); usuń słowa dopisane przez ASR (np. „po zakupie”). Wątpliwe miejsca wypisz Anie.
   - **Cytaty bez podpisu:** pod cytatem NIE ma podpisu „Patrycja Kuźmiuk”. Nie dawaj pola `by`.
   - **Naklejka IG na końcu większa:** patrz sekcja 9 (400 px, wyśrodkowana) oraz `cta.widget_scale` / `cta.widget_y`.
   - **Środowisko (VM na Macu Any):** brak Chromium (Playwright i HuggingFace zablokowane) - `render_patrycja.py` i `compose_patrycja.py` uruchamiaj w kontenerze w chmurze, a transkrypcję i cięcie na maszynie z plikiem. Procesy w tle giną po zakończeniu wywołania: każdy krok ma się zmieścić w jednym wywołaniu ≤ 180 s. Dysk `$HOME` bywa pełny - pracuj w `/tmp`. Plik > 400 MB (np. 4K) nie da się przekazać: z maszyny wytnij klipy (4 równolegle), sklej w `cond.mov` 1080x1920 i przemapuj słowa. Gdy faster-whisper nie pobierze modelu: sherpa-onnx whisper-turbo + Silero VAD z GitHub releases (`max_tokens_per_second` 24, inaczej ucina transkrypcję).
@@ -257,6 +259,14 @@ Implementacja: `overlay_magazine.html` → `ctaWidget()`. Kolory wyłącznie kre
 
 ### Sprzątanie po akceptacji
 Gdy Ana napisze **„akceptuję”** (lub **„posprzątaj”**), usuń surowe nagranie wideo z tej rolki oraz ciężkie foldery robocze (`work/`, `masks/`, `back/`, `front/`, `main.mov`). **Nigdy** nie usuwaj plików z `assets/`, `fonts/`, `skills/`, `scripts/` ani gotowego `projects/<id>/renders/final.mp4` (chyba że Ana wyraźnie o to poprosi).
+
+## Poprawki Any z 06.12.2026 (rolka IKZE) - stosuj domyslnie
+- Powtorzone fragmenty z dubla tnij (np. "Mowie o IKZE" raz).
+- Kwoty i dwa zdjecia na dole (grid) pojawiaja sie ~0,12 s PRZED slowem, nigdy pozniej.
+- plan.json: `no_split: true` (split tylko przy cytacie i w `keep_split`), `grid_only_stickers: true` (grid tylko w zakresach `grid_stickers`), `cut_at: [t,...]` (dodatkowe ciecia ukladu), `transitions: [{t,dur,prev,flash}]` (przenikanie + cieply rozblysk, do tego whoosh w `extra_sfx`) np. przed "Dziala to tak".
+- Napisy zgodne z mowa i dokladnie w momencie wypowiedzi: `align_words.py` rozklada slowa wg sylab i przyciaga granice do minimow energii.
+- Montaz przy malej pamieci: `cut_lowmem.py` zamiast etapu ffmpeg w cut.py.
+- Wiecej bordo: naglowki, ramki 6-7 px, kwoty/cytaty na bordowych kartach, mocne slowa jako podpis na bordowym pudelku.
 
 ---
 
@@ -411,6 +421,9 @@ def timeline(cut_plan, plan):
     style = plan.get("style", "magazine")
     L, cycle, zooms = styles(style)
     shots = [(s["out"][0], s["out"][1]) for s in cut_plan["shots"]]
+    # plan["cut_at"]: dodatkowe ciecia ukladu (np. zdjecia 0.12 s przed slowem) - dzieli ujecia, nagranie bez zmian
+    for ct in sorted(plan.get("cut_at", [])):
+        shots = [x for a, b in shots for x in ([(a, ct), (ct, b)] if a + 0.04 < ct < b - 0.04 else [(a, b)])]
     dur = cut_plan["duration"]
     target = 2.2
     forced = list(plan.get("layouts", []))
@@ -439,6 +452,47 @@ def timeline(cut_plan, plan):
         cur["shots"].append([a, b, zooms[i % len(zooms)]])
     blocks.append(cur)
     for x in blocks: x.pop("forced", None)
+    # plan["no_split"]: true -> automatyczne uklady 'split' (poza cytatami) zamieniane na frame/cover (Ana 06.12.2026)
+    if plan.get("no_split"):
+        qs = list(plan.get("quotes", [])) + [{"t0": a, "t1": b} for a, b in plan.get("keep_split", [])]
+        for i, x in enumerate(blocks):
+            if x["layout"] != "split": continue
+            if any(q["t0"] < x["t1"] - 0.05 and q["t1"] > x["t0"] + 0.05 for q in qs): continue
+            prev = blocks[i - 1]["layout"] if i else None
+            nxt = blocks[i + 1]["layout"] if i + 1 < len(blocks) else None
+            opts = [o for o in ("frame", "cover") if o != prev] or ["frame"]
+            x["layout"] = next((o for o in opts if o != nxt), opts[0])
+    # plan["grid_only_stickers"]: grid tylko tam, gdzie sa zdjecia (plan["grid_stickers"]); reszta -> frame/cover
+    if plan.get("grid_only_stickers"):
+        gs = plan.get("grid_stickers", [])
+        for i, x in enumerate(blocks):
+            if x["layout"] != "grid": continue
+            if any(g["t0"] < x["t1"] - 0.05 and g["t1"] > x["t0"] + 0.05 for g in gs): continue
+            prev = blocks[i - 1]["layout"] if i else None
+            nxt = blocks[i + 1]["layout"] if i + 1 < len(blocks) else None
+            opts = [o for o in ("frame", "cover") if o != prev] or ["frame"]
+            x["layout"] = next((o for o in opts if o != nxt), opts[0])
+    # doprecyzowanie na poziomie ujec: grid/split tylko w wyznaczonych zakresach (po scaleniu sasiednich blokow tego samego ukladu)
+    if plan.get("grid_only_stickers") or plan.get("no_split"):
+        ok = {"grid": [(g["t0"], g["t1"]) for g in plan.get("grid_stickers", [])] if plan.get("grid_only_stickers") else None,
+              "split": ([(q["t0"], q["t1"]) for q in plan.get("quotes", [])] + [tuple(k) for k in plan.get("keep_split", [])]) if plan.get("no_split") else None}
+        flat = [(sh, b["layout"]) for b in blocks for sh in b["shots"]]
+        out, prev = [], None
+        for k, (sh, lay) in enumerate(flat):
+            rng = ok.get(lay)
+            if rng is not None:
+                mid = (sh[0] + sh[1]) / 2
+                if not any(a0 - 1e-6 <= mid <= b0 + 1e-6 for a0, b0 in rng):
+                    nl = flat[k + 1][1] if k + 1 < len(flat) else None
+                    opts = [o for o in ("frame", "cover") if o != prev] or ["frame"]
+                    lay = next((o for o in opts if o != nl), opts[0])
+            out.append((sh, lay)); prev = lay
+        blocks = []
+        for sh, lay in out:
+            if blocks and blocks[-1]["layout"] == lay and not any(abs(sh[0] - c) < 1e-6 for c in plan.get("cut_at", [])):
+                blocks[-1]["t1"] = sh[1]; blocks[-1]["shots"].append(list(sh))
+            else:
+                blocks.append({"t0": sh[0], "t1": sh[1], "layout": lay, "shots": [list(sh)]})
     return blocks
 
 def crop_for(face, dst, zoom, focus="face", W=1080, H=1920, fy=None):
@@ -470,6 +524,12 @@ def frame_info(fr, blocks, plan, faces):
         z = tl["zoom"] * (sh[2] if k == 0 else 1.0)
         tiles.append({"dst": tl["dst"], "src": crop_for(face, tl["dst"], z, tl.get("focus", "face"), fy=tl.get("fy")), "mask": tl.get("mask")})
     flash = 0.0; xfade = None
+    for tr in plan.get("transitions", []):   # przejscie: przenikanie poprzedniego ukladu + cieply rozblysk na ciecie
+        d = tr.get("dur", 0.28)
+        if tr["t"] - 1e-6 <= t < tr["t"] + d:
+            al = 1 - (t - tr["t"]) / d
+            xfade = {"prev": tr.get("prev", "grid"), "alpha": max(0.0, min(1.0, al))}
+            flash = tr.get("flash", 0.35) * al
     # twarz w ukladzie kanwy (pierwszy kafel)
     s, d = tiles[0]["src"], tiles[0]["dst"]
     sx, sy = d[2] / s[2], d[3] / s[3]
@@ -745,6 +805,195 @@ if __name__ == "__main__":
     main()
 ```
 
+### PLIK: `scripts/patrycja/cut_lowmem.py`
+```python
+#!/usr/bin/env python3
+"""
+cut.py - KROK 2: dynamiczne ciecie nagrania Patrycji (bez pauz, zoom co ~0.9 s, 1.1x, korekta koloru).
+
+usage:
+  python cut.py SRC.mov words.json OUT_DIR [--exclude exclude.json] [--speed 1.1] [--shot 0.9]
+
+words.json   = [[start, end, "slowo"], ...] z tr.py (czasy w nagraniu ZRODLOWYM)
+exclude.json = [[start, end, "powod"], ...] fragmenty do wyciecia (zerkniecia w notatki, dygresje,
+               zdania spowalniajace, powtorzone/zle duble). Czasy w nagraniu zrodlowym.
+
+Wynik w OUT_DIR:
+  main.mov        - pociety film 1080x1920 30 fps z dzwiekiem (to jest "nagranie A"; maska z niego = "nagranie B")
+  words2.json     - slowa z czasami PRZELICZONYMI na os czasu gotowej rolki (do napisow)
+  cut_plan.json   - lista ujec: zrodlo od-do, wyjscie od-do, zoom, przesuniecie (do kontroli qc.py)
+"""
+import json, math, subprocess, sys, argparse, os
+
+FPS = 30
+GAP_MAX = 0.15          # pauza dluzsza niz to = ciecie
+PAD_IN = 0.04           # zapas przed pierwszym slowem (s, zrodlo)
+PAD_OUT = 0.10          # zapas po ostatnim slowie ujecia - nigdy nie ucinamy koncowki slowa
+TAIL_OUT = 0.30         # koniec rolki: 0.3 s po ostatnim slowie (czas WYJSCIOWY)
+ZOOMS = [1.0, 1.2, 1.38, 1.08, 1.28, 1.48]
+SHIFT = [0, 50, -60, 0, -45, 70]   # przesuniecie w bok w px (kanwa 1080)
+# KOREKTA KOLORU (02.12.2026): Ekspozycja -2, Kontrast +2, Czernie -2 - nic wiecej
+COLOR = "eq=brightness=-0.012:contrast=1.02,curves=all='0/0 0.06/0.05 1/1'"
+
+def fl(t): return math.floor(t * FPS) / FPS
+def ce(t): return math.ceil(t * FPS) / FPS
+
+def probe(src):
+    j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", src]))
+    v = next(s for s in j["streams"] if s["codec_type"] == "video")
+    rot = 0
+    for sd in v.get("side_data_list", []) or []:
+        if "rotation" in sd: rot = int(sd["rotation"])
+    w, h = int(v["width"]), int(v["height"])
+    if abs(rot) in (90, 270): w, h = h, w
+    return w, h, float(j["format"]["duration"]), v.get("color_transfer", "")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src"); ap.add_argument("words"); ap.add_argument("out")
+    ap.add_argument("--exclude", default=None)
+    ap.add_argument("--speed", type=float, default=1.1)
+    ap.add_argument("--shot", type=float, default=0.9, help="co ile sekund (wyjscie) zmiana kadru")
+    ap.add_argument("--no-zoom", action="store_true", help="bez zoomu w main.mov (styl MAGAZINE - zoom robi compose)")
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    W, H, DUR, trc = probe(a.src)
+    if trc in ("arib-std-b67", "smpte2084"):
+        print("UWAGA: nagranie HDR (" + trc + ") - dodaj tone-mapping do bt709 przed cieciem.", file=sys.stderr)
+
+    words = [w for w in json.load(open(a.words)) if w[1] > w[0]]
+    excl = json.load(open(a.exclude)) if a.exclude else []
+    inside = lambda w: any(w[0] < e[1] and w[1] > e[0] for e in excl)
+    words = [w for w in words if not inside(w)]
+    if not words: sys.exit("brak slow po wykluczeniach")
+
+    # 1) zlep slowa w frazy: przerwa > GAP_MAX albo granica wykluczenia = ciecie
+    phrases = [[words[0][0], words[0][1]]]
+    for p, w in zip(words, words[1:]):
+        crosses = any(p[1] <= e[0] and w[0] >= e[1] - 1e-6 for e in excl)
+        if w[0] - p[1] > GAP_MAX or crosses: phrases.append([w[0], w[1]])
+        else: phrases[-1][1] = w[1]
+
+    # 2) granice na siatce klatek, z zapasem, bez nakladania (ciaglosc: zrodlo zawsze do przodu)
+    segs = []
+    for i, (s, e) in enumerate(phrases):
+        s2 = fl(max(0, s - PAD_IN))
+        last = i == len(phrases) - 1
+        e2 = ce(e + (TAIL_OUT * a.speed if last else PAD_OUT))
+        if not last: e2 = max(ce(e), min(e2, fl(phrases[i + 1][0] - PAD_IN)))
+        e2 = min(e2, fl(DUR))
+        if segs and s2 < segs[-1][1]: s2 = segs[-1][1]      # nigdy nie cofamy nagrania
+        if e2 - s2 >= 2 / FPS: segs.append([round(s2, 4), round(e2, 4)])
+
+    # 3) podzial na ujecia ~shot s (wyjscie) -> zmiana zoomu; zoom zmienia sie tez na kazdym cieciu
+    step_src = a.shot * a.speed
+    shots, zi = [], 0
+    for s, e in segs:
+        n = max(1, round((e - s) / step_src))
+        edges = [s] + [fl(s + (e - s) * k / n) for k in range(1, n)] + [e]
+        for k in range(n):
+            if edges[k + 1] - edges[k] >= 2 / FPS:
+                shots.append({"src": [edges[k], edges[k + 1]], "zoom": 1.0 if a.no_zoom else ZOOMS[zi % 6],
+                              "shift": 0 if a.no_zoom else SHIFT[zi % 6]}); zi += 1
+
+    # 4) (low-memory) etap 1: kazde ujecie osobno do pliku, etap 2: concat + predkosc + kolor
+    from concurrent.futures import ThreadPoolExecutor
+    tmp = os.path.join(a.out, "segs"); os.makedirs(tmp, exist_ok=True)
+    sc = max(1080 / W, 1920 / H)
+    def one(i):
+        s0, e0 = shots[i]["src"]; out = os.path.join(tmp, f"s{i:03d}.mkv")
+        if os.path.exists(out): return
+        vf = f"scale={math.ceil(W*sc/2)*2}:{math.ceil(H*sc/2)*2}:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p"
+        af = f"afade=t=in:d=0.008,afade=t=out:st={max(0,e0-s0-0.008):.3f}:d=0.008,aresample=48000"
+        subprocess.run(["ffmpeg","-nostdin","-y","-loglevel","error","-ss",f"{s0:.4f}","-i",a.src,"-t",f"{e0-s0:.4f}","-vf",vf,"-af",af,
+            "-r","30","-c:v","libx264","-preset","ultrafast","-crf","10","-c:a","pcm_s16le",out],check=True)
+    with ThreadPoolExecutor(2) as ex: list(ex.map(one, range(len(shots))))
+    lst = os.path.join(a.out, "segs.txt")
+    open(lst, "w").write("".join(f"file 'segs/s{i:03d}.mkv'\n" for i in range(len(shots))))
+    vf = f"setpts=PTS/{a.speed},fps={FPS},{COLOR},format=yuv420p"
+    af = f"atempo={a.speed},loudnorm=I=-14:TP=-1.0:LRA=9,aresample=48000"
+    subprocess.run(["ffmpeg","-nostdin","-y","-loglevel","error","-f","concat","-safe","0","-i",lst,"-vf",vf,"-af",af,
+        "-c:v","libx264","-preset","medium","-crf","14","-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
+        "-c:a","aac","-b:a","192k",os.path.join(a.out,"main.mov")],check=True)
+
+    # 5) przelicz slowa na os czasu rolki
+    t_out, plan, w2 = 0.0, [], []
+    for sh in shots:
+        s, e = sh["src"]; d = (e - s) / a.speed
+        plan.append({"src": [s, e], "out": [round(t_out, 4), round(t_out + d, 4)], "zoom": sh["zoom"], "shift": sh["shift"]})
+        for w in words:
+            mid = (w[0] + w[1]) / 2
+            if s <= mid < e:
+                w2.append([round(t_out + (max(w[0], s) - s) / a.speed, 3), round(t_out + (min(w[1], e) - s) / a.speed, 3), w[2]])
+        t_out += d
+    json.dump(w2, open(os.path.join(a.out, "words2.json"), "w"), ensure_ascii=False)
+    json.dump({"speed": a.speed, "fps": FPS, "duration": round(t_out, 3), "shots": plan,
+               "last_word_end": w2[-1][1] if w2 else None}, open(os.path.join(a.out, "cut_plan.json"), "w"), indent=1)
+    print(f"OK: {len(shots)} ujec, {t_out:.2f} s, slow {len(w2)}/{len(words)}")
+
+if __name__ == "__main__":
+    main()
+```
+
+### PLIK: `scripts/patrycja/align_words.py`
+```python
+import json,re,wave,numpy as np
+CH=json.load(open("/tmp/s/chunks_spec.json"))
+w=wave.open("/tmp/w/src16k.wav");A=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768
+HOP=160
+env=np.array([np.sqrt(np.mean(A[i:i+320]**2)) for i in range(0,len(A)-320,HOP)])
+NUM={"5425":11,"11":5,"304":4,"16":4,"956":9,"1356":8,"3617":10,"5425,92":19,"300":2,"3600":7,"430":6,"65":5,"12%":6,"32%":7,"10%":5,"2026":9,"31":7,"zł":2,"11 304":9,"16 956":13}
+def syl(x):
+    if x in NUM:return NUM[x]
+    if re.search(r"\d",x):return 4
+    x=x.lower();x=re.sub(r"i(?=[aeiouyąęó])","",x)
+    n=len(re.findall(r"[aeiouyąęó]",x));return max(1,n)
+out=[]
+for a,b,t in CH:
+    toks=re.findall(r"\d+(?: \d{3})+(?:,\d+)?|\S+",t)
+    wt=np.array([syl(x)+0.6 for x in toks],float);cum=np.concatenate([[0],np.cumsum(wt)])/wt.sum()
+    bounds=[a+(b-a)*c for c in cum]
+    for k in range(1,len(toks)):
+        t0=bounds[k];lo=int((t0-0.09)*100);hi=int((t0+0.09)*100)+1
+        lo=max(lo,int((a+0.05)*100));hi=min(hi,int((b-0.05)*100))
+        if hi>lo:
+            seg=env[lo:hi];bounds[k]=(lo+int(np.argmin(seg)))/100
+    for k,x in enumerate(toks):
+        s,e=bounds[k],bounds[k+1]
+        if e-s<0.06:e=s+0.06
+        out.append([round(s,3),round(e,3),x])
+json.dump(out,open("/tmp/s/words_aligned.json","w"),ensure_ascii=False)
+print(len(out))
+```
+
+### PLIK: `scripts/patrycja/transcribe_sherpa.py`
+```python
+#!/usr/bin/env python3
+"""Kontrolna transkrypcja nagrania (sherpa-onnx whisper-turbo, po polsku) - do SPRAWDZENIA napisow.
+Uzycie: python3 transcribe_sherpa.py main.mov
+Model: pip install sherpa-onnx; curl -sL -o w.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2 && tar xjf w.tar.bz2
+(ZMIENNA SHERPA_DIR = katalog modelu, domyslnie ./sherpa-onnx-whisper-turbo). Dziala tez w chmurze (GitHub nie jest blokowany).
+Dzieli nagranie na ~8 s kawalki w pauzach (limit tokenow Whisper) i wypisuje tekst kazdego. Porownaj z words2.json:
+formy rodzaju (byleś/byłaś), zjedzone lub dodane slowa."""
+import sys, os, subprocess, wave, numpy as np, sherpa_onnx
+src = sys.argv[1]; d = os.environ.get("SHERPA_DIR", "sherpa-onnx-whisper-turbo") + "/"
+subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", "16000", "/tmp/_a.wav"], check=True)
+w = wave.open("/tmp/_a.wav"); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768; dur = len(x) / 16000
+r = sherpa_onnx.OfflineRecognizer.from_whisper(encoder=d + "turbo-encoder.int8.onnx", decoder=d + "turbo-decoder.int8.onnx",
+                                               tokens=d + "turbo-tokens.txt", language="pl", task="transcribe", num_threads=4)
+# ciecie w najcichszych miejscach okolo co 8 s
+env = np.abs(x); hop = 1600; e = np.array([env[i:i + hop].mean() for i in range(0, len(x) - hop, hop)])
+cuts = [0.0]
+while dur - cuts[-1] > 10:
+    lo = int((cuts[-1] + 6) * 10); hi = int((cuts[-1] + 10) * 10)
+    cuts.append((lo + int(np.argmin(e[lo:hi]))) / 10)
+cuts.append(dur)
+for a, b in zip(cuts, cuts[1:]):
+    s = r.create_stream(); s.set_option("max_tokens_per_second", "24")
+    s.accept_waveform(16000, x[int(a * 16000):int(b * 16000)]); r.decode_stream(s)
+    print(f"{a:5.1f}-{b:5.1f}: {s.result.text}")
+```
+
 ### PLIK: `scripts/patrycja/overlay_magazine.html`
 ```html
 <!doctype html><html><head><meta charset="utf-8">
@@ -776,7 +1025,7 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .hd{font-family:Montserrat, sans-serif;font-weight:800;text-transform:uppercase;white-space:nowrap;letter-spacing:.04em;line-height:1}
 .sloop-text{font-family:'SloopScript', cursive, sans-serif;font-weight:normal;text-transform:lowercase;color:#6e0000;white-space:nowrap;display:inline-block;line-height:1;vertical-align:middle}
 .cap{font-family:Montserrat, sans-serif;font-weight:700;white-space:nowrap;border-radius:14px;padding:12px 22px 14px;line-height:1.1}
-.cta-w{display:inline-flex;align-items:center;gap:14px;background:#fffbefF2;border:2px solid #6e0000;border-radius:18px;padding:16px 28px;box-shadow:0 14px 30px rgba(80,55,40,.25);font-family:Montserrat,sans-serif;font-weight:800;color:#6e0000;letter-spacing:.06em}
+.cta-w{display:inline-flex;align-items:center;gap:14px;background:#6e0000F5;border:3px solid #fffbef;border-radius:18px;padding:16px 28px;box-shadow:0 14px 30px rgba(80,55,40,.25);font-family:Montserrat,sans-serif;font-weight:800;color:#fffbef;letter-spacing:.06em}
 </style></head><body><div id="root"></div>
 <script>
 const C={cream:'#fffbef',capText:'#896a55',head:'#735945',wine:'#6e0000',paper:'#f7f3e8'};
@@ -833,22 +1082,22 @@ function page(){
 // ===== BACK: masthead + ramki =====
 function back(t){const L=LAYOUT(t);let h='';
   if(onFootageTop(L))h+=`<div class="a" style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(180deg,rgba(60,42,32,.55),rgba(60,42,32,0))"></div>`;
-  if(L==='cover')h+=`<div class="a" style="left:36px;top:36px;width:1008px;height:1848px;border:5px solid ${C.wine};box-shadow:inset 0 0 0 2px ${C.cream}CC"></div>`;
-  (TILES[L]||[]).forEach(([x,y,w,hh],k)=>{if(L==='split')return;h+=`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border:5px solid ${C.wine};box-shadow:0 0 0 2px ${C.cream}CC"></div>`;
+  if(L==='cover')h+=`<div class="a" style="left:36px;top:36px;width:1008px;height:1848px;border:2px solid ${C.cream}AA"></div>`;
+  (TILES[L]||[]).forEach(([x,y,w,hh],k)=>{if(L==='split')return;h+=`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border:${L==='cover'?'2px solid '+C.cream:'7px solid '+C.wine}"></div>`;
     if(L==='grid'&&k>0)h+=`<div class="a" style="left:${x+18}px;top:${y+16}px;font:700 18px Montserrat;letter-spacing:.3em;color:${C.cream};text-shadow:0 1px 6px rgba(0,0,0,.35)">0${k}</div>`});
-  if(L==='split')h+=`<div class="a" style="left:90px;top:1092px;width:900px;height:6px;background:${C.wine}"></div>`;
+  if(L==='split')h+=`<div class="a" style="left:90px;top:1090px;width:900px;height:6px;background:${C.wine}"></div>`;
   const band=onFootageTop(L);   // na nagraniu masthead stoi na kremowym pasku (jak na okladce)
-  if(band)h+=`<div class="a" style="left:0;top:${SAFE.y0+40}px;width:1080px;height:150px;background:${C.cream}EB;border-top:6px solid ${C.wine};border-bottom:6px solid ${C.wine}"></div>`;
-  const light=false,col=C.head,sh='';
-  h+=`<div class="a" style="left:0;width:1080px;top:${SAFE.y0+6}px;text-align:center;font:600 20px Montserrat;letter-spacing:.34em;color:${band?C.cream:C.head};${band?'text-shadow:0 2px 10px rgba(40,25,18,.5);':''}">${(PL.issue||'EDUKACJA FINANSOWA').toUpperCase()}</div>`;
-  if(L==='frame'||L==='split')h+=`<div class="a" style="left:90px;width:900px;top:1676px;display:flex;align-items:center;gap:18px"><div style="flex:1;height:4px;background:${C.wine}"></div><div style="font:600 20px Montserrat;letter-spacing:.32em;color:${C.wine};font-weight:800">${(PL.kicker||'KUŹMIUK FINANSE').toUpperCase()}</div><div style="flex:1;height:4px;background:${C.wine}"></div></div>`;
+  if(band)h+=`<div class="a" style="left:0;top:${SAFE.y0+40}px;width:1080px;height:150px;background:${C.wine}F0;border-top:3px solid ${C.cream};border-bottom:3px solid ${C.cream};box-shadow:0 10px 26px rgba(40,10,10,.35)"></div>`;
+  const light=false,col=band?C.cream:C.wine,sh='';
+  h+=`<div class="a" style="left:0;width:1080px;top:${SAFE.y0+6}px;text-align:center;font:600 20px Montserrat;letter-spacing:.34em;color:${band?C.cream:C.wine};${band?'text-shadow:0 2px 10px rgba(40,25,18,.5);':''}">${(PL.issue||'EDUKACJA FINANSOWA').toUpperCase()}</div>`;
+  if(L==='frame'||L==='split')h+=`<div class="a" style="left:90px;width:900px;top:1676px;display:flex;align-items:center;gap:18px"><div style="flex:1;height:2px;background:${C.wine};opacity:.7"></div><div style="font:600 20px Montserrat;letter-spacing:.32em;color:${C.wine}">${(PL.kicker||'KUŹMIUK FINANSE').toUpperCase()}</div><div style="flex:1;height:2px;background:${C.wine};opacity:.7"></div></div>`;
   const hd=(PL.headers||[]).find(o=>inT(t,o));
   if(hd&&!(PL.cta&&inT(t,PL.cta))){const o=hd,fs=o.size||(L==='cover'?70:60),cps=o.cps||26;
     const typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*cps))),tDone=o.t0+o.text.length/cps,sk=cl((t-tDone)/.3),shh=o.sloop_h||Math.round(fs*1.8);
     const sw=sloopWord(o);
     h+=`<div class="a hdw" style="left:0;width:1080px;top:${o.y||(band?265:262)}px;display:flex;justify-content:center;align-items:center;gap:${o.gap??18}px;opacity:${fadeOut(t,o)}">
       <span class="hd" style="font-size:${fs}px;color:${o.color&&!light?o.color:col};${sh}">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span>
-      ${sw?`<span class="sloop-text" style="font-size:${shh}px;opacity:${sk};color:#6e0000;">${sw}</span>`:''}
+      ${sw?`<span class="sloop-text" style="font-size:${shh}px;opacity:${sk};color:${band?C.cream:'#6e0000'};">${sw}</span>`:''}
       ${o.after?`<span class="hd" style="font-size:${fs}px;color:${col};opacity:${sk};${sh}">${o.after}</span>`:''}</div>`}
   document.getElementById('root').innerHTML=h;
   document.querySelectorAll('.hdw').forEach(e=>{const k=[...e.children];const Lx=Math.min(...k.map(c=>c.getBoundingClientRect().left)),R=Math.max(...k.map(c=>c.getBoundingClientRect().right));
@@ -860,7 +1109,7 @@ function ctaWidget(t,o){
   const p=cl((t-o.t0)/Math.max(.3,(o.anim||.55)));           // 0..1 wejscie
   const scale=.86+.14*eo(p);
   const wrap=`transform:scale(${scale});opacity:${cl(p*1.6)}`;
-  const A=C.wine, K=C.cream;
+  const A=C.cream, K=C.wine;
   if(type==='obserwuj'||type==='follow'){
     const done=p>.62;
     const ig=`<svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="${A}" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="${A}" stroke-width="2.2"/><circle cx="17.2" cy="6.8" r="1.3" fill="${A}"/></svg>`;
@@ -888,27 +1137,27 @@ function ctaWidget(t,o){
 // ===== FRONT =====
 function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&&o.hide_caption!==false);
   if(PL.cta&&inT(t,PL.cta)){const o=PL.cta,typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*(o.cps||14))));
-    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.y||(onFootageTop(L)?272:262)}px"><span class="hd fx" data-n="CTA" style="display:inline-block;font-size:${o.size||88}px;color:${C.wine};letter-spacing:.08em">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span></div>`;
+    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.y||(onFootageTop(L)?272:262)}px"><span class="hd fx" data-n="CTA" style="display:inline-block;font-size:${o.size||88}px;color:${onFootageTop(L)?C.cream:C.wine};letter-spacing:.08em">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span></div>`;
     const wg=ctaWidget(t,o);
     if(wg && !o.hide_widget)h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.widget_y||((o.y||(onFootageTop(L)?272:262))+(o.size||88)+26)}px"><div class="fx" data-n="CTA-widget" style="display:inline-block;transform:scale(${o.widget_scale||1});transform-origin:top center">${wg}</div></div>`}
   const hl0=(PL.highlights||[]).find(o=>inT(t,o)),cap=hl0||(!busy&&CAPS.find(o=>inT(t,o)));
   const nrm=x=>x.toLowerCase().replace(/[.,?!„”"]/g,''),hl=hl0||(cap&&(PL.strong_words||[]).some(w=>nrm(cap.text).split(' ').includes(w))?cap:null);
   if(cap){const f=faceU(cap.t0,cap.t1);
     const y=L==='split'?1130:L==='grid'?Math.min(1460,Math.max(1120,f.b+24)):Math.min(1460,Math.max(PL.caption_y||1390,f.b+30));
-    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${y}px"><span class="cap fx" data-n="napis" style="font-size:${PL.caption_size||44}px;display:inline-block;background:${hl?C.wine:C.cream};color:${hl?C.cream:C.capText};box-shadow:0 6px 18px rgba(80,55,40,.2);${hl?'font-weight:800;border:3px solid '+C.cream+';':'border:3px solid '+C.wine+';'}">${cap.text}</span></div>`}
+    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${y}px"><span class="cap fx" data-n="napis" style="font-size:${PL.caption_size||44}px;display:inline-block;background:${(hl||/\d/.test(cap.text))?C.wine:C.cream};color:${(hl||/\d/.test(cap.text))?C.cream:C.capText};box-shadow:0 6px 18px rgba(80,55,40,.2)">${cap.text}</span></div>`}
   (PL.quotes||[]).forEach(o=>{if(!inT(t,o))return;const {op,tf}=rise(t,o);
     if(L==='split'){ // wielki cytat na stronie pod nagraniem
-      h+=`<div class="a box" style="left:110px;top:${o.y||1125}px;width:860px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat">
-        <div style="font:800 150px/.62 Montserrat;color:${C.wine};height:70px">“</div>
-        <div style="font:800 ${o.size||62}px/1.05 Montserrat;color:${C.wine};text-transform:uppercase;border-left:10px solid ${C.wine};padding-left:26px">${o.text}</div>
+      h+=`<div class="a box" style="left:110px;top:${o.y||1125}px;width:860px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.wine}F5;padding:34px 44px 40px;border:3px solid ${C.cream};outline:3px solid ${C.wine}">
+        <div style="font:800 150px/.62 Montserrat;color:${C.cream};height:70px">“</div>
+        <div style="font:800 ${o.size||62}px/1.05 Montserrat;color:${C.cream};text-transform:uppercase">${o.text}</div>
         </div></div>`}
     else{const side=o.side||'left',w=o.w||600,f=faceU(o.t0,o.t1),x=side==='right'?1080-60-w:side==='center'?(1080-w)/2:60,y=o.y||Math.min(1180,Math.max(f.b+20,900));
-      h+=`<div class="a box" style="left:${x}px;top:${y}px;width:${w}px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.wine};padding:24px 32px 28px;border:4px solid ${C.cream};box-shadow:0 0 0 4px ${C.wine},0 18px 40px rgba(80,55,40,.3)">
+      h+=`<div class="a box" style="left:${x}px;top:${y}px;width:${w}px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.wine}F5;padding:24px 32px 28px;border:3px solid ${C.cream};outline:3px solid ${C.wine};box-shadow:0 18px 40px rgba(80,55,40,.25)">
         <div style="font:800 96px/.6 Montserrat;color:${C.cream};height:44px">“</div><div style="font:800 ${o.size||48}px/1.08 Montserrat;color:${C.cream};text-transform:uppercase">${o.text}</div></div></div>`}});
   (PL.amounts||[]).forEach(o=>{if(!inT(t,o))return;const {op,tf}=rise(t,o,.22);
     const fa=faceU(o.t0,o.t1),y=o.y||(L==='split'?1160:Math.min(1300,Math.max(fa.b+30,900)));
-    h+=`<div class="a box" style="left:0;width:1080px;top:${y}px;text-align:center;opacity:${op};transform:${tf}"><div class="fx" data-n="kwota ${o.text}" style="display:inline-block;background:${C.wine};padding:22px 44px 26px;border:4px solid ${C.cream};box-shadow:0 0 0 4px ${C.wine},0 18px 40px rgba(80,55,40,.3)">
-      ${o.label?`<div style="font:600 22px Montserrat;letter-spacing:.3em;color:${C.cream};margin-bottom:8px">${o.label.toUpperCase()}</div>`:''}
+    h+=`<div class="a box" style="left:0;width:1080px;top:${y}px;text-align:center;opacity:${op};transform:${tf}"><div class="fx" data-n="kwota ${o.text}" style="display:inline-block;background:${C.wine}F5;padding:22px 44px 26px;border:3px solid ${C.cream};outline:3px solid ${C.wine};box-shadow:0 18px 40px rgba(80,55,40,.25)">
+      ${o.label?`<div style="font:600 22px Montserrat;letter-spacing:.3em;color:${C.cream}CC;margin-bottom:8px">${o.label.toUpperCase()}</div>`:''}
       <div style="font:800 ${o.size||112}px/1 Montserrat;color:${C.cream};white-space:nowrap">${o.text}</div></div></div>`;
     if(PL.footnote&&/\*/.test(o.text))h+=`<div class="a" style="left:0;width:1080px;text-align:center;top:1500px;font:600 22px Montserrat;color:${L==='frame'?C.head:C.cream};text-shadow:${L==='frame'?'none':'0 1px 8px rgba(0,0,0,.5)'}">${PL.footnote}</div>`});
   // NAKLEJKI: pelne obrazki, zaokraglone rogi 24px, cien, kremowa ramka - BEZ wycinania tla
