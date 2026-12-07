@@ -62,10 +62,12 @@ function buildCaps(){
   let i=0,lastEnd=0;
   while(i<ws.length){const b=bigOf(ws[i]);
     if(b){if(CAPS.length&&b.t0-CAPS[CAPS.length-1].t1<.6)CAPS[CAPS.length-1].t1=b.t0;lastEnd=Math.max(lastEnd,b.t1);i++;continue}
-    let ch=[ws[i]];
-    if(i+1<ws.length&&!bigOf(ws[i+1])&&(ws[i].w+' '+ws[i+1].w).length<=14&&ws[i+1].t0-ws[i].t1<.12&&!/[.?!,]$/.test(ws[i].w))ch.push(ws[i+1]);
-    let t0=ch[0].t0;if(lastEnd>0&&t0-lastEnd<.6&&t0>lastEnd)t0=lastEnd;
-    CAPS.push({t0,t1:ch[ch.length-1].t1,text:ch.map(x=>x.w).join(' ')});lastEnd=ch[ch.length-1].t1;i+=ch.length}
+    let ch=[ws[i]];const isNum=x=>/\d/.test(x.w);
+    if(isNum(ws[i])){ // liczba + 'zl' razem, bez luzu miedzy nimi, bez innych slow (Ana 07.12.2026)
+      if(i+1<ws.length&&/^zł$/i.test(ws[i+1].w))ch.push(ws[i+1])}
+    else if(i+1<ws.length&&!bigOf(ws[i+1])&&!isNum(ws[i+1])&&(ws[i].w+' '+ws[i+1].w).length<=14&&ws[i+1].t0-ws[i].t1<.12&&!/[.?!,]$/.test(ws[i].w))ch.push(ws[i+1]);
+    let t0=ch[0].t0;if(isNum(ws[i]))t0=Math.max(lastEnd,t0-.1);else if(lastEnd>0&&t0-lastEnd<.6&&t0>lastEnd)t0=lastEnd;
+    CAPS.push({t0,t1:ch[ch.length-1].t1,text:ch.map(x=>x.w).join(' '),num:isNum(ws[i])?1:0});lastEnd=ch[ch.length-1].t1;i+=ch.length}
   for(let k=0;k<CAPS.length-1;k++){const g=CAPS[k+1].t0-CAPS[k].t1;if(g>0&&g<.6)CAPS[k].t1=CAPS[k+1].t0}
   if(CAPS.length)CAPS[CAPS.length-1].t1=Math.min(DUR,CAPS[CAPS.length-1].t1+.3)}
 function clampEl(el,name){const r=el.getBoundingClientRect();
@@ -145,7 +147,7 @@ function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&
   const hl=(PL.highlights||[]).find(o=>inT(t,o)),cap=hl||(!busy&&CAPS.find(o=>inT(t,o)));
   if(cap){const f=faceU(cap.t0,cap.t1);
     const y=L==='split'?1130:L==='grid'?Math.min(1460,Math.max(1120,f.b+24)):Math.min(1460,Math.max(PL.caption_y||1390,f.b+30));
-    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${y}px"><span class="cap fx" data-n="napis" style="font-size:${PL.caption_size||44}px;display:inline-block;background:${(hl||/\d/.test(cap.text))?C.wine:C.cream};color:${(hl||/\d/.test(cap.text))?C.cream:C.capText};box-shadow:0 6px 18px rgba(80,55,40,.2)">${cap.text}</span></div>`}
+    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${y}px"><span class="cap fx" data-n="napis" style="font-size:${cap.num?(PL.num_caption_size||66):(PL.caption_size||44)}px;display:inline-block;background:${(hl||/\d/.test(cap.text))?C.wine:C.cream};color:${(hl||/\d/.test(cap.text))?C.cream:C.capText};box-shadow:0 6px 18px rgba(80,55,40,.2)">${cap.text}</span></div>`}
   (PL.quotes||[]).forEach(o=>{if(!inT(t,o))return;const {op,tf}=rise(t,o);
     if(L==='split'){ // wielki cytat na stronie pod nagraniem
       h+=`<div class="a box" style="left:110px;top:${o.y||1125}px;width:860px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.wine}F5;padding:34px 44px 40px;border:3px solid ${C.cream};outline:3px solid ${C.wine}">
@@ -166,7 +168,7 @@ function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&
     const inner=o.emoji?`<div style="font-size:${o.w||180}px;line-height:1">${o.emoji}</div>`:`<img src="${o.file}" style="width:${o.w||280}px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
     h+=`<div class="a box" style="left:${o.x}px;top:${o.y}px;opacity:${cl((t-o.t0)/.15)*fadeOut(t,o)};transform:rotate(${rot}deg) scale(${.8+.2*k})"><div class="fx" data-n="naklejka ${i+1}">${inner}</div></div>`});
   // STALA NAKLEJKA KONTA IG w ostatnich 1.3 s (bezpieczna strefa, nigdy na twarzy)
-  if (DUR && t >= DUR - 1.3) {
+  if (DUR && t >= DUR - 1.3 && !PL.no_insta_sticker) {
     const t0 = DUR - 1.3, k = eo((t - t0) / 0.25);
     const instaImg = PL.insta_sticker || 'assets/insta_patrycja.png';
     const iw = PL.insta_sticker_w || 400, ix = PL.insta_sticker_x ?? Math.round((1080 - iw) / 2), iy = PL.insta_sticker_y ?? 1235;

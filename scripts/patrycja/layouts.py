@@ -24,7 +24,7 @@ MAGAZINE = {
     "split": [{"dst": [0, 0, 1080, 1060], "zoom": 1.0, "fy": 0.58}],
 }
 MAG_CYCLE = ["frame", "grid", "cover", "split", "frame", "cover", "grid", "split"]
-MAG_ZOOMS = [1.0, 1.18, 1.34, 1.08, 1.26, 1.42]
+MAG_ZOOMS = [1.0, 1.12, 1.24, 1.08, 1.2, 1.04]   # male kroki zoomu (max 0.16): duze skoki wygladaja jak glitch (Ana 07.12.2026)
 
 def styles(style="magazine"):
     return (MAGAZINE, MAG_CYCLE, MAG_ZOOMS)
@@ -102,6 +102,21 @@ def timeline(cut_plan, plan):
             out.append((sh, lay)); prev = lay
         blocks = []
         for sh, lay in out:
+            if blocks and blocks[-1]["layout"] == lay and not any(abs(sh[0] - c) < 1e-6 for c in plan.get("cut_at", [])):
+                blocks[-1]["t1"] = sh[1]; blocks[-1]["shots"].append(list(sh))
+            else:
+                blocks.append({"t0": sh[0], "t1": sh[1], "layout": lay, "shots": [list(sh)]})
+    # plan["layout_map"]: [[t0,t1,"cover|frame|grid|split"],...] - twardy uklad na poziomie ujec (Ana 07.12.2026)
+    if plan.get("layout_map"):
+        lm = plan["layout_map"]
+        flat = []
+        for b in blocks:
+            for sh in b["shots"]:
+                mid = (sh[0] + sh[1]) / 2
+                lay = next((m[2] for m in lm if m[0] - 1e-6 <= mid <= m[1] + 1e-6), b["layout"])
+                flat.append((sh, lay))
+        blocks = []
+        for sh, lay in flat:
             if blocks and blocks[-1]["layout"] == lay and not any(abs(sh[0] - c) < 1e-6 for c in plan.get("cut_at", [])):
                 blocks[-1]["t1"] = sh[1]; blocks[-1]["shots"].append(list(sh))
             else:
