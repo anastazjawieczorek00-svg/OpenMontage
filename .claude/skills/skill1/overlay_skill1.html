@@ -4,9 +4,11 @@
      window.PLAN = {palette, header:{text,font}, components:[...], captions:[...], duration, insta_sticker}
      window.renderAt(t) ustawia klatke dla czasu t (sekundy). -->
 <style>
-@font-face { font-family:'Bristol'; src:url('../../fonts/Bristol.otf') format('opentype'),
+/* Sciezka wzgledna: .claude/skills/skill1/ -> korzen repo -> fonts/ (dziala na Linuksie, macOS i w Codespaces).
+   Druga sciezka to zapas dla Codespaces. */
+@font-face { font-family:'Bristol'; src:url('../../../fonts/Bristol.otf') format('opentype'),
              url('/workspaces/OpenMontage/fonts/Bristol.otf') format('opentype'); font-weight:normal; }
-@font-face { font-family:'SloopScript'; src:url('../../fonts/SloopScript.ttf') format('truetype'),
+@font-face { font-family:'SloopScript'; src:url('../../../fonts/SloopScript.ttf') format('truetype'),
              url('/workspaces/OpenMontage/fonts/SloopScript.ttf') format('truetype'); font-weight:normal; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
@@ -20,12 +22,21 @@ const P=(COMPONENTS.palettes[PLAN.palette]||COMPONENTS.palettes.ana);
 const cl=COMPONENTS.clamp, eo=COMPONENTS.easeOut;
 const inT=(t,o)=>t>=o.t0&&t<o.t1;
 const A=(o)=>Object.assign({palette:PLAN.palette||'ana'},o);
+/* Naglowek musi miescic sie w bezpiecznej strefie (x 113-972, czyli <= 850 px): zmniejszamy font, gdy tekst jest za szeroki. */
+const _cv=document.createElement('canvas').getContext('2d');
+function fitSize(text,fontFamily,size,maxW){
+  _cv.font=`400 ${size}px ${fontFamily}`;
+  const w=_cv.measureText(text).width+text.length*size*.02;   // + letter-spacing .02em
+  return w>maxW?Math.floor(size*maxW/w):size;
+}
 function header(t){
   const h=PLAN.header; if(!h)return '';
   const enter=cl(t/0.6);
   const font=h.font==='Bristol'?"'Bristol',serif":P.bodyFont;
+  const txt=String(h.text||'').toUpperCase();
+  const size=fitSize(txt,font,h.size||96,850);
   return `<div style="position:absolute;left:0;top:240px;width:1080px;text-align:center;opacity:${enter};
-    transform:translateY(${(1-eo(enter))*20}px);font:400 ${h.size||96}px/1 ${font};color:${h.color||'#ffffff'};
+    transform:translateY(${(1-eo(enter))*20}px);font:400 ${size}px/1 ${font};color:${h.color||'#ffffff'};
     text-transform:uppercase;letter-spacing:.02em;text-shadow:0 4px 18px rgba(0,0,0,.35);white-space:nowrap">${COMPONENTS.esc(h.text||'')}</div>`;
 }
 function captions(t){

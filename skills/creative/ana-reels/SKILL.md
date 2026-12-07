@@ -27,7 +27,9 @@ Pipeline: Talking Head. Profil wyjścia: Instagram Reels 1080x1920, 30 fps.
 Materiały: [ścieżka do folderu projektu]
 Nagłówek na całą rolkę (Bristol, WIELKIE LITERY): [TEKST NAGŁÓWKA]
 Kluczowe zdanie, które ma najmocniej przyciągnąć uwagę: [zdanie]
+Orzech (zdanie po hooku, „po co to oglądać”): [zdanie / puste — wtedy zaproponuj 3 do wyboru]
 Cykl Richual: [tak / nie — numer odcinka, np. Richual: #04]
+Nagranie ekranu narzędzia z mojej strony: [nie / tak — plik w folderze projektu]
 Lista na ekranie: [nie / tak — punkty w lista.txt]
 
 Ograniczenia:
@@ -70,6 +72,8 @@ Po renderze sprawdź co najmniej 5 klatek z narysowaną ramką tej strefy. Eleme
 6. **Wytnij momenty, gdy Ana patrzy poza kamerę** (np. po zakończeniu zdania).
 7. **Prędkość:** cała rolka **1.1×** — obraz `setpts=PTS/1.1`, dźwięk `atempo=1.1`. Bez innych zmian tempa i wysokości dźwięku.
 8. **Kadr co 1–2 s:** naprzemiennie normalny i lekki zoom ok. 1.1× (na twarz). Przejścia typu punch-in maks. 3–4 na rolkę.
+   - **Dynamika od pierwszej sekundy (hook):** zoomy i śledzenie głowy od samego początku (środek zoomu na twarzy z `faces.json` z `prep_linux.py faces`, ruch płynny, nie skokowy).
+   - **Zmienny kierunek ruchu kamery:** naprzemiennie push-in i push-out, różne poziomy zoomu (np. 1.0 / 1.08 / 1.15 / 1.2). Nigdy ruch zawsze w jedną stronę.
 9. **Koniec:** +1 s obrazu po ostatnim zdaniu.
 
 ### Synchronizacja ust (krytyczne)
@@ -116,6 +120,16 @@ Celem jest naturalny, czysty głos. Wcześniej głos brzmiał źle, bo był mocn
 ### Kluczowe zdanie
 Zdanie podane w prompcie dostaje najmocniejszy akcent: mocniejszy zoom (ok. 1.2×), napis 1 raz większy lub ze słowem-kluczem w Bristolu na żółtej (#FFF0A4) zaokrąglonej ramce, wyraźniejszy efekt dźwiękowy.
 
+### Orzech po hooku (od 7.12.2026, decyzja Any — stosować w każdej rolce mówionej)
+Metoda „orzech” (dziennikarskie *nut graf*, z rolki social.magda): zaraz po hooku (pierwsze ~3 s) jedno zdanie, które odpowiada obcej osobie na pytanie „po co mam to oglądać do końca?”. Hook przyciąga uwagę, orzech daje powód, żeby zostać.
+- **Schemat:** konkretna sytuacja widza („Jeśli…”) + „pokażę Ci N…” + co z tego będzie. Im konkretniej, tym lepiej; nie „bo poprawi Ci humor”. Przykład: „Jeśli na pytanie o ochronę mówisz »mam coś z pracy«, pokażę Ci 3 pytania, po których wiesz, co ta polisa naprawdę obejmuje.”
+- **Treść:** jedno zdanie, najlepiej do ok. 25 słów. Liczby (N) muszą wynikać z rolki, nie z kosmosu; bez gwarancji rezultatu; bez nazw banków i ubezpieczycieli.
+- **Skąd:** z pola „Orzech” w prompcie. Gdy puste — w podsumowaniu do akceptu podaj 3 propozycje i czekaj na wybór. Nie wymyślaj liczb, których nie ma w nagraniu.
+- **Na ekranie:** komponent `orzech` (`.claude/skills/skill1/components.js`): kremowa zaokrąglona karta jak ramki list, Montserrat Bold brąz, żółty pasek #FFF0A4. Wchodzi zaraz po hooku (ok. 2,5–3,5 s), zostaje do końca tego zdania (maks. ok. 4 s), pop + słyszalny efekt dźwiękowy. Domyślnie `x:120, y:470, w:840` (pod nagłówkiem, w bezpiecznej strefie).
+- **Nagrane rolki:** nie nagrywaj od nowa. Jeśli w nagraniu orzech nie pada na głos, jest to napis w 2. kadrze; wtedy sprawdź, czy kolejne zdanie z nagrania z nim nie koliduje.
+- **To test:** zapisz w planie, które rolki mają orzech; Ana porównuje % pominięć i średni czas oglądania z rolkami bez orzecha (tydzień po publikacji).
+- **Rolki pisane i karuzele:** orzech to wtedy druga plansza/slajd zaraz po hooku (nie ta część skilla, ale ta sama zasada).
+
 ### Listy
 Gdy Ana wymienia kilka rzeczy: każdy punkt w osobnej **zaokrąglonej, wydłużonej ramce** (kremowa #F3F2EF, półprzezroczysta), w środku: numer, tekst Montserrat Bold brąz #432911, znaczek ✓. Punkty pojawiają się po kolei w chwili, gdy padają, każdy z efektem pop, i zostają do końca listy.
 
@@ -140,6 +154,12 @@ Liczby i kwoty w napisach są zgodne z nagraniem. Przykład liczbowy oznacz gwia
 
 - **Brak korekcji kolorów.** Ana robi kolory i światło sama. Nie nakładaj LUT-ów, filtrów, wyostrzania ani winiety.
 - Zoomy bez utraty ostrości: skaluj z oryginalnej rozdzielczości, bez rozmazania.
+
+### Nagranie ekranu narzędzia (makieta telefonu)
+Gdy w rolce pokazujesz nagranie ekranu z jej strony/narzędzia:
+- umieść je **w ramce telefonu** (plik `phone_frame.png` dostarcza Ana w folderze projektu; w repo go nie ma — gdy brakuje, poproś o niego),
+- gdy telefon jest na ekranie, pokaż logo „finansowy / wieczorek” (jasne litery, bez tła, „wieczorek” duże, o ok. 1/6 węższe niż „finansowy”) u góry lub u dołu strefy (plik `logo_fw.png` od Any),
+- **żaden napis ani element nie nachodzi na makietę telefonu**; wszystko w bezpiecznej strefie.
 
 ### Cykl Richual (gdy w prompcie podano numer odcinka)
 Zamiast statycznego `richual.png` wygeneruj **dynamiczne intro** na bazie szklanej karty `labelPlate` z `.claude/skills/skill1/components.js`:
@@ -167,6 +187,10 @@ Skrypt używa `labelPlate`, fontu Bristol, `assets/richual_intro.*` i dokłada w
 - [ ] Jeden nagłówek Bristol WIELKIE LITERY przez całą rolkę.
 - [ ] Napisy Montserrat Bold ok. 48 px, białe, bez obrysu, nie wyprzedzają mowy, bez przerw, nie dotykają ust przy zoomie.
 - [ ] Kluczowe zdanie wyraźnie wyróżnione.
+- [ ] Orzech po hooku: jedno konkretne zdanie „po co oglądać” (schemat: „Jeśli… pokażę Ci N…”), na ekranie 2,5–3,5 s do ok. 4 s, w bezpiecznej strefie, z efektem dźwiękowym; liczby z rolki, bez gwarancji rezultatu.
+- [ ] Hook dynamiczny od 1. sekundy; zoomy naprzemiennie push-in/push-out (nie zawsze w jedną stronę).
+- [ ] Jeśli jest nagranie ekranu: w ramce telefonu, logo, nic nie nachodzi na makietę.
+- [ ] Richual: intro jest (nagranie Any + dynamiczna karta), nie pominięte.
 - [ ] Naklejki tylko z `stickers/` / `assets/stickers_ana/`, pełne karty 24px bez wycinania tła, pasują do słów, nie na twarzy, w różnych miejscach, maks. 1–2 naraz.
 - [ ] Każdy pojawiający się element ma słyszalny efekt dźwiękowy; efekty ciszej niż głos; brak muzyki.
 - [ ] Wszystko w bezpiecznej strefie (sprawdzone na klatkach z ramką).
@@ -174,6 +198,7 @@ Skrypt używa `labelPlate`, fontu Bristol, `assets/richual_intro.*` i dokłada w
 - [ ] +1 s na końcu.
 - [ ] W ostatnich 1.3 s naklejka konta IG `assets/insta_ana.png` z dźwiękiem `follow` (0.25).
 - [ ] Eksport: 1080×1920, 30 fps, H.264 (CRF 18), AAC 192 kb/s, plik w `projects/<id>/renders/`.
+- [ ] Rozmiar: plik do podglądu/wysyłki ok. 20 MB (90 MB się nie ładuje). Gdy większy, zrób dodatkowo wersję lekką: `ffmpeg -i in.mp4 -c:v libx264 -crf 24 -maxrate 5M -bufsize 10M -c:a aac -b:a 128k -movflags +faststart out_lekka.mp4`.
 
 Jeśli jakikolwiek punkt nie przechodzi, popraw i sprawdź ponownie, zanim pokażesz plik Anie.
 
@@ -197,7 +222,7 @@ Gdy Ana poda w komendzie TYLKO nazwę pliku wideo (np. `/ana film.mov`), przeana
 0. **Analiza automatyczna:** uruchom `python .claude/skills/skill1/analyze.py work/words2.json work/analysis.json`. Dostajesz `analysis.suggested_plan`: 3 hooki/mastheady, cytat, kwoty (już z gwiazdką i przypisem) oraz CTA. Użyj tego jako bazy `plan.json` i pokaż podsumowanie.
 1. **CTA:** wyłap z końcówki nagrania, do jakiego działania zachęca (`obserwuj` / `komentarz` ze słowem kluczowym / `wyslij` / `link w bio` / `zapisz`) i automatycznie przypisz odpowiednią z 5 animowanych grafik CTA. Jeśli w nagraniu nie pada CTA, zaproponuj najlepiej pasujące.
 2. **Kwoty:** wyłap wszystkie przykładowe kwoty i sam dodaj gwiazdkę oraz przypis „* przykład poglądowy” (lub „*przykład orientacyjny”).
-3. **Podsumowanie przed montażem:** w JEDNYM podsumowaniu przedstaw 3 mocne propozycje hooka/mastheadu, wybrany cytat/kluczowe zdanie, dobrane naklejki z bazy (przez `index.json`) oraz wykryte CTA — i **poczekaj na „OK”**, zanim wyrenderujesz wideo.
+3. **Podsumowanie przed montażem:** w JEDNYM podsumowaniu przedstaw 3 mocne propozycje hooka/mastheadu, **3 propozycje orzecha** (zdanie po hooku, schemat „Jeśli… pokażę Ci N…”, liczby tylko z nagrania), wybrany cytat/kluczowe zdanie, dobrane naklejki z bazy (przez `index.json`) oraz wykryte CTA — i **poczekaj na „OK”**, zanim wyrenderujesz wideo.
 
 ### 5 animowanych CTA (paleta marki + dźwięk)
 | CTA | animacja | dźwięk |

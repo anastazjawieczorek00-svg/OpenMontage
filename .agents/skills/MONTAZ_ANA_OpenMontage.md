@@ -1,3 +1,5 @@
+> ⚠️ **PRZESTARZAŁA KOPIA.** Aktualne zasady montażu Any (w tym „orzech po hooku”) są w `skills/creative/ana-reels/SKILL.md`. Przy sprzeczności wygrywa tamten plik.
+
 # MONTAŻ ROLEK — FINANSOWY WIECZOREK (Ana Wieczorek)
 Guideline + prompt dla OpenMontage. Jeden plik. Agent czyta go w całości przed pierwszym cięciem.
 

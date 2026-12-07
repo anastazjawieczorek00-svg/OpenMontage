@@ -62,7 +62,12 @@ def main():
         b = launch(pw)
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         pg.add_init_script(init)
-        pg.goto(tpl); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(600)
+        pg.goto(tpl)
+        # wymus zaladowanie Bristola przed pierwszym pomiarem/klatka (font laduje sie leniwie)
+        pg.evaluate("Promise.all([document.fonts.load('96px Bristol'), document.fonts.load('800 40px Montserrat')])")
+        pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(600)
+        if not pg.evaluate("document.fonts.check('96px Bristol')"):
+            print("UWAGA: font Bristol sie nie zaladowal (sprawdz fonts/Bristol.otf) - naglowek bedzie w zastepczym foncie!")
         for fr in range(N):
             pg.evaluate(f"render({fr / FPS})")
             pg.screenshot(path=os.path.join(outdir, f"o_{fr:05d}.png"), omit_background=True)

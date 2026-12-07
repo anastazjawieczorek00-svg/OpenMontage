@@ -41,6 +41,7 @@ Wszystkie funkcje przyjmują obiekt opcji i zwracają string HTML. `progress` (0
 | `labelPlate` | szklana karta (matte glass, akcent, tytuł, podtytuł) | intro Richual, tytuły, CTA |
 | `behindHead` | karta za głową mówcy | tło pod twarzą |
 | `checklist` | lista numerowana z ✓ | wyliczenia |
+| `orzech` | kremowa karta ze zdaniem „po co to oglądać” zaraz po hooku (opcje: `text`, `x`, `y`, `w`, `size`) | rolki mówione Any, ~2,5–6 s |
 | `timeline` | pozioma os z punktami | kroki / daty |
 | `layers` | stos warstw | „co wpływa na…” |
 | `duoCards` | dwie karty obok siebie | porównania |
@@ -89,7 +90,8 @@ document.getElementById('root').innerHTML =
      "header": {"text": "FINANSOWY WIECZOREK", "font": "Bristol"},
      "components": [
        {"type": "labelPlate", "t0": 0.2, "t1": 3.0, "title": "RICHUAL #04", "subtitle": "FINANSOWY WIECZOREK"},
-       {"type": "checklist", "t0": 4.0, "t1": 8.0, "items": ["Pierwszy krok", "Drugi krok", "Trzeci krok"]},
+       {"type": "orzech", "t0": 2.6, "t1": 6.0, "text": "Jeśli ..., pokażę Ci 3 ..., po których ..."},
+       {"type": "checklist", "t0": 6.2, "t1": 8.0, "items": ["Pierwszy krok", "Drugi krok", "Trzeci krok"]},
        {"type": "cta", "t0": 9.0, "t1": 11.8, "cta": "obserwuj"}
      ]
    }

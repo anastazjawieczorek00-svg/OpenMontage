@@ -7,7 +7,7 @@
  *   ana       - FINANSOWY WIECZOREK (Ana): cieple matowe szklo #F3F2EF / #432911, akcent #FFF0A4
  *   patrycja  - MAGAZINE (Patrycja): krem #fffbef, papier #f7f3e8, braz #735945, wino #6e0000
  *
- * Komponenty: labelPlate, behindHead, checklist, timeline, layers, duoCards, cta
+ * Komponenty: labelPlate, behindHead, checklist, orzech, timeline, layers, duoCards, cta
  */
 (function (global) {
   const PALETTES = {
@@ -102,8 +102,26 @@
         <div style="font:800 34px/1 ${p.bodyFont};color:${p.ink}">✓</div>
       </div>`;
     }).join('');
-    return `<div class="checklist" style="position:absolute;left:${o.x || 110}px;top:${o.y || 900}px;width:${o.w || 860}px;
+    return `<div class="checklist" style="position:absolute;left:${o.x || 120}px;top:${o.y || 900}px;width:${o.w || 840}px;
       background:${p.glass};border-radius:${p.radius}px;box-shadow:${p.shadow};padding:26px 34px;border:2px solid ${p.accent}55">${items}</div>`;
+  }
+
+  /* orzech - zdanie "po co to ogladac" tuz po hooku (nut graf), napis w 2. kadrze rolki.
+   * Styl jak ramki list (kremowa karta, Montserrat Bold, braz), bez numeru i haczyka.
+   * Bezpieczna strefa: x 113-972, y 218-1538, tekst <= 850 px.
+   * opcje: text (wymagane), x (domyslnie 120), y (domyslnie 470), w (domyslnie 840), size (domyslnie 40). */
+  function orzech(o) {
+    o = o || {};
+    const p = pal(o.palette);
+    const prog = clamp(o.progress == null ? 1 : o.progress);
+    const e = easeOut(prog);
+    return `<div class="orzech" style="position:absolute;left:${o.x == null ? 120 : o.x}px;top:${o.y == null ? 470 : o.y}px;width:${o.w || 840}px;
+      background:${p.glass};background:linear-gradient(135deg, rgba(255,255,255,.7), ${p.glass} 60%, rgba(243,242,239,.92));
+      border-radius:${p.radius}px;border:2px solid ${p.accent};box-shadow:${p.shadow};padding:26px 34px 30px;
+      opacity:${clamp(prog * 1.6)};transform:translateY(${(1 - e) * 28}px) scale(${0.95 + 0.05 * e});">
+      <div style="height:8px;width:${Math.round(e * 110)}px;background:${p.accent};border-radius:999px;margin:0 0 16px"></div>
+      <div style="font:800 ${o.size || 40}px/1.22 ${p.bodyFont};color:${p.text}">${esc(o.text || '')}</div>
+    </div>`;
   }
 
   /* timeline - pozioma os z punktami */
@@ -185,7 +203,7 @@
 
   const COMPONENTS = { palettes: PALETTES, palette: pal, esc: esc, clamp: clamp, easeOut: easeOut,
     labelPlate: labelPlate, behindHead: behindHead, checklist: checklist, timeline: timeline,
-    layers: layers, duoCards: duoCards, cta: cta };
+    layers: layers, duoCards: duoCards, cta: cta, orzech: orzech };
   if (typeof module !== 'undefined' && module.exports) module.exports = COMPONENTS;
   global.COMPONENTS = COMPONENTS;
 })(typeof window !== 'undefined' ? window : globalThis);
