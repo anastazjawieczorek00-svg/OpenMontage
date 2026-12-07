@@ -91,7 +91,7 @@ for fr in range(nfr):
     if len(buf) < N: break
     frame = Image.frombytes("RGB", LY.CANVAS, buf)
     info = LY.frame_info(fr, blocks, plan, fx)
-    tt = fr / 30
+    tt = (fr + 0.5) / 30   # srodek klatki - tak samo jak w layouts.frame_info (inaczej 1 klatka grida bez zdjec na wejsciu)
     gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 1e-6 <= tt < g["t1"]), None)
     img = draw(frame, info["layout"], info["tiles"], gs)
     if info["xfade"]:

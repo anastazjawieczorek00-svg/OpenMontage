@@ -207,3 +207,4 @@ Gdy Ana napisze **„akceptuję”** (lub **„posprzątaj”**), usuń surowe n
 - Napisy zgodne z mowa i dokladnie w momencie wypowiedzi: `align_words.py` rozklada slowa wg sylab i przyciaga granice do minimow energii.
 - Montaz przy malej pamieci: `cut_lowmem.py` zamiast etapu ffmpeg w cut.py.
 - Wiecej bordo: naglowki, ramki 6-7 px, kwoty/cytaty na bordowych kartach, mocne slowa jako podpis na bordowym pudelku.
+- Glitche na zmianie ukladu (07.12.2026): wszystko (uklad, kafelki ze zdjeciami, nakladki) liczyc w CENTRUM klatki ((fr+0.5)/30; w overlay `fi()` uzywa floor, nie round) - inaczej 1 klatka grida bez zdjec. Kwoty koncza sie przed startem grida. Przed wyslaniem obejrzyj klatki f-1,f,f+1 na kazdej granicy gridu. Resztki sylab przed pierwszym slowem po ciecciu (np. "ja" przed "Mowie") usuwaj na podstawie analizy energii, nie tylko znacznikow slow.

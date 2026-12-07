@@ -79,7 +79,7 @@ with sync_playwright() as p:
         for fr in range(N):
             fn = f"{out}/o_{fr:05d}.png"
             if os.path.exists(fn): continue
-            pg.evaluate(f"render({fr/30})"); pg.screenshot(path=fn, omit_background=True)
+            pg.evaluate(f"render({(fr + 0.5)/30})"); pg.screenshot(path=fn, omit_background=True)
         r = pg.evaluate("REPORT()")
         report["captions"] = r["captions"]; report["sfx"] = r["sfx"]; report["warnings"] += r["warnings"]
         pg.close()
