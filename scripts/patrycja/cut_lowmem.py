@@ -24,7 +24,8 @@ TAIL_OUT = 0.30         # koniec rolki: 0.3 s po ostatnim slowie (czas WYJSCIOWY
 ZOOMS = [1.0, 1.2, 1.38, 1.08, 1.28, 1.48]
 SHIFT = [0, 50, -60, 0, -45, 70]   # przesuniecie w bok w px (kanwa 1080)
 # KOREKTA KOLORU (02.12.2026): Ekspozycja -2, Kontrast +2, Czernie -2 - nic wiecej
-COLOR = "eq=brightness=-0.012:contrast=1.02,curves=all='0/0 0.06/0.05 1/1'"
+# UWAGA (07.12.2026): 'curves' liczy w RGB i przesuwalo barwy ku czerwieni - czernie podnosimy tylko na luminancji (lutyuv), chroma nietknieta
+COLOR = "eq=brightness=-0.012:contrast=1.02,lutyuv=y='if(lt(val\\,0.06*maxval)\\,val*0.8333\\,0.05*maxval+(val-0.06*maxval)*1.0106)'"
 
 def fl(t): return math.floor(t * FPS) / FPS
 def ce(t): return math.ceil(t * FPS) / FPS
@@ -97,14 +98,14 @@ def main():
         vf = f"scale={math.ceil(W*sc/2)*2}:{math.ceil(H*sc/2)*2}:flags=lanczos,crop=1080:1920,setsar=1,format=yuv420p"
         af = f"afade=t=in:d=0.008,afade=t=out:st={max(0,e0-s0-0.008):.3f}:d=0.008,aresample=48000"
         subprocess.run(["ffmpeg","-nostdin","-y","-loglevel","error","-ss",f"{s0:.4f}","-i",a.src,"-t",f"{e0-s0:.4f}","-vf",vf,"-af",af,
-            "-r","30","-c:v","libx264","-preset","ultrafast","-crf","10","-c:a","pcm_s16le",out],check=True)
+            "-r","30","-c:v","ffv1","-level","3","-c:a","pcm_s16le",out],check=True)
     with ThreadPoolExecutor(2) as ex: list(ex.map(one, range(len(shots))))
     lst = os.path.join(a.out, "segs.txt")
     open(lst, "w").write("".join(f"file 'segs/s{i:03d}.mkv'\n" for i in range(len(shots))))
     vf = f"setpts=PTS/{a.speed},fps={FPS},{COLOR},format=yuv420p"
     af = f"atempo={a.speed},loudnorm=I=-14:TP=-1.0:LRA=9,aresample=48000"
     subprocess.run(["ffmpeg","-nostdin","-y","-loglevel","error","-f","concat","-safe","0","-i",lst,"-vf",vf,"-af",af,
-        "-c:v","libx264","-preset","medium","-crf","14","-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
+        "-c:v","prores_ks","-profile:v","3","-pix_fmt","yuv422p10le","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709",
         "-c:a","aac","-b:a","192k",os.path.join(a.out,"main.mov")],check=True)
 
     # 5) przelicz slowa na os czasu rolki

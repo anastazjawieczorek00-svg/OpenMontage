@@ -72,24 +72,28 @@ def draw(frame, info_layout, tiles, gs=None):
         if gs and info_layout == "grid" and k >= 1 and k - 1 < len(gs):
             d = t["dst"]; im, m = sticker_tile(gs[k - 1], d[2], d[3]); canvas.paste(im, (d[0], d[1]), m); continue
         x, y, w, h = t["src"]; d = t["dst"]
-        piece = frame.crop((round(x), round(y), round(x + w), round(y + h))).resize((d[2], d[3]), Image.BICUBIC)
+        piece = frame.resize((d[2], d[3]), Image.LANCZOS, box=(x, y, x + w, y + h))   # subpiksel + Lanczos: bez przesuniec i zbednego rozmycia
         canvas.paste(piece, (d[0], d[1]), tm[k] if k < len(tm) else None)
     return canvas
 
-dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f"{W}/main.mov", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f"{W}/main.mov", "-vf", "scale=in_color_matrix=bt709:in_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,format=rgb24", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-",
                         "-i", f"{W}/main.mov", "-i", f"{W}/sfx.wav",
                         "-filter_complex", "[1:a][2:a]amix=inputs=2:duration=first:normalize=0:weights='1 1',alimiter=limit=0.89[a]",
                         "-map", "0:v", "-map", "[a]", "-frames:v", str(nfr),
-                        "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "16", "-maxrate", "16M", "-bufsize", "32M",
+                        "-vf", "scale=out_color_matrix=bt709:out_range=tv:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p",
+                        "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "11", "-maxrate", "60M", "-bufsize", "120M",
                         "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
                         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
+COOL = np.array(plan.get("cool_rgb", [0.975, 0.995, 1.035]), dtype=np.float32) if plan.get("cool_rgb", True) else None
 WARM = Image.new("RGB", LY.CANVAS, (255, 238, 220))
 N = 1080 * 1920 * 3
 for fr in range(nfr):
     buf = dec.stdout.read(N)
     if len(buf) < N: break
     frame = Image.frombytes("RGB", LY.CANVAS, buf)
+    if COOL is not None:   # lekkie schlodzenie obrazu (~7300 K) tylko na nagraniu, nie na elementach marki
+        frame = Image.fromarray(np.clip(np.asarray(frame, dtype=np.float32) * COOL, 0, 255).astype(np.uint8))
     info = LY.frame_info(fr, blocks, plan, fx)
     tt = (fr + 0.5) / 30   # srodek klatki - tak samo jak w layouts.frame_info (inaczej 1 klatka grida bez zdjec na wejsciu)
     gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 1e-6 <= tt < g["t1"]), None)
