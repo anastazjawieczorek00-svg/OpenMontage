@@ -49,7 +49,7 @@ Wprowadź tylko to, o co prosi, i dopisz zmianę z datą w `skills/creative/patr
 
 ---
 
-## CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
+#### CZĘŚĆ 2: GUIDELINE – styl MAGAZINE dla rolek Patrycji Kuźmiuk (nadrzędny)
 Wersja 02.12.2026 (aktualizacja: SloopScript z `fonts/`, naklejki bez wycinania tła, 5 animowanych CTA, automatyzacja z nagrania). Jeśli coś w OpenMontage (skille etapów, domyślne ustawienia narzędzi) jest sprzeczne z tym dokumentem – wygrywa ten dokument.
 
 ### 0. Idea stylu
@@ -108,7 +108,7 @@ Własny układ w danym momencie można wymusić w `plan.json` → `layouts`.
 ### 9. CTA
 Na końcu układ cover: w miejscu mastheadu samo hasło (np. „ANALIZA”), Montserrat 800, ok. 88 px, #6e0000, na kremowym pasku, maszyna do pisania 14 znaków/s + klawiatura. Hasło tylko takie, jakie pada w nagraniu.
 Pod hasłem pokaż **1 z 5 minimalistycznych animacji CTA** (pole `cta.type`): `obserwuj`, `komentarz`, `wyslij`, `link_w_bio`, `zapisz` – w palecie Patrycji (krem/wino), z dźwiękiem (follow / pop / whoosh). Szczegóły w CZĘŚCI 3, sekcja „5 animowanych CTA”.
-W ostatnich **1.3 s** każdej rolki zawsze pokaż stałą naklejkę konta IG `assets/insta_patrycja.png` (zrzut profilu) z efektem pop i dźwiękiem `follow` (głośność 0.25), w bezpiecznej strefie, nigdy na twarzy. **Ma być DUŻA: domyślnie 400 px szerokości, wyśrodkowana, y 1235** (`insta_sticker_w` / `_x` / `_y` w `plan.json`). Przycisk CTA nad nią: `cta.widget_scale` 3.1 i `cta.widget_y` ok. 1010 (nie 1160 - inaczej zakrywa naklejkę). Przycisk „OBSERWUJ” ma ikonkę Instagrama.
+W ostatnich **1.3 s** każdej rolki zawsze pokaż stałą naklejkę konta IG `assets/insta_patrycja.png` (zrzut profilu) z efektem pop i dźwiękiem `follow` (głośność 0.25), w bezpiecznej strefie, nigdy na twarzy. **Duża, ale NAD napisami: domyślnie 300 px szerokości, wyśrodkowana, y 1090** (`insta_sticker_w` / `_x` / `_y` w `plan.json`). Przycisk CTA nad nią: `cta.widget_scale` 2.2 i `cta.widget_y` 930. Przycisk „OBSERWUJ” ma ikonkę Instagrama.
 
 ### 10. Naklejki
 4–6 na rolkę, realne zdjęcia / karty w klimacie quiet luxury.
@@ -139,6 +139,15 @@ Wizualnie (Ana na `qc_sheet.jpg`): Sloop w linii z mastheadem, masthead nie wcho
   - **Brak „przeskoków” obrazu:** układ musi zmieniać się DOKŁADNIE na klatce cięcia. `layouts.py` liczy układ po środku klatki `(fr+0.5)/FPS` (nie `fr/FPS`) - inaczej 1-2 klatki przed/po cięciu pokazują stary układ i widać „przebitkę”. Po montażu sprawdź, że każda zmiana układu w `W/layouts.json` pada na klatkę `round(t0*30)`.
   - **Wygładź twarz:** surowe `faces.json` z detektora Haar drży. Po kroku `faces` zastosuj medianę (okno 21) + Gaussa (σ=7) na każdej kolumnie (x, y, w, h), dopiero potem układy i kadrowanie.
   - **Układ grid = 1 duży kafel Patrycji + 2 małe kwadraty z NAKLEJKAMI** (zdjęcia z `stickers/` lub `assets/stickers_patrycja/`), NIE kolejne kadry Patrycji. W `plan.json` dla każdego bloku grid dodaj `"grid_stickers":[{"t0":2.5,"t1":5.0,"files":["portfel_pusty.jpg","lupa.jpg"]}]` (dokładnie 2 pliki, dobrane do słów w tym czasie; czasy bloku grid z `W/layouts.json`). Bez wpisu kafelki wracają do wycinków wideo - to błąd.
+  - **Okna `grid_stickers` muszą pokrywać cały blok grid** (compose ma margines 0,35 s, ale i tak wpisuj t0/t1 = granice bloku z `W/layouts.json`). Okno kończące się wcześniej dawało 2-klatkowy błysk wycinków wideo (np. ok. 39,8 s).
+  - **Koniec rolki, bez zasłaniania napisów:** napisy stoją ok. y 1390-1450, więc przycisk CTA i naklejka IG muszą być NAD nimi: `cta.widget_scale` 2.2, `cta.widget_y` 930, `insta_sticker_w` 300, `insta_sticker_y` 1090 (wyśrodkowana). Wersja 400 px / y 1235 zasłaniała napisy.
+  - Kontrola błysków: policz różnice kolejnych klatek (ffmpeg, skala 270x480); skoki > 7 muszą wypadać na granicach układów lub ujęć z `layouts.json`, inne to błąd.
+  - **Naklejkę IG można wyłączyć** polem `"no_insta_sticker": true` w `plan.json` (Ana usunęła ją w reklama3 - była za mała, a większa zasłaniała napisy). Domyślnie dalej się pokazuje.
+  - **Kontrast (06.12.2026, styl MAGAZINE):** więcej bordowych (#6e0000) akcentów. Ramka okładki i kafelków bordowa 5 px (+ cienka kremowa obwódka), linie paska nagłówka 6 px, linia „KUŹMIUK FINANSE” bordowa i pełna. Napisy ze słowami kluczowymi (`plan.strong_words`: lista słów, np. wypłaty, choroby, karencja, wyłączenia) w bordowym boksie z kremowym, pogrubionym tekstem; każdy napis i tak zostaje (nie pomijaj słów). Cytaty: bordowa karta z kremowym tekstem (układ kart) lub bordowy tekst z grubą kreską z lewej (split). Kwoty (`amounts`) ZAWSZE na bordowym tle z kremowym tekstem.
+  - **Temperatura barwowa (04.12.2026):** obraz lekko schłodzony, bo lampka dawała żółte światło. `plan.temperature: 7300` (K, filtr `colortemperature`; 6500 = neutralnie), podobnie jak „−3” w programach do montażu. Gdy dalej za ciepło, 7800.
+  - **Komponenty skill1 (lista, oś czasu, animowane CTA) w rolkach Patrycji domyślnie NIE** - Ana odrzuciła je w reklama3. Dodawaj tylko na wyraźną prośbę.
+  - **Przypadki słów:** formy rodzaju z transkrypcji (np. „przeczytałeś”) zostają tak, jak mówi Patrycja, jeśli Ana tak zdecyduje; o każdej wątpliwej formie zapytaj.
+  - **Obrazek ilustrujący moment (np. kule do „Złamiesz nogę”):** gdy przy opisie jest puste miejsce, wstaw pasującą naklejkę, przyciętą poziomo, duże (ok. 340 px), wyśrodkowaną pod napisem.
   - **Cytaty bez podpisu:** pod cytatem NIE ma podpisu „Patrycja Kuźmiuk”. Nie dawaj pola `by`.
   - **Naklejka IG na końcu większa:** patrz sekcja 9 (400 px, wyśrodkowana) oraz `cta.widget_scale` / `cta.widget_y`.
   - **Środowisko (VM na Macu Any):** brak Chromium (Playwright i HuggingFace zablokowane) - `render_patrycja.py` i `compose_patrycja.py` uruchamiaj w kontenerze w chmurze, a transkrypcję i cięcie na maszynie z plikiem. Procesy w tle giną po zakończeniu wywołania: każdy krok ma się zmieścić w jednym wywołaniu ≤ 180 s. Dysk `$HOME` bywa pełny - pracuj w `/tmp`. Plik > 400 MB (np. 4K) nie da się przekazać: z maszyny wytnij klipy (4 równolegle), sklej w `cond.mov` 1080x1920 i przemapuj słowa. Gdy faster-whisper nie pobierze modelu: sherpa-onnx whisper-turbo + Silero VAD z GitHub releases (`max_tokens_per_second` 24, inaczej ucina transkrypcję).
@@ -824,15 +833,15 @@ function page(){
 // ===== BACK: masthead + ramki =====
 function back(t){const L=LAYOUT(t);let h='';
   if(onFootageTop(L))h+=`<div class="a" style="left:0;top:0;width:1080px;height:640px;background:linear-gradient(180deg,rgba(60,42,32,.55),rgba(60,42,32,0))"></div>`;
-  if(L==='cover')h+=`<div class="a" style="left:36px;top:36px;width:1008px;height:1848px;border:2px solid ${C.cream}AA"></div>`;
-  (TILES[L]||[]).forEach(([x,y,w,hh],k)=>{if(L==='split')return;h+=`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border:2px solid ${C.cream}"></div>`;
+  if(L==='cover')h+=`<div class="a" style="left:36px;top:36px;width:1008px;height:1848px;border:5px solid ${C.wine};box-shadow:inset 0 0 0 2px ${C.cream}CC"></div>`;
+  (TILES[L]||[]).forEach(([x,y,w,hh],k)=>{if(L==='split')return;h+=`<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border:5px solid ${C.wine};box-shadow:0 0 0 2px ${C.cream}CC"></div>`;
     if(L==='grid'&&k>0)h+=`<div class="a" style="left:${x+18}px;top:${y+16}px;font:700 18px Montserrat;letter-spacing:.3em;color:${C.cream};text-shadow:0 1px 6px rgba(0,0,0,.35)">0${k}</div>`});
-  if(L==='split')h+=`<div class="a" style="left:90px;top:1092px;width:900px;height:3px;background:${C.wine}"></div>`;
+  if(L==='split')h+=`<div class="a" style="left:90px;top:1092px;width:900px;height:6px;background:${C.wine}"></div>`;
   const band=onFootageTop(L);   // na nagraniu masthead stoi na kremowym pasku (jak na okladce)
-  if(band)h+=`<div class="a" style="left:0;top:${SAFE.y0+40}px;width:1080px;height:150px;background:${C.cream}EB;border-top:2px solid ${C.wine};border-bottom:2px solid ${C.wine}"></div>`;
+  if(band)h+=`<div class="a" style="left:0;top:${SAFE.y0+40}px;width:1080px;height:150px;background:${C.cream}EB;border-top:6px solid ${C.wine};border-bottom:6px solid ${C.wine}"></div>`;
   const light=false,col=C.head,sh='';
   h+=`<div class="a" style="left:0;width:1080px;top:${SAFE.y0+6}px;text-align:center;font:600 20px Montserrat;letter-spacing:.34em;color:${band?C.cream:C.head};${band?'text-shadow:0 2px 10px rgba(40,25,18,.5);':''}">${(PL.issue||'EDUKACJA FINANSOWA').toUpperCase()}</div>`;
-  if(L==='frame'||L==='split')h+=`<div class="a" style="left:90px;width:900px;top:1676px;display:flex;align-items:center;gap:18px"><div style="flex:1;height:2px;background:${C.head};opacity:.4"></div><div style="font:600 20px Montserrat;letter-spacing:.32em;color:${C.head}">${(PL.kicker||'KUŹMIUK FINANSE').toUpperCase()}</div><div style="flex:1;height:2px;background:${C.head};opacity:.4"></div></div>`;
+  if(L==='frame'||L==='split')h+=`<div class="a" style="left:90px;width:900px;top:1676px;display:flex;align-items:center;gap:18px"><div style="flex:1;height:4px;background:${C.wine}"></div><div style="font:600 20px Montserrat;letter-spacing:.32em;color:${C.wine};font-weight:800">${(PL.kicker||'KUŹMIUK FINANSE').toUpperCase()}</div><div style="flex:1;height:4px;background:${C.wine}"></div></div>`;
   const hd=(PL.headers||[]).find(o=>inT(t,o));
   if(hd&&!(PL.cta&&inT(t,PL.cta))){const o=hd,fs=o.size||(L==='cover'?70:60),cps=o.cps||26;
     const typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*cps))),tDone=o.t0+o.text.length/cps,sk=cl((t-tDone)/.3),shh=o.sloop_h||Math.round(fs*1.8);
@@ -881,35 +890,36 @@ function front(t){const L=LAYOUT(t);let h='';const busy=BIGS().some(o=>inT(t,o)&
   if(PL.cta&&inT(t,PL.cta)){const o=PL.cta,typed=o.text.slice(0,Math.max(0,Math.floor((t-o.t0)*(o.cps||14))));
     h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.y||(onFootageTop(L)?272:262)}px"><span class="hd fx" data-n="CTA" style="display:inline-block;font-size:${o.size||88}px;color:${C.wine};letter-spacing:.08em">${typed}<span style="visibility:hidden">${o.text.slice(typed.length)}</span></span></div>`;
     const wg=ctaWidget(t,o);
-    if(wg)h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.widget_y||((o.y||(onFootageTop(L)?272:262))+(o.size||88)+26)}px"><div class="fx" data-n="CTA-widget" style="display:inline-block;transform:scale(${o.widget_scale||1});transform-origin:top center">${wg}</div></div>`}
-  const hl=(PL.highlights||[]).find(o=>inT(t,o)),cap=hl||(!busy&&CAPS.find(o=>inT(t,o)));
+    if(wg && !o.hide_widget)h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${o.widget_y||((o.y||(onFootageTop(L)?272:262))+(o.size||88)+26)}px"><div class="fx" data-n="CTA-widget" style="display:inline-block;transform:scale(${o.widget_scale||1});transform-origin:top center">${wg}</div></div>`}
+  const hl0=(PL.highlights||[]).find(o=>inT(t,o)),cap=hl0||(!busy&&CAPS.find(o=>inT(t,o)));
+  const nrm=x=>x.toLowerCase().replace(/[.,?!„”"]/g,''),hl=hl0||(cap&&(PL.strong_words||[]).some(w=>nrm(cap.text).split(' ').includes(w))?cap:null);
   if(cap){const f=faceU(cap.t0,cap.t1);
     const y=L==='split'?1130:L==='grid'?Math.min(1460,Math.max(1120,f.b+24)):Math.min(1460,Math.max(PL.caption_y||1390,f.b+30));
-    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${y}px"><span class="cap fx" data-n="napis" style="font-size:${PL.caption_size||44}px;display:inline-block;background:${hl?C.wine:C.cream};color:${hl?C.cream:C.capText};box-shadow:0 6px 18px rgba(80,55,40,.2)">${cap.text}</span></div>`}
+    h+=`<div class="a box" style="left:0;width:1080px;text-align:center;top:${y}px"><span class="cap fx" data-n="napis" style="font-size:${PL.caption_size||44}px;display:inline-block;background:${hl?C.wine:C.cream};color:${hl?C.cream:C.capText};box-shadow:0 6px 18px rgba(80,55,40,.2);${hl?'font-weight:800;border:3px solid '+C.cream+';':'border:3px solid '+C.wine+';'}">${cap.text}</span></div>`}
   (PL.quotes||[]).forEach(o=>{if(!inT(t,o))return;const {op,tf}=rise(t,o);
     if(L==='split'){ // wielki cytat na stronie pod nagraniem
       h+=`<div class="a box" style="left:110px;top:${o.y||1125}px;width:860px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat">
         <div style="font:800 150px/.62 Montserrat;color:${C.wine};height:70px">“</div>
-        <div style="font:800 ${o.size||62}px/1.05 Montserrat;color:${C.head};text-transform:uppercase">${o.text}</div>
+        <div style="font:800 ${o.size||62}px/1.05 Montserrat;color:${C.wine};text-transform:uppercase;border-left:10px solid ${C.wine};padding-left:26px">${o.text}</div>
         </div></div>`}
     else{const side=o.side||'left',w=o.w||600,f=faceU(o.t0,o.t1),x=side==='right'?1080-60-w:side==='center'?(1080-w)/2:60,y=o.y||Math.min(1180,Math.max(f.b+20,900));
-      h+=`<div class="a box" style="left:${x}px;top:${y}px;width:${w}px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.cream}F2;padding:24px 32px 28px;border-top:3px solid ${C.wine};border-bottom:3px solid ${C.wine};box-shadow:0 18px 40px rgba(80,55,40,.25)">
-        <div style="font:800 96px/.6 Montserrat;color:${C.wine};height:44px">“</div><div style="font:800 ${o.size||48}px/1.08 Montserrat;color:${C.head};text-transform:uppercase">${o.text}</div></div></div>`}});
+      h+=`<div class="a box" style="left:${x}px;top:${y}px;width:${w}px;opacity:${op};transform:${tf}"><div class="fx" data-n="cytat" style="background:${C.wine};padding:24px 32px 28px;border:4px solid ${C.cream};box-shadow:0 0 0 4px ${C.wine},0 18px 40px rgba(80,55,40,.3)">
+        <div style="font:800 96px/.6 Montserrat;color:${C.cream};height:44px">“</div><div style="font:800 ${o.size||48}px/1.08 Montserrat;color:${C.cream};text-transform:uppercase">${o.text}</div></div></div>`}});
   (PL.amounts||[]).forEach(o=>{if(!inT(t,o))return;const {op,tf}=rise(t,o,.22);
     const fa=faceU(o.t0,o.t1),y=o.y||(L==='split'?1160:Math.min(1300,Math.max(fa.b+30,900)));
-    h+=`<div class="a box" style="left:0;width:1080px;top:${y}px;text-align:center;opacity:${op};transform:${tf}"><div class="fx" data-n="kwota ${o.text}" style="display:inline-block;background:${C.cream}F2;padding:22px 44px 26px;border-top:3px solid ${C.wine};border-bottom:3px solid ${C.wine};box-shadow:0 18px 40px rgba(80,55,40,.25)">
-      ${o.label?`<div style="font:600 22px Montserrat;letter-spacing:.3em;color:${C.capText};margin-bottom:8px">${o.label.toUpperCase()}</div>`:''}
-      <div style="font:800 ${o.size||112}px/1 Montserrat;color:${C.wine};white-space:nowrap">${o.text}</div></div></div>`;
+    h+=`<div class="a box" style="left:0;width:1080px;top:${y}px;text-align:center;opacity:${op};transform:${tf}"><div class="fx" data-n="kwota ${o.text}" style="display:inline-block;background:${C.wine};padding:22px 44px 26px;border:4px solid ${C.cream};box-shadow:0 0 0 4px ${C.wine},0 18px 40px rgba(80,55,40,.3)">
+      ${o.label?`<div style="font:600 22px Montserrat;letter-spacing:.3em;color:${C.cream};margin-bottom:8px">${o.label.toUpperCase()}</div>`:''}
+      <div style="font:800 ${o.size||112}px/1 Montserrat;color:${C.cream};white-space:nowrap">${o.text}</div></div></div>`;
     if(PL.footnote&&/\*/.test(o.text))h+=`<div class="a" style="left:0;width:1080px;text-align:center;top:1500px;font:600 22px Montserrat;color:${L==='frame'?C.head:C.cream};text-shadow:${L==='frame'?'none':'0 1px 8px rgba(0,0,0,.5)'}">${PL.footnote}</div>`});
   // NAKLEJKI: pelne obrazki, zaokraglone rogi 24px, cien, kremowa ramka - BEZ wycinania tla
   (PL.stickers||[]).forEach((o,i)=>{if(!inT(t,o))return;const k=eo((t-o.t0)/.25),rot=o.rot??(i%2?5:-4);
     const inner=o.emoji?`<div style="font-size:${o.w||180}px;line-height:1">${o.emoji}</div>`:`<img src="${o.file}" style="width:${o.w||280}px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
     h+=`<div class="a box" style="left:${o.x}px;top:${o.y}px;opacity:${cl((t-o.t0)/.15)*fadeOut(t,o)};transform:rotate(${rot}deg) scale(${.8+.2*k})"><div class="fx" data-n="naklejka ${i+1}">${inner}</div></div>`});
   // STALA NAKLEJKA KONTA IG w ostatnich 1.3 s (bezpieczna strefa, nigdy na twarzy)
-  if (DUR && t >= DUR - 1.3) {
+  if (DUR && t >= DUR - 1.3 && !PL.no_insta_sticker) {
     const t0 = DUR - 1.3, k = eo((t - t0) / 0.25);
     const instaImg = PL.insta_sticker || 'assets/insta_patrycja.png';
-    const iw = PL.insta_sticker_w || 400, ix = PL.insta_sticker_x ?? Math.round((1080 - iw) / 2), iy = PL.insta_sticker_y ?? 1235;
+    const iw = PL.insta_sticker_w || 300, ix = PL.insta_sticker_x ?? Math.round((1080 - iw) / 2), iy = PL.insta_sticker_y ?? 1090;
     const inner = `<img src="${instaImg}" style="width:${iw}px;display:block;border-radius:24px;box-shadow:0 10px 20px rgba(80,55,40,0.25);border:3px solid #fffbef;">`;
     h += `<div class="a box" style="left:${ix}px;top:${iy}px;opacity:${cl((t - t0) / 0.15)};transform:scale(${0.8 + 0.2 * k})"><div class="fx" data-n="insta_sticker">${inner}</div></div>`;
   }
@@ -1191,7 +1201,7 @@ def draw(frame, info_layout, tiles, gs=None):
         canvas.paste(piece, (d[0], d[1]), tm[k] if k < len(tm) else None)
     return canvas
 
-dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f"{W}/main.mov", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+dec = subprocess.Popen(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f"{W}/main.mov"] + (["-vf", f"colortemperature=temperature={plan['temperature']}"] if plan.get("temperature") else []) + ["-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-",
                         "-i", f"{W}/main.mov", "-i", f"{W}/sfx.wav",
                         "-filter_complex", "[1:a][2:a]amix=inputs=2:duration=first:normalize=0:weights='1 1',alimiter=limit=0.89[a]",
@@ -1207,7 +1217,7 @@ for fr in range(nfr):
     frame = Image.frombytes("RGB", LY.CANVAS, buf)
     info = LY.frame_info(fr, blocks, plan, fx)
     tt = fr / 30
-    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 1e-6 <= tt < g["t1"]), None)
+    gs = next((g["files"] for g in plan.get("grid_stickers", []) if g["t0"] - 0.35 <= tt < g["t1"] + 0.35), None)  # margines: okno naklejek nie moze sie konczyc przed blokiem grid (blysk wycinkow wideo)
     img = draw(frame, info["layout"], info["tiles"], gs)
     if info["xfade"]:
         pl = info["xfade"]["prev"]
