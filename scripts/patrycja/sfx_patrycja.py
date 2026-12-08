@@ -45,7 +45,17 @@ def follow():  # czysty, miekki dwutonowy chime/klik subskrypcji IG
     out[:len(a)] += a
     i = int(SR * .09); out[i:i + len(b)] += b[:len(out) - i]
     return out
-GEN = {"key": key, "pop": pop, "cash": cash, "ding": ding, "type": key, "tap": key, "click": pop,
+def boom():   # niski uderzajacy "hit" na wyrozniony wyraz (emocja)
+    n = int(SR * .55); t = np.arange(n) / SR; f = 120 * np.exp(-t * 5) + 42
+    x = np.sin(2*np.pi*np.cumsum(f)/SR) * np.exp(-t / .16)
+    x[:int(SR*.012)] += lp(rng.standard_normal(int(SR*.012)), 3) * .8
+    return x
+def rise():   # krotki narastajacy szum tuz przed wyrazem
+    n = int(SR * .4); t = np.arange(n) / SR
+    f = 400 + 3200 * (t / t[-1]) ** 2
+    x = rng.standard_normal(n) * (0.6 + 0.4 * np.sin(2*np.pi*np.cumsum(f)/SR))
+    return lp(x, 4) * (t / t[-1]) ** 2.2 * np.minimum(1, (t[-1] - t) / .02 + 0)
+GEN = {"boom": boom, "rise": rise, "key": key, "pop": pop, "cash": cash, "ding": ding, "type": key, "tap": key, "click": pop,
        "whoosh": whoosh, "swish": swish, "air": whoosh, "follow": follow}
 def load(kind):
     p = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "sfx", kind + ".wav")

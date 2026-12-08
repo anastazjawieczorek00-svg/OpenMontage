@@ -215,3 +215,8 @@ Gdy Ana napisze **„akceptuję”** (lub **„posprzątaj”**), usuń surowe n
 - Zoom: male kroki (MAG_ZOOMS max 0.16); duze skoki (1.42->1.0) wygladaja jak glitch.
 - plan.json: layout_map [[t0,t1,layout]] twardy uklad na poziomie ujec; no_insta_sticker; num_caption_size (liczby z "zl" w jednym wiekszym napisie, ~0.1 s przed wypowiedzia); granice siatki/ukladu = dokladnie czas ciecia ujecia (nie zaokraglony) - inaczej 1 klatka z kafelkami-kopiami.
 - Min. ok. 1 s na uklad (klatki "frame" 0.1 s wygladaja jak glitch); czasy kwot weryfikuj energia dzwieku, nie tylko align (kwoty slowne sa dlugie).
+
+## Korekty 08.12.2026 (IKZE 1204 v10)
+- Pierwsza sylaba "Mówię": 80 ms na poczatku to nosowe "m" (92-95% energii < 500 Hz) - ciecie w srodku odcina "M" i zostaje "ówię", ktore slychac jak "ja". Przed cieciem sprawdz widmo, nie tylko energie: start brac w ciszy przed narastaniem, nigdy w srodku narastajacego dzwieku.
+- Po ponownym cieciu: kasuj segs/ od zmienionego ujecia do konca (cache po nazwie), potem odbuduj audio bez fade na ciaglych szwach.
+- SFX na wyrozniony wyraz: rise (0.38 s przed) + boom na highlight, ding na napisach z liczbami; no_insta_sticker wylacza tez chime na koncu.
