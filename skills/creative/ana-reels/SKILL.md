@@ -198,7 +198,7 @@ Skrypt używa `labelPlate`, fontu Bristol, `assets/richual_intro.*` i dokłada w
 - [ ] +1 s na końcu.
 - [ ] W ostatnich 1.3 s naklejka konta IG `assets/insta_ana.png` z dźwiękiem `follow` (0.25).
 - [ ] Eksport: 1080×1920, 30 fps, H.264 (CRF 18), AAC 192 kb/s, plik w `projects/<id>/renders/`.
-- [ ] Rozmiar: plik do podglądu/wysyłki ok. 20 MB (90 MB się nie ładuje). Gdy większy, zrób dodatkowo wersję lekką: `ffmpeg -i in.mp4 -c:v libx264 -crf 24 -maxrate 5M -bufsize 10M -c:a aac -b:a 128k -movflags +faststart out_lekka.mp4`.
+- [ ] Jakość i rozmiar (decyzja Any z 7.12): NIGDY nie pogarszaj jakości oryginału, rozmiar pliku nie ma znaczenia (135 MB było OK). Finał kodujesz niemal bezstratnie (np. `-crf 14`, ostre skalowanie z 4K, bez wielokrotnego re-kodowania). Wersję lekką (`ffmpeg -i in.mp4 -c:v libx264 -crf 24 -maxrate 5M -bufsize 10M -c:a aac -b:a 128k -movflags +faststart out_lekka.mp4`) robisz tylko jako dodatkowy podgląd, gdy plik się nie ładuje. Finału nie zastępuje.
 
 Jeśli jakikolwiek punkt nie przechodzi, popraw i sprawdź ponownie, zanim pokażesz plik Anie.
 
