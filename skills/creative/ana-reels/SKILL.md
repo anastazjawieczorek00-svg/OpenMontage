@@ -116,6 +116,7 @@ Celem jest naturalny, czysty głos. Wcześniej głos brzmiał źle, bo był mocn
 - **Napis nie pojawia się, zanim Ana wypowie słowo** (start = początek pierwszego słowa fragmentu).
 - **Bez przerw:** jeden napis kończy się dokładnie w chwili, gdy zaczyna się następny.
 - Pisownia polska z ogonkami, zgodna z tym, co Ana mówi.
+- **Mała naklejka pod napisem (od 9.12.2026, z inspo):** w inspiracji każdy napis mówiony siedzi na malutkiej naklejce (tam grzanka). U Any nie musi to być grzanka, ale taka mała naklejka-podkładka pod napisami to fajny dodatek, który Ana lubi. Dobierz w stylu marki (np. kremowy wycinek, mała karta, drobny przedmiot w beżach/brązach), tę samą przez całą rolkę; nie zasłania twarzy i mieści się w bezpiecznej strefie.
 
 ### Kluczowe zdanie
 Zdanie podane w prompcie dostaje najmocniejszy akcent: mocniejszy zoom (ok. 1.2×), napis 1 raz większy lub ze słowem-kluczem w Bristolu na żółtej (#FFF0A4) zaokrąglonej ramce, wyraźniejszy efekt dźwiękowy.
@@ -135,6 +136,16 @@ Gdy Ana wymienia kilka rzeczy: każdy punkt w osobnej **zaokrąglonej, wydłużo
 
 ### Liczby
 Liczby i kwoty w napisach są zgodne z nagraniem. Przykład liczbowy oznacz gwiazdką * i krótkim przypisem „*przykład orientacyjny” (Montserrat, mały, w strefie).
+
+### Inspiracja z folderu INSPO (dodana 9.12.2026)
+Nowy film wzorcowy: rolka mówiona o IKZE i ulgach w PIT (58 s, konto @pralnia_pieniedzy_). Elementy, z których Ana chce czerpać (adaptuj do swojej marki: Bristol, Montserrat, brązy/beże, żółty #FFF0A4; nie kopiuj cudzych tekstów, liczb ani zdjęć):
+- **Hook budowany słowami:** duży nagłówek u góry, słowa wchodzą po kolei („Nawet / 3 000 zł / możesz odzyskać / z podatku”), liczba w żółtym akcencie, jedno słowo w kursywnym kroju ozdobnym; początek kolejnego zdania może się „pisać” z kursorem.
+- **Plansze na papierze zamiast twarzy:** przy tłumaczeniu obraz przechodzi w pełnoekranową planszę na kremowym, pogniecionym papierze (głos leci dalej): tytuł na żółtej ramce, ikony rysowane kredką (skarbonka, wykres, bank, kalendarz, banknoty), strzałki, elementy pojawiają się po kolei, słupki porównawcze rosną (np. 12% vs 32%). Po planszy powrót do twarzy.
+- **Duża liczba na pełną szerokość** w żółtym akcencie w chwili, gdy pada (np. kwota limitu), z efektem dźwiękowym.
+- **Naklejki-wycinanki** (zdjęcia zwierząt, postaci) wskakują w rogu na kluczowym słowie, krótko.
+- **Drobna adnotacja** (ostrzeżenie o ryzyku, gdy dotyczy inwestowania) i znak z nazwą konta w rogu przez cały film; adnotację dopasuj do compliance Any.
+- **Częste cięcia i zmiany zbliżenia** na twarzy, ciągle coś się dzieje.
+- **Zakończenie:** makieta karty profilu wjeżdża na ekran, potem wygaszenie do ciemności z logo Instagrama i nazwą konta (patrz też CTA w części 11 i stała naklejka IG).
 
 ---
 
