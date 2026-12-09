@@ -1,0 +1,114 @@
+name: OpenCode
+
+# Montaż rolek z poziomu GitHuba.
+#  1) komentarz "/oc <polecenie>" w issue lub PR  (tylko właściciel / współpracownicy)
+#  2) zakładka Actions -> OpenCode -> Run workflow -> wpisz polecenie (działa też z apki GitHub)
+# Gotowe pliki wideo lądują w Artifacts tego uruchomienia (nie w repo).
+# Instrukcja: docs/OPENCODE_GITHUB.md
+
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Polecenie dla OpenCode, np. zmontuj rolkę wg skills/creative/ana-reels/SKILL.md z inbox/rolka1.mov"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: opencode-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  opencode:
+    # Publiczne repo: bez tego każdy mógłby komentarzem spalić Twój klucz API.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (
+        (contains(github.event.comment.body, '/oc') || contains(github.event.comment.body, '/opencode')) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Git identity
+        run: |
+          git config user.name "opencode-agent"
+          git config user.email "opencode-agent@users.noreply.github.com"
+
+      - name: System tools (ffmpeg, fonty)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-montserrat fontconfig
+          mkdir -p ~/.fonts && cp fonts/*.otf fonts/*.ttf ~/.fonts/ 2>/dev/null || true
+          fc-cache -f
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python dependencies
+        run: pip install -r requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Remotion dependencies
+        working-directory: remotion-composer
+        run: npm ci
+
+      - name: Run OpenCode
+        uses: anomalyco/opencode/github@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        with:
+          # Zmień model w Settings -> Secrets and variables -> Actions -> Variables (OPENCODE_MODEL)
+          model: ${{ vars.OPENCODE_MODEL || 'google/gemini-2.5-flash' }}
+          use_github_token: true
+          prompt: ${{ github.event_name == 'workflow_dispatch' && inputs.prompt || '' }}
+
+      - name: Zbierz gotowe pliki
+        id: renders
+        if: always()
+        run: |
+          shopt -s globstar nullglob
+          files=(projects/**/renders/*.mp4 projects/**/renders/*.mov output/**/*.mp4)
+          echo "count=${#files[@]}" >> "$GITHUB_OUTPUT"
+
+      - name: Wgraj gotowe wideo do Artifacts
+        if: always() && steps.renders.outputs.count != '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rolki-${{ github.run_id }}
+          path: |
+            projects/**/renders/*.mp4
+            projects/**/renders/*.mov
+            output/**/*.mp4
+          retention-days: 7
+
+      - name: Daj znać w komentarzu, gdzie jest plik
+        if: always() && steps.renders.outputs.count != '0' && github.event_name == 'issue_comment'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body \
+            "Gotowe wideo: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (sekcja Artifacts na dole, pliki są trzymane 7 dni)."
